@@ -15,14 +15,17 @@ func _input(event):
 		get_viewport().set_input_as_handled()
 
 func toggle_pause():
-	var paused = not get_tree().paused
+	set_paused(not get_tree().paused)
+
+func set_paused(paused: bool):
 	get_tree().paused = paused
 	visible = paused
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if paused else Input.MOUSE_MODE_HIDDEN
 
 func resume():
-	get_tree().paused = false
-	visible = false
+	set_paused(false)
 
 func mainmenu():
 	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	FD.change_scene("res://Scenes/mainmenu.tscn")

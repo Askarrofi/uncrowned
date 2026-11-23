@@ -10,7 +10,6 @@
 [ext_resource type="Shader" uid="uid://cljlej2toe11x" path="res://Shader/vignette.gdshader" id="6_csrox"]
 [ext_resource type="Script" uid="uid://dbbsbjvsa4wvm" path="res://Scripts/color_rect.gd" id="8_cs8mb"]
 [ext_resource type="PackedScene" uid="uid://xr0akrgormpr" path="res://Scenes/pause_menu.tscn" id="9_xrytr"]
-[ext_resource type="AudioStream" uid="uid://c410ylw20gaoq" path="res://Sounds/22. Gwyn, Lord of Cinder.mp3" id="10_stc3i"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cs8mb"]
 shader = ExtResource("1_g2joa")
@@ -1216,8 +1215,3 @@ script = ExtResource("8_cs8mb")
 metadata/_edit_use_anchors_ = true
 
 [node name="PauseMenu" parent="." unique_id=1985324392 instance=ExtResource("9_xrytr")]
-
-[node name="BGM" type="AudioStreamPlayer2D" parent="." unique_id=623488100]
-stream = ExtResource("10_stc3i")
-volume_db = 24.0
-autoplay = true
