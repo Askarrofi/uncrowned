@@ -164,7 +164,7 @@ func _on_sword_body_entered(body: Node2D) -> void:
 	camera.add_trauma(0.5)
 	if body.has_method("take_damage"): 
 		body.take_damage(50)
-		$Hit.play()
+		Sound.play_sfx("hit")
 
 func take_damage(amount: int):
 	# === LOGIKA REDUKSI DAMAGE SAAT BLOCK ===

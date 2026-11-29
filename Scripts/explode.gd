@@ -5,9 +5,8 @@ var _audio_done := false
 
 func _ready():
 	play("default")
-	$Splash.finished.connect(_on_splash_finished)
-	$Splash.play()
-
+	Sound.play_sfx("splash")
+	
 func _on_animation_finished():
 	_anim_done = true
 	hide()

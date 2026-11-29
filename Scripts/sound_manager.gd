@@ -1,13 +1,12 @@
 extends Node
 
-@onready var bgm_player = $BGMPlayer
+@onready var bgm_player = "res://Sounds/"
 
 var sfx_library = {}
 var sfx_to_load = {
-#"jump": "res://audio/jump.wav",
-#"coin": "res://audio/coin.wav",
-#"ui_click": "res://Audio/ui_click.wav",
-#"ui_hover": "res://Audio/ui_hover.wav",
+"splash": "res://Sounds/vine-boom.mp3",
+"hit": "res://Sounds/jixaw-metal-pipe-falling-sound.mp3",
+"bgm": "res://Sounds/22. Gwyn, Lord of Cinder.mp3"
 }
 
 func _ready():
