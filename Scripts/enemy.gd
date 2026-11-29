@@ -15,7 +15,7 @@ signal enemy_died
 # === ITERASI REWIND ===
 # static = nilainya bertahan walau scene di-reload (selama game belum ditutup)
 static var rewind_count: int = 0
-const MAX_SCALING_REWINDS = 10 # Batas iterasi yang menaikkan stat (biar tidak absurd)
+const MAX_SCALING_REWINDS = 10
 
 # === STAT DASAR (nilai di Inspector = stat pada iterasi ke-0) ===
 @export var health_bar: TextureProgressBar
@@ -23,11 +23,27 @@ const MAX_SCALING_REWINDS = 10 # Batas iterasi yang menaikkan stat (biar tidak a
 @export var max_sta: int = 100
 @export var sword_damage: int = 25
 @export var laser_damage: int = 15 # Hanya berlaku jika scene laser punya variabel "damage"
-## Peluang (0-1) boss bereaksi terhadap serangan player
-@export_range(0.0, 1.0) var reaction_chance: float = 0.5
+
+@export_group("Pola Jarak")
+## Jarak lebih dari ini: tembak laser
+@export var shoot_distance: float = 500.0
+## Jarak lebih dari ini: maju mendekat
+@export var advance_distance: float = 250.0
+## Jarak kurang dari ini: tebas pedang
+@export var hit_distance: float = 100.0
+## Jarak kurang dari ini: dash (ke depan atau ke belakang, acak)
+@export var dash_distance: float = 50.0
+## Jarak hit_distance sampai advance_distance: true = tetap maju, false = diam menunggu
+@export var advance_in_gap: bool = true
+
+@export_group("Reaksi")
+## Laser player yang mendekat sampai jarak ini -> musuh melompat
+@export var laser_dodge_distance: float = 350.0
+## Player menyerang pada jarak sampai ini -> musuh block
+@export var block_trigger_distance: float = 200.0
 
 @export_group("Scaling per Rewind")
-## +25% HP per iterasi (iterasi ke-4 = HP 2x lipat)
+## +25% HP per iterasi
 @export var hp_scale_per_rewind: float = 0.25
 ## +15% damage per iterasi
 @export var damage_scale_per_rewind: float = 0.15
@@ -41,7 +57,6 @@ var current_sta: float
 var rewind_level: int = 0
 var sword_damage_now: int
 var laser_damage_now: int
-var reaction_now: float
 var regen_rate: float
 
 # === KONSTANTA ===
@@ -49,13 +64,19 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -500.0
 const DASH_SPEED = 1200.0
 const DASH_DURASI = 0.25
-const LUNGE_SPEED = 250.0 # Maju sedikit saat menebas
+const BLOCK_DURASI = 0.6
 
 const DASH_STAMINA_COST = 30.0
 const BLOCK_DRAIN_RATE = 20.0
 const STAMINA_REGEN_RATE = 50.0
 const STAMINA_REGEN_DELAY = 1.0
 const BLOCK_MIN_STAMINA = 20.0
+
+# Jeda antar aksi (detik) agar pola tidak spam
+const SHOOT_COOLDOWN = 1.5
+const HIT_COOLDOWN = 0.8
+const DASH_COOLDOWN = 1.0
+const JUMP_COOLDOWN = 0.8
 
 const LASER_SCENE = preload("res://Scenes/laser.tscn")
 
@@ -68,20 +89,14 @@ var stamina_regen_timer: float = 0.0
 
 # === VARIABEL AI ===
 var player: CharacterBody2D
-var ai_timer: float = 0.0
-var reaction_timer: float = 0.0
-var jump_cooldown: float = 0.0
-var dodge_cooldown: float = 0.0
-var punish_timer: float = 0.0          # Jendela waktu membalas setelah player selesai menyerang
-var prev_player_attacking = false
+var sight_range: float = 1000.0
+var shoot_cd: float = 0.0
+var hit_cd: float = 0.0
+var dash_cd: float = 0.0
+var jump_cd: float = 0.0
 var block_timer: float = 0.0
 var dash_dir: int = 1
 var sword_has_hit = false
-var is_recovering = false
-
-var attack_range: float = 80.0
-var sight_range: float = 1000.0
-var retreat_range: float = 250.0
 
 
 func _ready() -> void:
@@ -121,45 +136,6 @@ func _apply_rewind_scaling() -> void:
 	sword_damage_now = int(round(sword_damage * (1.0 + damage_scale_per_rewind * n)))
 	laser_damage_now = int(round(laser_damage * (1.0 + damage_scale_per_rewind * n)))
 	regen_rate = STAMINA_REGEN_RATE * (1.0 + stamina_scale_per_rewind * n)
-	reaction_now = minf(reaction_chance + 0.06 * n, 0.95)
-
-
-# === FASE BOSS (makin parah saat HP menipis) ===
-func _phase() -> int:
-	var ratio := float(current_hp) / float(max_hp)
-	if ratio <= 0.3:
-		return 3
-	if ratio <= 0.6:
-		return 2
-	return 1
-
-
-func _speed() -> float:
-	match _phase():
-		2: return SPEED * 1.15
-		3: return SPEED * 1.3
-	return SPEED
-
-
-# Pengali jeda berpikir: makin kecil = makin agresif
-func _think_scale() -> float:
-	var s: float = 1.0 - 0.04 * rewind_level
-	match _phase():
-		2: s *= 0.8
-		3: s *= 0.6
-	return maxf(s, 0.35)
-
-
-# Jumlah tebasan maksimum dalam 1 kombo
-func _max_combo() -> int:
-	var c := 1
-	if rewind_level >= 3:
-		c += 1
-	if rewind_level >= 7:
-		c += 1
-	if _phase() >= 2:
-		c += 1
-	return mini(c, 4)
 
 
 func _physics_process(delta: float) -> void:
@@ -172,78 +148,24 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
-	# 2. REGEN STAMINA & TIMER
+	# 2. REGEN STAMINA & COOLDOWN
 	_regen_stamina(delta)
-	ai_timer = maxf(ai_timer - delta, 0.0)
-	reaction_timer = maxf(reaction_timer - delta, 0.0)
-	jump_cooldown = maxf(jump_cooldown - delta, 0.0)
-	dodge_cooldown = maxf(dodge_cooldown - delta, 0.0)
-	punish_timer = maxf(punish_timer - delta, 0.0)
+	shoot_cd = maxf(shoot_cd - delta, 0.0)
+	hit_cd = maxf(hit_cd - delta, 0.0)
+	dash_cd = maxf(dash_cd - delta, 0.0)
+	jump_cd = maxf(jump_cd - delta, 0.0)
 
-	# 3. KEPUTUSAN AI
+	# 3. KEPUTUSAN (pola sederhana berdasarkan jarak)
 	var direction := 0
 	_validate_player()
 
-	if player != null:
-		_track_player_attack()
-
-		var distance := global_position.distance_to(player.global_position)
-
-		if distance < sight_range:
-			var dx: float = player.global_position.x - global_position.x
-			var dy: float = player.global_position.y - global_position.y
-			var adx: float = abs(dx)
-			var ady: float = abs(dy)
-			var dir_to_player: int = int(sign(dx)) if adx > 12.0 else 0
-
-			if not is_attacking and not is_dashing and dir_to_player != 0:
-				_face(dir_to_player)
-
-			var can_act := not is_attacking and not is_dashing and not is_blocking
-
-			if can_act:
-				var in_melee := adx <= attack_range and ady < 150.0
-
-				# Hindari laser yang datang & bereaksi pada tebasan player
-				_dodge_incoming_laser()
-				if not is_blocking and not is_dashing and not is_attacking:
-					_react_to_player(adx, ady)
-
-				if not is_blocking and not is_attacking and not is_dashing:
-					var player_blocking := _player_is_blocking()
-
-					if punish_timer > 0.0 and not player_blocking and adx < 260.0 and ady < 150.0:
-						# Player baru selesai menyerang -> langsung balas
-						if in_melee:
-							punish_timer = 0.0
-							ai_timer = 0.7 * _think_scale()
-							_ai_melee_attack()
-						else:
-							direction = dir_to_player
-					elif in_melee:
-						direction = 0
-						if ai_timer <= 0.0:
-							_ai_decide_close_combat(player_blocking)
-					else:
-						direction = dir_to_player
-
-						# Stamina rendah -> mundur sampai pulih (hysteresis)
-						if current_sta < 15.0:
-							is_recovering = true
-						elif current_sta >= 50.0:
-							is_recovering = false
-						if is_recovering and distance < retreat_range:
-							direction = -dir_to_player
-
-						# Loncat: player di atas, atau terhalang tembok
-						if is_on_floor() and jump_cooldown <= 0.0:
-							if dy < -120.0 and adx < 250.0:
-								_ai_jump()
-							elif is_on_wall() and direction != 0:
-								_ai_jump()
-
-						if ai_timer <= 0.0:
-							_ai_decide_ranged_combat(adx, ady)
+	if _player_valid():
+		var dist := global_position.distance_to(player.global_position)
+		if dist < sight_range:
+			if not is_attacking and not is_dashing:
+				_face_player()
+			if not _is_busy():
+				direction = _decide(dist)
 
 	# 4. EKSEKUSI PERGERAKAN
 	if is_dashing:
@@ -255,12 +177,12 @@ func _physics_process(delta: float) -> void:
 		if block_timer <= 0.0 or current_sta <= 0.0:
 			is_blocking = false
 	elif is_attacking:
-		velocity.x = move_toward(velocity.x, 0, _speed() * 6.0 * delta)
+		velocity.x = move_toward(velocity.x, 0, SPEED)
 	else:
 		if direction != 0:
-			velocity.x = direction * _speed()
+			velocity.x = direction * SPEED
 		else:
-			velocity.x = move_toward(velocity.x, 0, _speed())
+			velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	# 5. ANIMASI
 	_update_animation(direction)
@@ -268,7 +190,48 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
+# === POLA UTAMA ===
+# Urutan prioritas: reaksi (lompat / block) -> pola jarak
+# Mengembalikan arah jalan (-1, 0, 1)
+func _decide(dist: float) -> int:
+	# Player menembak -> melompat (musuh tetap lanjut ke pola jarak)
+	if jump_cd <= 0.0 and _laser_incoming():
+		_ai_jump()
+
+	# Player memukul -> block
+	if _player_is_attacking() and dist <= block_trigger_distance:
+		if _ai_block():
+			return 0
+
+	# Dekat sekali -> dash (kalau stamina & cooldown memungkinkan), kalau tidak tebas
+	if dist < dash_distance and dash_cd <= 0.0 and current_sta >= DASH_STAMINA_COST:
+		_ai_dash(_facing() * (1 if randf() < 0.5 else -1)) # acak: maju atau mundur
+		return 0
+
+	# Dekat -> tebas
+	if dist < hit_distance:
+		if hit_cd <= 0.0:
+			_ai_hit()
+		return 0
+
+	# Jauh -> tembak
+	if dist > shoot_distance:
+		if shoot_cd <= 0.0:
+			_ai_shoot()
+		return 0
+
+	# Menengah -> maju
+	if dist > advance_distance or advance_in_gap:
+		return _dir_to_player()
+
+	return 0
+
+
 # === HELPER ===
+func _is_busy() -> bool:
+	return is_attacking or is_dashing or is_blocking
+
+
 func _validate_player() -> void:
 	if player != null and not is_instance_valid(player):
 		player = null
@@ -278,6 +241,17 @@ func _validate_player() -> void:
 
 func _player_valid() -> bool:
 	return player != null and is_instance_valid(player)
+
+
+func _player_is_attacking() -> bool:
+	return _player_valid() and player.get("is_attacking") == true
+
+
+func _dir_to_player() -> int:
+	if not _player_valid():
+		return 0
+	var dx: float = player.global_position.x - global_position.x
+	return int(sign(dx)) if abs(dx) > 12.0 else 0
 
 
 func _regen_stamina(delta: float) -> void:
@@ -300,10 +274,9 @@ func _face(dir: int) -> void:
 
 
 func _face_player() -> void:
-	if _player_valid():
-		var d := int(sign(player.global_position.x - global_position.x))
-		if d != 0:
-			_face(d)
+	var d := _dir_to_player()
+	if d != 0:
+		_face(d)
 
 
 func _facing() -> int:
@@ -321,35 +294,8 @@ func _update_animation(direction: int) -> void:
 		$AnimatedSprite2D.play("idle")
 
 
-func _player_is_attacking() -> bool:
-	return _player_valid() and player.get("is_attacking") == true
-
-
-func _player_is_blocking() -> bool:
-	return _player_valid() and player.get("is_blocking") == true
-
-
-func _player_in_melee() -> bool:
-	if not _player_valid():
-		return false
-	var dx: float = abs(player.global_position.x - global_position.x)
-	var dy: float = abs(player.global_position.y - global_position.y)
-	return dx <= attack_range * 1.3 and dy < 150.0
-
-
-# Deteksi player selesai menyerang (tebasan/laser meleset) -> buka jendela balasan
-func _track_player_attack() -> void:
-	var now := _player_is_attacking()
-	if prev_player_attacking and not now:
-		punish_timer = 0.6
-	prev_player_attacking = now
-
-
-# === FUNGSI KEPUTUSAN AI ===
-# Cari laser yang mengarah ke boss lalu loncat tepat waktu
-func _dodge_incoming_laser() -> void:
-	if dodge_cooldown > 0.0 or not is_on_floor() or is_blocking:
-		return
+# Ada laser (dari player) yang mengarah ke musuh dan sudah dekat?
+func _laser_incoming() -> bool:
 	for n in get_parent().get_children():
 		if n == self or n == player or not (n is Node2D):
 			continue
@@ -360,151 +306,72 @@ func _dodge_incoming_laser() -> void:
 			continue
 		var rel: float = global_position.x - n.global_position.x
 		if d.x * rel <= 0.0:
-			continue # laser menjauh (milik boss sendiri)
-		if abs(rel) > 350.0 or abs(n.global_position.y - global_position.y) > 140.0:
+			continue # laser menjauh (milik musuh sendiri)
+		if abs(rel) > laser_dodge_distance or abs(n.global_position.y - global_position.y) > 140.0:
 			continue
-		dodge_cooldown = 0.6
-		if randf() < minf(reaction_now + 0.25, 0.95):
-			_ai_jump()
-		return
+		return true
+	return false
 
 
-func _react_to_player(adx: float, ady: float) -> void:
-	if reaction_timer > 0.0 or not _player_is_attacking():
-		return
-	if adx > attack_range * 1.6 or ady > 150.0:
-		return # Jauh: ditangani _dodge_incoming_laser
-	reaction_timer = 0.7
-
-	if randf() > reaction_now:
-		return
-
-	if randf() < 0.6 and current_sta >= BLOCK_MIN_STAMINA:
-		_ai_block(0.7)
-	elif current_sta >= DASH_STAMINA_COST:
-		_ai_dash(-_facing()) # Mundur menghindari tebasan
-	elif current_sta >= BLOCK_MIN_STAMINA:
-		_ai_block(0.7)
-
-
-func _ai_decide_close_combat(player_blocking: bool) -> void:
-	var t := _think_scale()
-
-	if player_blocking:
-		# Jangan buang tenaga memukul lawan yang sedang block; tunggu stamina-nya habis
-		var p_sta = player.get("current_sta")
-		if p_sta != null and p_sta < 25.0:
-			ai_timer = 0.5 * t
-			_ai_melee_attack()
-		else:
-			ai_timer = 0.3 * t
-		return
-
-	var aksi := randi() % 100
-	ai_timer = 0.9 * t
-
-	if aksi < 60:
-		_ai_melee_attack()
-	elif aksi < 72 and current_sta >= BLOCK_MIN_STAMINA:
-		_ai_block(0.8)
-	elif aksi < 85 and current_sta >= DASH_STAMINA_COST:
-		_ai_dash(-_facing())
-	else:
-		ai_timer = 0.3 * t
-
-
-func _ai_decide_ranged_combat(adx: float, ady: float) -> void:
-	var t := _think_scale()
-	ai_timer = 1.2 * t
-	var aksi := randi() % 100
-	var dash_chance := 10 + (_phase() - 1) * 10 # 10% / 20% / 30%
-
-	# Laser hanya ditembak kalau player sejajar (laser lurus horizontal)
-	if ady < 110.0 and adx > attack_range * 2.5 and aksi < 40:
-		_ai_shoot_laser()
-	elif adx > 380.0 and current_sta >= 60.0 and aksi < 40 + dash_chance:
-		_ai_dash(_facing())
-	elif aksi < 40 + dash_chance + 10:
-		_ai_jump()
-	else:
-		ai_timer = 0.4 * t
-
-
-# === AKSI AI ===
+# === AKSI ===
 func _ai_jump() -> void:
 	if not is_on_floor() or is_blocking:
 		return
 	velocity.y = JUMP_VELOCITY
-	jump_cooldown = 1.0
+	jump_cd = JUMP_COOLDOWN
 
 
-func _ai_melee_attack() -> void:
-	if not is_on_floor() or is_attacking or is_blocking or is_dashing:
+func _ai_hit() -> void:
+	if not is_on_floor() or _is_busy():
 		return
 	is_attacking = true
-	var swings := randi_range(1, _max_combo())
-	for i in swings:
-		if is_dead:
-			break
-		if i > 0:
-			# Kombo lanjutan hanya jika player masih dalam jangkauan
-			if not _player_in_melee():
-				break
-			_face_player()
-		await _swing_once()
-	is_attacking = false
-
-
-func _swing_once() -> void:
+	hit_cd = HIT_COOLDOWN
 	sword_has_hit = false
-	if _player_valid() and abs(player.global_position.x - global_position.x) > 45.0:
-		velocity.x = _facing() * LUNGE_SPEED
 	if has_node("Sword/CollisionShape2D"):
 		$Sword/CollisionShape2D.set_deferred("disabled", false)
 	$AnimatedSprite2D.play("attack")
 	await $AnimatedSprite2D.animation_finished
 	if has_node("Sword/CollisionShape2D"):
 		$Sword/CollisionShape2D.set_deferred("disabled", true)
-
-
-func _ai_shoot_laser() -> void:
-	if not is_on_floor() or is_attacking or is_blocking or is_dashing:
-		return
-	is_attacking = true
-	var shots := 1 + (1 if _phase() >= 2 else 0) + (1 if _phase() >= 3 else 0)
-
-	for i in shots:
-		if is_dead:
-			break
-		_face_player()
-		$AnimatedSprite2D.play("attack2")
-
-		var laser = LASER_SCENE.instantiate()
-		var dir = _facing()
-		laser.direction = Vector2(dir, 0)
-		if "damage" in laser:
-			laser.damage = laser_damage_now
-		laser.global_position = self.global_position + Vector2(dir * 70, 50)
-		get_parent().add_child(laser)
-
-		await $AnimatedSprite2D.animation_finished
-
 	is_attacking = false
 
 
-func _ai_block(duration: float) -> void:
-	if not is_on_floor() or is_attacking or is_dashing or current_sta <= 0:
+func _ai_shoot() -> void:
+	if not is_on_floor() or _is_busy():
 		return
-	is_blocking = true
-	block_timer = duration
-	velocity.x = 0
+	is_attacking = true
+	shoot_cd = SHOOT_COOLDOWN
+	_face_player()
 	$AnimatedSprite2D.play("attack2")
+
+	var laser = LASER_SCENE.instantiate()
+	var dir = _facing()
+	laser.direction = Vector2(dir, 0)
+	if "damage" in laser:
+		laser.damage = laser_damage_now
+	laser.global_position = self.global_position + Vector2(dir * 70, 50)
+	get_parent().add_child(laser)
+
+	await $AnimatedSprite2D.animation_finished
+	is_attacking = false
+
+
+# Mengembalikan true kalau block berhasil dimulai
+func _ai_block() -> bool:
+	if not is_on_floor() or _is_busy() or current_sta < BLOCK_MIN_STAMINA:
+		return false
+	is_blocking = true
+	block_timer = BLOCK_DURASI
+	velocity.x = 0
+	$AnimatedSprite2D.play("attack2") # Animasi block (sama seperti player)
+	return true
 
 
 func _ai_dash(dir: int) -> void:
-	if is_dashing or is_attacking or is_blocking or current_sta < DASH_STAMINA_COST:
+	if _is_busy() or current_sta < DASH_STAMINA_COST:
 		return
 	use_stamina(DASH_STAMINA_COST)
+	dash_cd = DASH_COOLDOWN
 	dash_dir = dir
 	is_dashing = true
 	$AnimatedSprite2D.play("dash")
@@ -527,6 +394,7 @@ func _on_sword_body_entered(body: Node2D) -> void:
 		if camera != null and camera.has_method("add_trauma"):
 			camera.add_trauma(0.5)
 		body.take_damage(sword_damage_now)
+		Sound.play_sfx("hit")
 
 
 # === SISTEM PENGURANGAN STAT ===
@@ -542,12 +410,7 @@ func take_damage(amount: int) -> void:
 		return
 
 	if is_blocking:
-		# Serangan diblok -> sering langsung membalas (riposte)
-		if randf() < minf(reaction_now + 0.2, 0.9):
-			is_blocking = false
-			ai_timer = 0.0
-			punish_timer = 0.5
-		return
+		return # Serangan diblok
 
 	current_hp -= amount
 	current_hp = clamp(current_hp, 0, max_hp)
