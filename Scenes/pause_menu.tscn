@@ -27,13 +27,16 @@ theme_override_constants/separation = 12
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=441781501]
 layout_mode = 2
+theme_override_font_sizes/font_size = 30
 text = "PAUSED"
 horizontal_alignment = 1
 
 [node name="ResumeButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1530403410]
 layout_mode = 2
 text = "RESUME"
+flat = true
 
 [node name="MainMenu" type="Button" parent="CenterContainer/VBoxContainer" unique_id=967876926]
 layout_mode = 2
 text = "MAIN MENU"
+flat = true

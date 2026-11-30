@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://byfpi0gmbipst"]
 
-[ext_resource type="Script" uid="uid://nqydaoidewvh" path="res://Scripts/back.gd" id="1_h44gi"]
+[ext_resource type="Script" uid="uid://bf028ub6p8qhj" path="res://Scripts/setting.gd" id="1_47wfv"]
+[ext_resource type="Script" uid="uid://h7oyqr6y0h7n" path="res://Scripts/settingback.gd" id="2_47wfv"]
 
-[node name="Setting" type="Control" unique_id=717257383]
+[node name="Setting" type="CanvasLayer" unique_id=1596960368]
+layer = 10
+script = ExtResource("1_47wfv")
+
+[node name="Setting" type="Control" parent="." unique_id=2140207611]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,13 +15,75 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Container" type="Container" parent="." unique_id=283512748]
-layout_mode = 0
-offset_left = 1094.0
-offset_top = 595.0
-offset_right = 1134.0
-offset_bottom = 635.0
+[node name="Dim" type="ColorRect" parent="Setting" unique_id=1799841128]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.40784314)
 
-[node name="Back" type="Button" parent="Container" unique_id=2054042519]
+[node name="Panel" type="PanelContainer" parent="Setting" unique_id=643734194]
+custom_minimum_size = Vector2(400, 300)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Tittle" type="Label" parent="Setting/Panel" unique_id=1932005580]
 layout_mode = 2
-script = ExtResource("1_h44gi")
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "SETTING"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Setting/Panel" unique_id=986626129]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 40
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Setting/Panel/VBoxContainer" unique_id=1773090968]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Volume" type="Label" parent="Setting/Panel/VBoxContainer/HBoxContainer" unique_id=1457169447]
+layout_mode = 2
+text = "VOLUME"
+
+[node name="HSlider" type="HSlider" parent="Setting/Panel/VBoxContainer/HBoxContainer" unique_id=11896465]
+custom_minimum_size = Vector2(315, 0)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Setting/Panel/VBoxContainer" unique_id=1937634187]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="FullscreenLabel" type="Label" parent="Setting/Panel/VBoxContainer/HBoxContainer2" unique_id=2091472380]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "FULLSCREEN"
+
+[node name="Fullscreen" type="CheckButton" parent="Setting/Panel/VBoxContainer/HBoxContainer2" unique_id=1823551611]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Back" type="Button" parent="Setting/Panel" unique_id=2054042519]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(-10, -10)
+flat = true
+script = ExtResource("2_47wfv")

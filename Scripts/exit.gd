@@ -1,8 +1,8 @@
 extends Button
 
-func _ready() -> void:
-	self.text = "EXIT"
-	
+var tween: Tween
+
+func _ready():
 	self.add_theme_color_override("font_hover_color", Color.YELLOW)
 	
 	var hover_style = StyleBoxFlat.new()
@@ -10,6 +10,17 @@ func _ready() -> void:
 	self.add_theme_stylebox_override("hover", hover_style)
 	
 	self.pressed.connect(_button_pressed)
+	self.mouse_entered.connect(_on_hover.bind(true))
+	self.mouse_exited.connect(_on_hover.bind(false))
+
+func _on_hover(hovering: bool):
+	pivot_offset = size / 2
 	
+	if tween:
+		tween.kill()
+	tween = create_tween()
+	var target = Vector2(1.08, 1.08) if hovering else Vector2.ONE
+	tween.tween_property(self, "scale", target, 0.12)
+
 func _button_pressed() -> void:
 	get_tree().quit()

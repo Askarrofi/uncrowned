@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://b4c3xvv5wcabs"]
+
+[ext_resource type="Script" uid="uid://dulj4smdjwi1r" path="res://keybind.gd" id="1_tdrel"]
+[ext_resource type="Script" uid="uid://crmoikfm6sa50" path="res://Scripts/presseverything.gd" id="2_p522m"]
+
+[node name="Keybind" type="Control" unique_id=1998042261]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tdrel")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=602768519]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1833603326]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -77.0
+offset_top = 12.0
+offset_right = 77.0
+offset_bottom = 62.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 36
+text = "KEYBIND"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=855016830]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 0
+offset_left = 216.0
+offset_top = 208.0
+offset_right = 416.0
+offset_bottom = 413.0
+theme_override_constants/separation = 50
+
+[node name="Move" type="Label" parent="VBoxContainer" unique_id=1865451726]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = ": MOVE"
+
+[node name="Jump" type="Label" parent="VBoxContainer" unique_id=1491495214]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = ": JUMP"
+
+[node name="Dash" type="Label" parent="VBoxContainer" unique_id=494122725]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = ": DASH"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=741695332]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 0
+offset_left = 867.0
+offset_top = 210.0
+offset_right = 1072.0
+offset_bottom = 415.0
+theme_override_constants/separation = 50
+
+[node name="MeeleAttack" type="Label" parent="VBoxContainer2" unique_id=116907838]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = ": MEELE ATTACK"
+
+[node name="RangeAttack" type="Label" parent="VBoxContainer2" unique_id=321669242]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = ": RANGE ATTACK"
+
+[node name="Block" type="Label" parent="VBoxContainer2" unique_id=1043072855]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = ": BLOCK"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="." unique_id=1507245569]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 0
+offset_left = 96.0
+offset_top = 211.0
+offset_right = 296.0
+offset_bottom = 416.0
+theme_override_constants/separation = 50
+
+[node name="A_D" type="Label" parent="VBoxContainer3" unique_id=1429654677]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "A/D"
+
+[node name="W" type="Label" parent="VBoxContainer3" unique_id=1767379287]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "W/SPACE"
+
+[node name="Dash" type="Label" parent="VBoxContainer3" unique_id=381896409]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "SHIFT"
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="." unique_id=1241538799]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 0
+offset_left = 698.0
+offset_top = 212.0
+offset_right = 898.0
+offset_bottom = 417.0
+theme_override_constants/separation = 50
+
+[node name="LeftClick" type="Label" parent="VBoxContainer4" unique_id=2034423445]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "LEFT CLICK"
+
+[node name="W" type="Label" parent="VBoxContainer4" unique_id=2048145093]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Q"
+
+[node name="Dash" type="Label" parent="VBoxContainer4" unique_id=134089769]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "RIGHT CLICK"
+
+[node name="Label" type="Label" parent="." unique_id=860317550]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -36.0
+offset_right = 140.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "KETUK DIMANA SAJA UNTUK LANJUT"
+script = ExtResource("2_p522m")
