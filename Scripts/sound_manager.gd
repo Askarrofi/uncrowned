@@ -36,3 +36,7 @@ func play_sfx(sound_name: String):
 	sfx_player.connect("finished", sfx_player.queue_free)
 	add_child(sfx_player)
 	sfx_player.play()
+
+func stop_music():
+	if bgm_player and bgm_player.playing:
+		bgm_player.stop()
