@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://das4i5duou3i1" path="res://Scripts/pause_menu.gd" id="1_emv3i"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1985324392]
+layer = 101
 script = ExtResource("1_emv3i")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1786152729]

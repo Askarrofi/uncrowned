@@ -87,6 +87,12 @@ var is_blocking = false
 var is_dead = false
 var stamina_regen_timer: float = 0.0
 
+# === PARRY ===
+var attack_start_ms := 0 # \\update
+var knockback_timer := 0.0 # \\update
+var parry_immune_until_ms := 0 # \\update
+# =============
+
 # === VARIABEL AI ===
 var player: CharacterBody2D
 var sight_range: float = 1000.0
@@ -100,6 +106,7 @@ var sword_has_hit = false
 
 
 func _ready() -> void:
+	Engine.time_scale = 1.0 # \\update
 	_apply_rewind_scaling()
 
 	if health_bar != null:
@@ -147,6 +154,13 @@ func _physics_process(delta: float) -> void:
 		velocity.x = 0
 		move_and_slide()
 		return
+
+	# 1b. KNOCKBACK (AI diabaikan sebentar)
+	if knockback_timer > 0.0: # \\update
+		knockback_timer -= delta # \\update
+		velocity.x = move_toward(velocity.x, 0, 1500 * delta) # \\update
+		move_and_slide() # \\update
+		return # \\update
 
 	# 2. REGEN STAMINA & COOLDOWN
 	_regen_stamina(delta)
@@ -325,6 +339,7 @@ func _ai_hit() -> void:
 	if not is_on_floor() or _is_busy():
 		return
 	is_attacking = true
+	attack_start_ms = Time.get_ticks_msec() # \\update
 	hit_cd = HIT_COOLDOWN
 	sword_has_hit = false
 	if has_node("Sword/CollisionShape2D"):
@@ -385,16 +400,36 @@ func _ai_dash(dir: int) -> void:
 	is_dashing = false
 
 
+# === KNOCKBACK (dipanggil oleh Parry) ===
+func apply_knockback(dir: float, force: float) -> void: # \\update
+	velocity.x = dir * force # \\update
+	velocity.y = -150.0 # \\update
+	knockback_timer = 0.25 # \\update
+
+
+func on_parried() -> void: # \\update
+	parry_immune_until_ms = Time.get_ticks_msec() + 600 # \\update
+	sword_has_hit = true # \\update
+	if has_node("Sword/CollisionShape2D"): # \\update
+		$Sword/CollisionShape2D.set_deferred("disabled", true) # \\update
+
+
 # === DAMAGE KE PLAYER ===
 func _on_sword_body_entered(body: Node2D) -> void:
 	if is_dead or body == self or sword_has_hit:
 		return
+	if Parry.try_parry(self, body): # \\update
+		sword_has_hit = true # \\update
+		return # \\update
 	if body.has_method("take_damage"):
 		sword_has_hit = true
-		if camera != null and camera.has_method("add_trauma"):
-			camera.add_trauma(0.5)
-		body.take_damage(sword_damage_now)
-		Sound.play_sfx("hit")
+		Parry.deal_damage(body, sword_damage_now, _hit_feedback) # \\update
+
+
+func _hit_feedback() -> void: # \\update
+	if camera != null and camera.has_method("add_trauma"): # \\update
+		camera.add_trauma(0.5) # \\update
+	Sound.play_sfx("hit") # \\update
 
 
 # === SISTEM PENGURANGAN STAT ===
@@ -408,6 +443,9 @@ func use_stamina(amount: float) -> void:
 func take_damage(amount: int) -> void:
 	if is_dead:
 		return
+
+	if Time.get_ticks_msec() < parry_immune_until_ms: # \\update
+		return # \\update
 
 	if is_blocking:
 		return # Serangan diblok

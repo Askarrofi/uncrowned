@@ -3,7 +3,7 @@ extends CanvasLayer
 var rect: ColorRect
 var changing := false
 var rewind: Node
-const  time_rewind = preload("res://Scenes/time_rewind.tscn")
+const time_rewind = preload("res://Scenes/time_rewind.tscn")
 
 
 func _ready() -> void:
@@ -18,11 +18,15 @@ func _ready() -> void:
 	rect.add_child(rewind)
 	add_child(rect)
 
+func is_busy() -> bool:
+	return changing
+
 func change_scene(path: String, duration: float = 0.5) -> void:
 	if changing:
 		return
 	changing = true
 	rect.mouse_filter = Control.MOUSE_FILTER_STOP   # blokir klik saat transisi
+	get_tree().root.set_disable_input(true)          # blokir keyboard/mouse/pause selama transisi
 
 	var t_out = create_tween()
 	t_out.tween_property(rect, "modulate:a", 1.0, duration)
@@ -38,4 +42,5 @@ func change_scene(path: String, duration: float = 0.5) -> void:
 	await t_in.finished
 
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	get_tree().root.set_disable_input(false)         # input aktif lagi
 	changing = false

@@ -11,6 +11,12 @@ const JUMP_VELOCITY = -500.0
 var is_attacking = false
 var is_dashing = false
 
+# === PARRY ===
+var attack_start_ms := 0 # \\update
+var knockback_timer := 0.0 # \\update
+var parry_immune_until_ms := 0 # \\update
+# =============
+
 # === TAMBAHAN SISTEM STAMINA (State & Biaya) ===
 var is_blocking = false
 var stamina_regen_timer: float = 0.0
@@ -28,7 +34,7 @@ const LASER_SCENE = preload("res://Scenes/laser.tscn")
 # === TAMBAHAN SISTEM HP & STAMINA (Variabel) ===
 @export var health_bar: TextureProgressBar
 @export var stamina_bar: TextureProgressBar
-@export var max_hp: int = 10000
+@export var max_hp: int = 10
 var current_hp: int
 
 @export var max_sta: int = 100
@@ -37,6 +43,7 @@ var current_sta: float
 # ===========================================
 
 func _ready():
+	Engine.time_scale = 1.0 # \\update
 	hp_changed.connect(health_bar.update_health)
 	# Pastikan script StaminaBar memiliki fungsi update_stamina(current, max)
 	sta_changed.connect(stamina_bar.update_stamina) 
@@ -63,6 +70,14 @@ func _physics_process(delta: float) -> void:
 
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+
+	# === KNOCKBACK (input diabaikan sebentar) ===
+	if knockback_timer > 0.0: # \\update
+		knockback_timer -= delta # \\update
+		velocity.x = move_toward(velocity.x, 0, 1500 * delta) # \\update
+		move_and_slide() # \\update
+		return # \\update
+	# ============================================
 		
 	# === MODIFIKASI DASH (Hanya bisa dash jika stamina cukup) ===
 	if Input.is_action_just_pressed("dash") and not is_dashing and not is_attacking and not is_blocking:
@@ -98,6 +113,7 @@ func _physics_process(delta: float) -> void:
 		
 	if Input.is_action_just_pressed("left_click") and is_on_floor() and not is_attacking and not is_blocking:
 		is_attacking = true
+		attack_start_ms = Time.get_ticks_msec() # \\update
 		$Sword/CollisionShape2D.disabled = false
 		$AnimatedSprite2D.play("attack")
 		await $AnimatedSprite2D.animation_finished
@@ -159,14 +175,29 @@ func _get_enemies() -> Array:
 			result.append(n)
 	return result
 
+func apply_knockback(dir: float, force: float) -> void: # \\update
+	velocity.x = dir * force # \\update
+	velocity.y = -150.0 # \\update
+	knockback_timer = 0.25 # \\update
+
+func on_parried() -> void: # \\update
+	parry_immune_until_ms = Time.get_ticks_msec() + 600 # \\update
+	$Sword/CollisionShape2D.set_deferred("disabled", true) # \\update
+
 func _on_sword_body_entered(body: Node2D) -> void:
 	print("Hit: ", body.name)
-	camera.add_trauma(0.5)
+	if Parry.try_parry(self, body): # \\update
+		return # \\update
 	if body.has_method("take_damage"): 
-		body.take_damage(50)
-		Sound.play_sfx("hit")
+		Parry.deal_damage(body, 50, _hit_feedback) # \\update
+
+func _hit_feedback() -> void: # \\update
+	camera.add_trauma(0.5) # \\update
+	Sound.play_sfx("hit") # \\update
 
 func take_damage(amount: int):
+	if Time.get_ticks_msec() < parry_immune_until_ms: # \\update
+		return # \\update
 	# === LOGIKA REDUKSI DAMAGE SAAT BLOCK ===
 	if is_blocking:
 		# Jika sedang nge-block, damage diabaikan atau bisa dikurangi (contoh di bawah damage diabaikan)
@@ -202,4 +233,4 @@ func die():
 	player_died.emit()
 	print("Player telah mati!")
 	queue_free()
-	FD.change_scene("res://Scenes/mainmenu.tscn")
+	FD.change_scene("res://Scenes/death.tscn")

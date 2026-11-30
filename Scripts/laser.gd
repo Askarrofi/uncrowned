@@ -23,7 +23,7 @@ func explode() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	print("Hit: ", body.name)
-	camera.add_trauma(0.5)
 	if body.has_method("take_damage"): 
 		body.take_damage(10)
+		camera.add_trauma(0.5)
 	explode()
