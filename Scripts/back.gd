@@ -15,3 +15,10 @@ func _ready():
 func _button_pressed():
 	SM.go_back()
 	
+
+func _on_pressed() -> void:
+	Sound.play_sfx("ui_click")
+
+
+func _on_mouse_entered() -> void:
+	Sound.play_sfx("ui_hover")

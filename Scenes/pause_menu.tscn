@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://xr0akrgormpr"]
 
 [ext_resource type="Script" uid="uid://das4i5duou3i1" path="res://Scripts/pause_menu.gd" id="1_emv3i"]
+[ext_resource type="FontFile" uid="uid://bl36a71any2tr" path="res://Assets/Font/pristina/PRISTINA.TTF" id="2_k0w1u"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1985324392]
 layer = 101
@@ -28,16 +29,24 @@ theme_override_constants/separation = 12
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=441781501]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_k0w1u")
 theme_override_font_sizes/font_size = 30
 text = "PAUSED"
 horizontal_alignment = 1
 
 [node name="ResumeButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1530403410]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_k0w1u")
 text = "RESUME"
 flat = true
 
 [node name="MainMenu" type="Button" parent="CenterContainer/VBoxContainer" unique_id=967876926]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_k0w1u")
 text = "MAIN MENU"
 flat = true
+
+[connection signal="mouse_entered" from="CenterContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_mouse_entered"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="mouse_entered" from="CenterContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_mouse_entered"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]

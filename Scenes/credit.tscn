@@ -26,3 +26,6 @@ offset_top = 595.0
 offset_right = 1102.0
 offset_bottom = 603.0
 script = ExtResource("1_8u2iu")
+
+[connection signal="mouse_entered" from="Back" to="Back" method="_on_mouse_entered"]
+[connection signal="pressed" from="Back" to="Back" method="_on_pressed"]

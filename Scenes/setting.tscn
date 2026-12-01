@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bf028ub6p8qhj" path="res://Scripts/setting.gd" id="1_47wfv"]
 [ext_resource type="Script" uid="uid://h7oyqr6y0h7n" path="res://Scripts/settingback.gd" id="2_47wfv"]
+[ext_resource type="FontFile" uid="uid://bl36a71any2tr" path="res://Assets/Font/pristina/PRISTINA.TTF" id="2_cegie"]
 
 [node name="Setting" type="CanvasLayer" unique_id=1596960368]
 layer = 10
@@ -42,6 +43,7 @@ grow_vertical = 2
 [node name="Tittle" type="Label" parent="Setting/Panel" unique_id=1932005580]
 layout_mode = 2
 size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("2_cegie")
 theme_override_font_sizes/font_size = 30
 text = "SETTING"
 horizontal_alignment = 1
@@ -58,6 +60,7 @@ theme_override_constants/separation = 14
 
 [node name="Volume" type="Label" parent="Setting/Panel/VBoxContainer/HBoxContainer" unique_id=1457169447]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_cegie")
 text = "VOLUME"
 
 [node name="HSlider" type="HSlider" parent="Setting/Panel/VBoxContainer/HBoxContainer" unique_id=11896465]
@@ -73,11 +76,13 @@ theme_override_constants/separation = 10
 [node name="FullscreenLabel" type="Label" parent="Setting/Panel/VBoxContainer/HBoxContainer2" unique_id=2091472380]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_cegie")
 text = "FULLSCREEN"
 
 [node name="Fullscreen" type="CheckButton" parent="Setting/Panel/VBoxContainer/HBoxContainer2" unique_id=1823551611]
 layout_mode = 2
 size_flags_horizontal = 8
+theme_override_fonts/font = ExtResource("2_cegie")
 
 [node name="Back" type="Button" parent="Setting/Panel" unique_id=2054042519]
 layout_mode = 2
@@ -87,3 +92,6 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(-10, -10)
 flat = true
 script = ExtResource("2_47wfv")
+
+[connection signal="mouse_entered" from="Setting/Panel/Back" to="." method="_on_back_mouse_entered"]
+[connection signal="pressed" from="Setting/Panel/Back" to="." method="_on_back_pressed"]

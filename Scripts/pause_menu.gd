@@ -29,3 +29,19 @@ func mainmenu():
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	FD.change_scene("res://Scenes/mainmenu.tscn")
+
+
+func _on_resume_button_pressed() -> void:
+	Sound.play_sfx("ui_click")
+
+
+func _on_main_menu_pressed() -> void:
+	Sound.play_sfx("ui_click")
+
+
+func _on_resume_button_mouse_entered() -> void:
+	Sound.play_sfx("ui_hover")
+
+
+func _on_main_menu_mouse_entered() -> void:
+	Sound.play_sfx("ui_hover")

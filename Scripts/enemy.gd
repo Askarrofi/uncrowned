@@ -91,6 +91,7 @@ var stamina_regen_timer: float = 0.0
 var attack_start_ms := 0 # \\update
 var knockback_timer := 0.0 # \\update
 var parry_immune_until_ms := 0 # \\update
+var stun_timer := 0.0 # \\update
 # =============
 
 # === VARIABEL AI ===
@@ -103,6 +104,11 @@ var jump_cd: float = 0.0
 var block_timer: float = 0.0
 var dash_dir: int = 1
 var sword_has_hit = false
+
+# === SFX LANGKAH ===
+var step_timer := 0.0
+const STEP_INTERVAL := 0.35
+const MISS_CHECK_DELAY := 0.15    # detik setelah ayunan dimulai untuk cek kena/meleset
 
 
 func _ready() -> void:
@@ -162,6 +168,17 @@ func _physics_process(delta: float) -> void:
 		move_and_slide() # \\update
 		return # \\update
 
+	# 1c. STUN
+	if stun_timer > 0.0: # \\update
+		stun_timer -= delta # \\update
+		velocity.x = move_toward(velocity.x, 0, 500 * delta) # \\update
+		if not is_attacking: # \\update
+			$AnimatedSprite2D.play("idle") # \\update
+		if stun_timer <= 0.0: # \\update
+			$AnimatedSprite2D.modulate = Color.WHITE # \\update
+		move_and_slide() # \\update
+		return # \\update
+
 	# 2. REGEN STAMINA & COOLDOWN
 	_regen_stamina(delta)
 	shoot_cd = maxf(shoot_cd - delta, 0.0)
@@ -200,6 +217,15 @@ func _physics_process(delta: float) -> void:
 
 	# 5. ANIMASI
 	_update_animation(direction)
+
+	# 6. SFX LANGKAH KAKI
+	if is_on_floor() and direction != 0 and not _is_busy():
+		step_timer -= delta
+		if step_timer <= 0.0:
+			Sound.play_sfx("walk")
+			step_timer = STEP_INTERVAL
+	else:
+		step_timer = 0.0
 
 	move_and_slide()
 
@@ -331,6 +357,7 @@ func _laser_incoming() -> bool:
 func _ai_jump() -> void:
 	if not is_on_floor() or is_blocking:
 		return
+	Sound.play_sfx("jump")
 	velocity.y = JUMP_VELOCITY
 	jump_cd = JUMP_COOLDOWN
 
@@ -345,6 +372,9 @@ func _ai_hit() -> void:
 	if has_node("Sword/CollisionShape2D"):
 		$Sword/CollisionShape2D.set_deferred("disabled", false)
 	$AnimatedSprite2D.play("attack")
+	await get_tree().create_timer(MISS_CHECK_DELAY).timeout   # saat pedang lewat
+	if not sword_has_hit:
+		Sound.play_sfx("enemy_miss")   # meleset
 	await $AnimatedSprite2D.animation_finished
 	if has_node("Sword/CollisionShape2D"):
 		$Sword/CollisionShape2D.set_deferred("disabled", true)
@@ -389,6 +419,7 @@ func _ai_dash(dir: int) -> void:
 	dash_cd = DASH_COOLDOWN
 	dash_dir = dir
 	is_dashing = true
+	Sound.play_sfx("dash")
 	$AnimatedSprite2D.play("dash")
 	# Tembus HANYA player saat dash (lantai & tembok tetap solid)
 	var dash_target = player
@@ -407,6 +438,13 @@ func apply_knockback(dir: float, force: float) -> void: # \\update
 	knockback_timer = 0.25 # \\update
 
 
+func apply_stun(duration: float) -> void: # \\update
+	stun_timer = duration # \\update
+	is_blocking = false # \\update
+	if has_node("Sword/CollisionShape2D"): # \\update
+		$Sword/CollisionShape2D.set_deferred("disabled", true) # \\update
+	$AnimatedSprite2D.modulate = Color(1.0, 0.9, 0.3) # \\update
+
 func on_parried() -> void: # \\update
 	parry_immune_until_ms = Time.get_ticks_msec() + 600 # \\update
 	sword_has_hit = true # \\update
@@ -423,13 +461,17 @@ func _on_sword_body_entered(body: Node2D) -> void:
 		return # \\update
 	if body.has_method("take_damage"):
 		sword_has_hit = true
-		Parry.deal_damage(body, sword_damage_now, _hit_feedback) # \\update
+		if body.get("is_blocking") == true:
+			Sound.play_sfx("blocked")        # diblok, langsung bunyi
+		else:
+			Sound.play_sfx("enemy_attack")   # kena
+		Parry.deal_damage(body, sword_damage_now, _hit_feedback, self) # \\update
 
 
 func _hit_feedback() -> void: # \\update
-	if camera != null and camera.has_method("add_trauma"): # \\update
-		camera.add_trauma(0.5) # \\update
-	Sound.play_sfx("hit") # \\update
+	#if camera != null and camera.has_method("add_trauma"): # \\update
+		#camera.add_trauma(0.5) # \\update
+	pass   # belum ada sfx "hit" di Sound; tambahkan entri "hit" lalu panggil Sound.play_sfx("hit") di sini
 
 
 # === SISTEM PENGURANGAN STAT ===

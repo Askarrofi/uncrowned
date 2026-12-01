@@ -15,7 +15,15 @@ var is_dashing = false
 var attack_start_ms := 0 # \\update
 var knockback_timer := 0.0 # \\update
 var parry_immune_until_ms := 0 # \\update
+var stun_timer := 0.0 # \\update
 # =============
+
+# === SFX ===
+var attack_hit := false           # true kalau serangan kena musuh / parry (untuk sfx miss)
+var step_timer := 0.0
+const STEP_INTERVAL := 0.35       # jarak waktu antar suara langkah
+const MISS_CHECK_DELAY := 0.15    # detik setelah ayunan dimulai untuk cek kena/meleset
+# ===========
 
 # === TAMBAHAN SISTEM STAMINA (State & Biaya) ===
 var is_blocking = false
@@ -34,7 +42,7 @@ const LASER_SCENE = preload("res://Scenes/laser.tscn")
 # === TAMBAHAN SISTEM HP & STAMINA (Variabel) ===
 @export var health_bar: TextureProgressBar
 @export var stamina_bar: TextureProgressBar
-@export var max_hp: int = 10
+@export var max_hp: int = 100
 var current_hp: int
 
 @export var max_sta: int = 100
@@ -77,6 +85,17 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, 1500 * delta) # \\update
 		move_and_slide() # \\update
 		return # \\update
+
+	# === STUN ===
+	if stun_timer > 0.0: # \\update
+		stun_timer -= delta # \\update
+		velocity.x = move_toward(velocity.x, 0, 500 * delta) # \\update
+		if not is_attacking:
+			$AnimatedSprite2D.play("idle")
+		if stun_timer <= 0.0: # \\update
+			$AnimatedSprite2D.modulate = Color.WHITE # \\update
+		move_and_slide() # \\update
+		return # \\update
 	# ============================================
 		
 	# === MODIFIKASI DASH (Hanya bisa dash jika stamina cukup) ===
@@ -84,6 +103,7 @@ func _physics_process(delta: float) -> void:
 		if current_sta >= DASH_STAMINA_COST:
 			use_stamina(DASH_STAMINA_COST) # Kurangi stamina
 			is_dashing = true
+			Sound.play_sfx("dash")
 			$AnimatedSprite2D.play("dash")
 			# Tembus HANYA musuh (lantai & tembok tetap solid), tidak peduli nomor layer
 			var enemies = _get_enemies()
@@ -97,6 +117,7 @@ func _physics_process(delta: float) -> void:
 	# ==============================================================
 		
 	if Input.is_action_just_pressed("up") and is_on_floor() and not is_blocking:
+		Sound.play_sfx("jump")
 		velocity.y = JUMP_VELOCITY
 	
 	if Input.is_action_just_pressed("ui_down") and not is_on_floor():
@@ -113,9 +134,13 @@ func _physics_process(delta: float) -> void:
 		
 	if Input.is_action_just_pressed("left_click") and is_on_floor() and not is_attacking and not is_blocking:
 		is_attacking = true
+		attack_hit = false
 		attack_start_ms = Time.get_ticks_msec() # \\update
 		$Sword/CollisionShape2D.disabled = false
 		$AnimatedSprite2D.play("attack")
+		await get_tree().create_timer(MISS_CHECK_DELAY).timeout   # saat pedang lewat
+		if not attack_hit:
+			Sound.play_sfx("player_miss")   # meleset
 		await $AnimatedSprite2D.animation_finished
 		$Sword/CollisionShape2D.disabled = true
 		is_attacking = false
@@ -124,7 +149,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("right_click") and is_on_floor() and not is_attacking and not is_dashing:
 		if current_sta > 0:
 			is_blocking = true
-			velocity.x = 0 # Menghentikan player saat nahan block
+			velocity.x = 0 # Menghentikan player saat nahan a
 			$AnimatedSprite2D.play("attack2") # Pastikan kamu punya animasi bernama "block"
 			use_stamina(BLOCK_DRAIN_RATE * delta) # Kurangi stamina pelan-pelan
 		else:
@@ -165,6 +190,16 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
 
+	# === SFX LANGKAH KAKI ===
+	if is_on_floor() and direction != 0 and not is_attacking and not is_blocking and not is_dashing:
+		step_timer -= delta
+		if step_timer <= 0.0:
+			Sound.play_sfx("walk")
+			step_timer = STEP_INTERVAL
+	else:
+		step_timer = 0.0
+	# ========================
+
 	move_and_slide()
 
 # Cari semua musuh di scene (node CharacterBody2D yang punya fungsi mati())
@@ -180,20 +215,35 @@ func apply_knockback(dir: float, force: float) -> void: # \\update
 	velocity.y = -150.0 # \\update
 	knockback_timer = 0.25 # \\update
 
+func apply_stun(duration: float) -> void: # \\update
+	stun_timer = duration # \\update
+	is_blocking = false # \\update
+	$Sword/CollisionShape2D.set_deferred("disabled", true) # \\update
+	$AnimatedSprite2D.modulate = Color(1.0, 0.9, 0.3) # \\update
+
 func on_parried() -> void: # \\update
+	attack_hit = true
 	parry_immune_until_ms = Time.get_ticks_msec() + 600 # \\update
 	$Sword/CollisionShape2D.set_deferred("disabled", true) # \\update
 
 func _on_sword_body_entered(body: Node2D) -> void:
 	print("Hit: ", body.name)
+	if attack_hit:          # satu ayunan hanya bisa kena satu kali
+		return
 	if Parry.try_parry(self, body): # \\update
+		attack_hit = true
 		return # \\update
 	if body.has_method("take_damage"): 
-		Parry.deal_damage(body, 50, _hit_feedback) # \\update
+		attack_hit = true
+		if body.get("is_blocking") == true:
+			Sound.play_sfx("blocked")         # diblok, langsung bunyi
+		else:
+			Sound.play_sfx("player_attack")   # kena
+		Parry.deal_damage(body, 50, _hit_feedback, self) # \\update
 
 func _hit_feedback() -> void: # \\update
-	camera.add_trauma(0.5) # \\update
-	Sound.play_sfx("hit") # \\update
+	#camera.add_trauma(0.5) # \\update
+	pass   # belum ada sfx "hit" di Sound; tambahkan entri "hit" lalu panggil Sound.play_sfx("hit") di sini
 
 func take_damage(amount: int):
 	if Time.get_ticks_msec() < parry_immune_until_ms: # \\update

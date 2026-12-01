@@ -47,3 +47,11 @@ func _save():
 	config.set_value("audio", "volume", volume_slider.value)
 	config.set_value("video", "fullscreen", fullscreen_check.button_pressed)
 	config.save(PATH)
+
+
+func _on_back_pressed() -> void:
+	Sound.play_sfx("ui_click")
+
+
+func _on_back_mouse_entered() -> void:
+	Sound.play_sfx("ui_hover")
