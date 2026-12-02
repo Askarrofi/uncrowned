@@ -91,7 +91,6 @@ var stamina_regen_timer: float = 0.0
 var attack_start_ms := 0 # \\update
 var knockback_timer := 0.0 # \\update
 var parry_immune_until_ms := 0 # \\update
-var stun_timer := 0.0 # \\update
 # =============
 
 # === VARIABEL AI ===
@@ -168,16 +167,6 @@ func _physics_process(delta: float) -> void:
 		move_and_slide() # \\update
 		return # \\update
 
-	# 1c. STUN
-	if stun_timer > 0.0: # \\update
-		stun_timer -= delta # \\update
-		velocity.x = move_toward(velocity.x, 0, 500 * delta) # \\update
-		if not is_attacking: # \\update
-			$AnimatedSprite2D.play("idle") # \\update
-		if stun_timer <= 0.0: # \\update
-			$AnimatedSprite2D.modulate = Color.WHITE # \\update
-		move_and_slide() # \\update
-		return # \\update
 
 	# 2. REGEN STAMINA & COOLDOWN
 	_regen_stamina(delta)
@@ -237,7 +226,7 @@ func _decide(dist: float) -> int:
 	# Player menembak -> melompat (musuh tetap lanjut ke pola jarak)
 	if jump_cd <= 0.0 and _laser_incoming():
 		_ai_jump()
-
+	
 	# Player memukul -> block
 	if _player_is_attacking() and dist <= block_trigger_distance:
 		if _ai_block():
@@ -265,7 +254,7 @@ func _decide(dist: float) -> int:
 		return _dir_to_player()
 
 	return 0
-
+	
 
 # === HELPER ===
 func _is_busy() -> bool:
@@ -437,13 +426,6 @@ func apply_knockback(dir: float, force: float) -> void: # \\update
 	velocity.y = -150.0 # \\update
 	knockback_timer = 0.25 # \\update
 
-
-func apply_stun(duration: float) -> void: # \\update
-	stun_timer = duration # \\update
-	is_blocking = false # \\update
-	if has_node("Sword/CollisionShape2D"): # \\update
-		$Sword/CollisionShape2D.set_deferred("disabled", true) # \\update
-	$AnimatedSprite2D.modulate = Color(1.0, 0.9, 0.3) # \\update
 
 func on_parried() -> void: # \\update
 	parry_immune_until_ms = Time.get_ticks_msec() + 600 # \\update

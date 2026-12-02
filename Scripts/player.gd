@@ -15,7 +15,6 @@ var is_dashing = false
 var attack_start_ms := 0 # \\update
 var knockback_timer := 0.0 # \\update
 var parry_immune_until_ms := 0 # \\update
-var stun_timer := 0.0 # \\update
 # =============
 
 # === SFX ===
@@ -86,16 +85,6 @@ func _physics_process(delta: float) -> void:
 		move_and_slide() # \\update
 		return # \\update
 
-	# === STUN ===
-	if stun_timer > 0.0: # \\update
-		stun_timer -= delta # \\update
-		velocity.x = move_toward(velocity.x, 0, 500 * delta) # \\update
-		if not is_attacking:
-			$AnimatedSprite2D.play("idle")
-		if stun_timer <= 0.0: # \\update
-			$AnimatedSprite2D.modulate = Color.WHITE # \\update
-		move_and_slide() # \\update
-		return # \\update
 	# ============================================
 		
 	# === MODIFIKASI DASH (Hanya bisa dash jika stamina cukup) ===
@@ -214,12 +203,6 @@ func apply_knockback(dir: float, force: float) -> void: # \\update
 	velocity.x = dir * force # \\update
 	velocity.y = -150.0 # \\update
 	knockback_timer = 0.25 # \\update
-
-func apply_stun(duration: float) -> void: # \\update
-	stun_timer = duration # \\update
-	is_blocking = false # \\update
-	$Sword/CollisionShape2D.set_deferred("disabled", true) # \\update
-	$AnimatedSprite2D.modulate = Color(1.0, 0.9, 0.3) # \\update
 
 func on_parried() -> void: # \\update
 	attack_hit = true

@@ -10,7 +10,7 @@ const ZOOM_AMOUNT := 1.15 # \\update
 const KNOCKBACK_FORCE := 700.0 # \\update
 const STUN_DURATION := 1.0             # lama stun bawaan, dipakai kalau kamu memanggil apply_stun() # \\update
 
-const EXPLODE_PATH := "res://Scenes/explode.tscn"   # scene percikan api saat parry # \\update
+const EXPLODE_PATH := "res://Scenes/spark.tscn"   # scene percikan api saat parry # \\update
 const IMPACT_DURATION := 0.08   # lama impact frame (detik nyata) # \\update
 const IMPACT_THRESHOLD := 0.45  # makin besar, makin banyak area jadi hitam # \\update
 const IMPACT_LAYER := 1         # layer di atas dunia game; naikkan kalau UI juga mau ikut hitam putih # \\update

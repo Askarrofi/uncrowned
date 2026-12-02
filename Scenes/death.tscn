@@ -43,4 +43,6 @@ offset_left = 529.0
 offset_top = 587.0
 offset_right = 627.0
 offset_bottom = 610.0
-text = "Skill Issue😂"
+theme_override_font_sizes/font_size = 25
+text = "GitGud"
+horizontal_alignment = 1
