@@ -4,7 +4,6 @@ class_name BossEnemy
 # === PRESERVED DARI ENEMY ASLI ===
 var posisi_awal: Vector2
 @export var time_rewind_scene: PackedScene
-@onready var camera = $"../Camera2D"
 # =================================
 
 # === SINYAL ===
@@ -111,6 +110,7 @@ const MISS_CHECK_DELAY := 0.15    # detik setelah ayunan dimulai untuk cek kena/
 
 
 func _ready() -> void:
+	$CanvasLayer/Stage.add_stage(rewind_count+1)
 	Engine.time_scale = 1.0 # \\update
 	_apply_rewind_scaling()
 
@@ -494,6 +494,7 @@ func time_rewind() -> void:
 
 
 func mati() -> void:
+	FT.kunci_pause()
 	if is_dead:
 		return
 	is_dead = true

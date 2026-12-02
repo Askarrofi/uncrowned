@@ -20,7 +20,7 @@ glow_blend_mode = 0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hu3kb"]
 shader = ExtResource("2_vv4ip")
-shader_parameter/glow_strength = 2.5400001206500002
+shader_parameter/glow_strength = 2.54000012065
 shader_parameter/threshold = 0.70800003363
 shader_parameter/cyan_color = Color(0, 1, 0.95, 1)
 shader_parameter/cyan_intensity = 8.308000347130001

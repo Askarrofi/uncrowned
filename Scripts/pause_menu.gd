@@ -10,6 +10,8 @@ func _ready():
 	mainmenu_button.pressed.connect(mainmenu)
 
 func _input(event):
+	if FT.is_busy():
+		return
 	if event.is_action_pressed("pause"):
 		toggle_pause()
 		get_viewport().set_input_as_handled()
