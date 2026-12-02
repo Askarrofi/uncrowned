@@ -158,11 +158,8 @@ func _spawn_explode(pos: Vector2) -> void: # \\update
 	elif fx is AnimatedSprite2D: # \\update
 		fx.play() # \\update
 
-	# hapus otomatis supaya tidak menumpuk di scene # \\update
-	get_tree().create_timer(1.5, true, false, true).timeout.connect(func(): # \\update
-		if is_instance_valid(fx): # \\update
-			fx.queue_free() # \\update
-	) # \\update
+	# cadangan: hapus otomatis kalau efeknya belum menghapus diri sendiri # \\update
+	get_tree().create_timer(1.5, true, false, true).timeout.connect(fx.queue_free) # \\update
 
 
 # zoom, getar kamera, suara, dan hit stop (dipakai parry) # \\update

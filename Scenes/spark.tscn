@@ -1,7 +1,13 @@
 [gd_scene format=3 uid="uid://bvi2tuhkaj4ix"]
 
+[ext_resource type="Shader" uid="uid://botjymgilryab" path="res://Shader/bloom.gdshader" id="1_wd3er"]
 [ext_resource type="Texture2D" uid="uid://26wxn1vkx7v4" path="res://Assets/spark.png" id="1_y6piv"]
 [ext_resource type="Script" uid="uid://8g7s7tix2und" path="res://Scripts/spark.gd" id="2_wd3er"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gusgu"]
+shader = ExtResource("1_wd3er")
+shader_parameter/glow_color = Color(1, 0.65, 0.2, 1)
+shader_parameter/glow_strength = 4.7110002237725
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dbcy5"]
 atlas = ExtResource("1_y6piv")
@@ -67,12 +73,22 @@ animations = [{
 "speed": 60.0
 }]
 
+[sub_resource type="Environment" id="Environment_gwcng"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 1.0
+glow_blend_mode = 0
+
 [node name="Spark" type="AnimatedSprite2D" unique_id=1355339140]
+material = SubResource("ShaderMaterial_gusgu")
 scale = Vector2(2, 2.058)
 sprite_frames = SubResource("SpriteFrames_gwcng")
 autoplay = "default"
 frame = 7
 frame_progress = 1.0
 script = ExtResource("2_wd3er")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2042950135]
+environment = SubResource("Environment_gwcng")
 
 [connection signal="animation_finished" from="." to="." method="_on_animation_finished"]

@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cj2hhto351h55" path="res://Assets/Menu/Buttons/Start Game.png" id="1_5326e"]
 [ext_resource type="Script" uid="uid://cldt4xuc5csij" path="res://Scripts/mainmenu.gd" id="1_eybw1"]
 [ext_resource type="Script" uid="uid://dkhvbf1d4dfjd" path="res://Scripts/start.gd" id="1_web8u"]
+[ext_resource type="Shader" uid="uid://by5ace8wulv5d" path="res://Scenes/button_glow.gdshader" id="2_vv4ip"]
 [ext_resource type="Script" uid="uid://civ2m4t0alphm" path="res://Scripts/bsetting.gd" id="2_web8u"]
 [ext_resource type="Texture2D" uid="uid://bwy2ot63arwgo" path="res://Assets/Menu/Buttons/Settings.png" id="3_l2o7r"]
 [ext_resource type="Script" uid="uid://bxgn8ko3k3btd" path="res://Scripts/bcredit.gd" id="4_v4pkt"]
@@ -10,6 +11,21 @@
 [ext_resource type="Texture2D" uid="uid://cussw0m2fep3r" path="res://Assets/Menu/Buttons/Exit.png" id="6_l2o7r"]
 [ext_resource type="Texture2D" uid="uid://yrdllqe4ecej" path="res://Assets/Menu/Title/Main Title.png" id="8_juwjy"]
 [ext_resource type="Shader" uid="uid://bk62nbi8ygafh" path="res://Shader/uncrowned.gdshader" id="8_t8w0y"]
+
+[sub_resource type="Environment" id="Environment_gwcng"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 1.0
+glow_blend_mode = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hu3kb"]
+shader = ExtResource("2_vv4ip")
+shader_parameter/glow_strength = 2.5400001206500002
+shader_parameter/threshold = 0.70800003363
+shader_parameter/cyan_color = Color(0, 1, 0.95, 1)
+shader_parameter/cyan_intensity = 8.308000347130001
+shader_parameter/bloom_radius = 3.0
+shader_parameter/bloom_strength = 1.5
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j3pel"]
 shader = ExtResource("8_t8w0y")
@@ -39,6 +55,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_eybw1")
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=950518128]
+environment = SubResource("Environment_gwcng")
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1033821719]
 layout_mode = 1
 anchors_preset = 15
@@ -61,28 +80,33 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Container" unique_id=21520102]
+material = SubResource("ShaderMaterial_hu3kb")
 layout_mode = 2
 theme_override_constants/separation = 42
 alignment = 1
 
 [node name="StartGame" type="Button" parent="Container/VBoxContainer" unique_id=1227990760]
+use_parent_material = true
 layout_mode = 2
 icon = ExtResource("1_5326e")
 flat = true
 script = ExtResource("1_web8u")
 
 [node name="Setting" type="Button" parent="Container/VBoxContainer" unique_id=730167966]
+use_parent_material = true
 layout_mode = 2
 icon = ExtResource("3_l2o7r")
 flat = true
 script = ExtResource("2_web8u")
 
 [node name="Credit" type="Button" parent="Container/VBoxContainer" unique_id=700487552]
+use_parent_material = true
 layout_mode = 2
 flat = true
 script = ExtResource("4_v4pkt")
 
 [node name="Exit" type="Button" parent="Container/VBoxContainer" unique_id=1639760199]
+use_parent_material = true
 layout_mode = 2
 icon = ExtResource("6_l2o7r")
 flat = true
