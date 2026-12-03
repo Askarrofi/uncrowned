@@ -5,7 +5,7 @@ var _audio_done := false
 
 func _ready():
 	play("default")
-	#Sound.play_sfx("splash")
+	Sound.play_sfx("splash")
 	
 func _on_animation_finished():
 	_anim_done = true

@@ -4,6 +4,7 @@ var rect: ColorRect
 var changing := false
 var rewind: Node
 const time_rewind = preload("res://Scenes/time_rewind.tscn")
+var time_music = load("res://Sounds/time-accelerate.mp3")
 
 
 func _ready() -> void:
@@ -17,7 +18,8 @@ func _ready() -> void:
 	rewind = time_rewind.instantiate()
 	rect.add_child(rewind)
 	add_child(rect)
-
+	Sound.play_music(time_music)
+	
 func is_busy() -> bool:
 	return changing
 

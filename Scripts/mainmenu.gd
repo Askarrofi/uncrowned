@@ -1,8 +1,9 @@
 extends Control
 
+var main_music = load("res://Sounds/23. Nameless Song.mp3")
 
 func _ready() -> void:
-	Sound.stop_music() 
+	Sound.play_music(main_music)
 
 func _process(delta: float) -> void:
 	pass

@@ -6,7 +6,9 @@ var sfx_library = {}
 
 # Setiap nama berisi ARRAY path. Isi lebih dari satu untuk variasi random.
 var sfx_to_load = {
-	"splash": ["res://Sounds/vine-boom.mp3"],
+	"splash": ["res://Sounds/evangelion-laster-explosion_iSNc8rhs.mp3"],
+	"laser": ["res://Sounds/evangelion-laster-explosion (mp3cut.net).mp3"],
+	"time": ["res://Sounds/time-accelerate.mp3"],
 	"enemy_attack": [
 		"res://Sounds/07_human_atk_sword_1.wav",
 		"res://Sounds/07_human_atk_sword_2.wav",

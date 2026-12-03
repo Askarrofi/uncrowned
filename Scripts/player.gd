@@ -163,6 +163,7 @@ func _physics_process(delta: float) -> void:
 		var dir = -1 if $AnimatedSprite2D.flip_h else 1
 		laser.direction = Vector2(dir, 0)
 		laser.global_position = self.global_position + Vector2(dir * 70, 50)
+		Sound.play_sfx("laser")
 		
 		get_parent().add_child(laser)
 		await $AnimatedSprite2D.animation_finished

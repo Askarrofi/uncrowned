@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bytr7pyq5sn4p"
+path="res://.godot/imported/evangelion-laster-explosion (mp3cut.net).mp3-32e110ae606acc904cac8edc038f95fd.mp3str"
+
+[deps]
+
+source_file="res://Sounds/evangelion-laster-explosion (mp3cut.net).mp3"
+dest_files=["res://.godot/imported/evangelion-laster-explosion (mp3cut.net).mp3-32e110ae606acc904cac8edc038f95fd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

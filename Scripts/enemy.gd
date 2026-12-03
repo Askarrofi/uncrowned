@@ -386,6 +386,7 @@ func _ai_shoot() -> void:
 	laser.global_position = self.global_position + Vector2(dir * 70, 50)
 	laser.add_to_group("laser_musuh")
 	get_parent().add_child(laser)
+	Sound.play_sfx("laser")
 
 	await $AnimatedSprite2D.animation_finished
 	is_attacking = false
