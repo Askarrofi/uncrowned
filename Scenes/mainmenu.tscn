@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://bxgn8ko3k3btd" path="res://Scripts/bcredit.gd" id="4_v4pkt"]
 [ext_resource type="Script" uid="uid://bfket2msc87ts" path="res://Scripts/exit.gd" id="5_lah54"]
 [ext_resource type="Texture2D" uid="uid://cussw0m2fep3r" path="res://Assets/Menu/Buttons/Exit.png" id="6_l2o7r"]
+[ext_resource type="Texture2D" uid="uid://b1iwny480cfkk" path="res://Assets/Menu/Buttons/Credit.png" id="7_vv4ip"]
 [ext_resource type="Texture2D" uid="uid://yrdllqe4ecej" path="res://Assets/Menu/Title/Main Title.png" id="8_juwjy"]
 [ext_resource type="Shader" uid="uid://bk62nbi8ygafh" path="res://Shader/uncrowned.gdshader" id="8_t8w0y"]
 
@@ -69,20 +70,22 @@ color = Color(0.09698131, 0.011604628, 1.2032688e-08, 1)
 
 [node name="Container" type="CenterContainer" parent="." unique_id=1238624565]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 158.0
-offset_top = 195.0
-offset_right = -756.0
-offset_bottom = -31.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = 76.0
+offset_right = 88.0
+offset_bottom = 264.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Container" unique_id=21520102]
 material = SubResource("ShaderMaterial_hu3kb")
 layout_mode = 2
-theme_override_constants/separation = 42
+theme_override_constants/separation = 20
 alignment = 1
 
 [node name="StartGame" type="Button" parent="Container/VBoxContainer" unique_id=1227990760]
@@ -102,6 +105,7 @@ script = ExtResource("2_web8u")
 [node name="Credit" type="Button" parent="Container/VBoxContainer" unique_id=700487552]
 use_parent_material = true
 layout_mode = 2
+icon = ExtResource("7_vv4ip")
 flat = true
 script = ExtResource("4_v4pkt")
 
@@ -115,8 +119,8 @@ script = ExtResource("5_lah54")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=912415729]
 texture_filter = 1
 material = SubResource("ShaderMaterial_j3pel")
-position = Vector2(283, 139)
-scale = Vector2(0.255, 0.255)
+position = Vector2(588, 270)
+scale = Vector2(0.51, 0.51)
 texture = ExtResource("8_juwjy")
 
 [connection signal="mouse_entered" from="Container/VBoxContainer/StartGame" to="." method="_on_start_game_mouse_entered"]

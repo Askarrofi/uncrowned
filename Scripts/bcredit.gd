@@ -1,8 +1,6 @@
 extends Button
 
 func _ready():
-	self.text = "CREDIT"
-	
 	self.add_theme_color_override("font_hover_color", Color.YELLOW)
 	
 	var hover_style = StyleBoxFlat.new()

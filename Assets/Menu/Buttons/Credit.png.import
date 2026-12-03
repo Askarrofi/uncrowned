@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0wcccsegn6lu"
-path="res://.godot/imported/Explosion_blue_circle6.png-d443574fc0e219dedf58bf7090c5f83e.ctex"
+uid="uid://b1iwny480cfkk"
+path="res://.godot/imported/Credit.png-5ffe7036c3ffe68801f6a8bcc24ee690.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Explosion_blue_circle/Explosion_blue_circle6.png"
-dest_files=["res://.godot/imported/Explosion_blue_circle6.png-d443574fc0e219dedf58bf7090c5f83e.ctex"]
+source_file="res://Assets/Menu/Buttons/Credit.png"
+dest_files=["res://.godot/imported/Credit.png-5ffe7036c3ffe68801f6a8bcc24ee690.ctex"]
 
 [params]
 
