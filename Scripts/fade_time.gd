@@ -4,7 +4,6 @@ var rect: ColorRect
 var changing := false
 var rewind: Node
 const time_rewind = preload("res://Scenes/time_rewind.tscn")
-var time_music = load("res://Sounds/time-accelerate.mp3")
 
 
 func _ready() -> void:
@@ -18,7 +17,6 @@ func _ready() -> void:
 	rewind = time_rewind.instantiate()
 	rect.add_child(rewind)
 	add_child(rect)
-	Sound.play_music(time_music)
 	
 func is_busy() -> bool:
 	return changing
@@ -29,7 +27,8 @@ func change_scene(path: String, duration: float = 0.5) -> void:
 	changing = true
 	rect.mouse_filter = Control.MOUSE_FILTER_STOP
 	get_tree().root.set_disable_input(true)
-
+	Sound.play_sfx("time")
+	
 	# kalau pause menu terlanjur kebuka, tutup paksa
 	get_tree().paused = false
 	var pause_menu = get_tree().current_scene.get_node_or_null("PauseMenu")

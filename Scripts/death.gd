@@ -6,8 +6,7 @@ var can_press := false
 func _ready():
 	await get_tree().create_timer(delay).timeout
 	can_press = true
-	Sound.play_sfx("time")
-
+	
 func _input(event):
 	if not can_press:
 		return

@@ -17,4 +17,5 @@ func _input(event):
 	if is_key or is_click:
 		get_viewport().set_input_as_handled()
 		can_press = false
+		Sound.stop_music()
 		FD.change_scene("res://Scenes/cutscene.tscn")
