@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cj2hhto351h55" path="res://Assets/Menu/Buttons/Start Game.png" id="1_5326e"]
 [ext_resource type="Script" uid="uid://cldt4xuc5csij" path="res://Scripts/mainmenu.gd" id="1_eybw1"]
 [ext_resource type="Script" uid="uid://dkhvbf1d4dfjd" path="res://Scripts/start.gd" id="1_web8u"]
-[ext_resource type="Shader" uid="uid://by5ace8wulv5d" path="res://Scenes/button_glow.gdshader" id="2_vv4ip"]
+[ext_resource type="Shader" uid="uid://by5ace8wulv5d" path="res://Shader/button_glow.gdshader" id="2_vv4ip"]
 [ext_resource type="Script" uid="uid://civ2m4t0alphm" path="res://Scripts/bsetting.gd" id="2_web8u"]
 [ext_resource type="Texture2D" uid="uid://bwy2ot63arwgo" path="res://Assets/Menu/Buttons/Settings.png" id="3_l2o7r"]
 [ext_resource type="Script" uid="uid://bxgn8ko3k3btd" path="res://Scripts/bcredit.gd" id="4_v4pkt"]

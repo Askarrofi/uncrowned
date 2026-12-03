@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bibdjtqgrxru0" path="res://Assets/karakter/FreeKnight_v1/Colour1/NoOutline/120x80_PNGSheets/_Jump.png" id="7_56vhr"]
 [ext_resource type="Texture2D" uid="uid://dniah1ptjrosg" path="res://Assets/karakter/FreeKnight_v1/Colour1/NoOutline/120x80_PNGSheets/_Run.png" id="8_ta2yt"]
 [ext_resource type="PackedScene" uid="uid://b7fmdf7sodfal" path="res://Scenes/stat_bar.tscn" id="9_8uf12"]
+[ext_resource type="Texture2D" uid="uid://bnbtkhgswnrv6" path="res://Assets/HUD/HEALTHBOSS.png" id="10_56vhr"]
 [ext_resource type="FontFile" uid="uid://bl36a71any2tr" path="res://Assets/Font/pristina/PRISTINA.TTF" id="10_haro7"]
 [ext_resource type="Script" uid="uid://bpaig6oy1vnld" path="res://Scripts/stage.gd" id="11_56vhr"]
 
@@ -296,6 +297,15 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_hgeoe"]
 radius = 30.735622
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_56vhr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e1n45"]
+
+[sub_resource type="Environment" id="Environment_gwcng"]
+glow_enabled = true
+glow_intensity = 1.0
+glow_blend_mode = 0
+
 [node name="Enemy" type="CharacterBody2D" unique_id=1689468557 node_paths=PackedStringArray("health_bar")]
 position = Vector2(0, 1)
 collision_layer = 2
@@ -325,14 +335,23 @@ disabled = true
 
 [node name="CanvasLayer" parent="." unique_id=2116284013 instance=ExtResource("9_8uf12")]
 
-[node name="StaminaBar" parent="CanvasLayer" index="0" unique_id=1190752103]
-visible = false
+[node name="HUD" type="Sprite2D" parent="CanvasLayer" unique_id=1133641396]
+z_index = 1
+position = Vector2(616, 573.00006)
+scale = Vector2(3.37, 3.37)
+texture = ExtResource("10_56vhr")
 
-[node name="HealthBar" parent="CanvasLayer" index="1" unique_id=1069104968]
-offset_left = 242.0
-offset_top = 591.0
-offset_right = 992.0
-offset_bottom = 631.0
+[node name="StaminaBar" parent="CanvasLayer" index="1" unique_id=1190752103]
+visible = false
+material = SubResource("ShaderMaterial_56vhr")
+
+[node name="HealthBar" parent="CanvasLayer" index="2" unique_id=1069104968]
+material = SubResource("ShaderMaterial_e1n45")
+offset_left = 249.0
+offset_top = 595.0
+offset_right = 993.0
+offset_bottom = 630.0
+nine_patch_stretch = true
 
 [node name="Stage" type="Label" parent="CanvasLayer" unique_id=82446831]
 offset_left = 1014.0
@@ -345,6 +364,9 @@ theme_override_fonts/font = ExtResource("10_haro7")
 theme_override_font_sizes/font_size = 30
 text = "STAGE 1"
 script = ExtResource("11_56vhr")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="CanvasLayer" unique_id=317887400]
+environment = SubResource("Environment_gwcng")
 
 [connection signal="body_entered" from="Sword" to="." method="_on_sword_body_entered"]
 

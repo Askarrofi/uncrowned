@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dniah1ptjrosg" path="res://Assets/karakter/FreeKnight_v1/Colour1/NoOutline/120x80_PNGSheets/_Run.png" id="4_2hs0m"]
 [ext_resource type="Texture2D" uid="uid://dsyerp567p2js" path="res://Assets/karakter/FreeKnight_v1/Colour1/NoOutline/120x80_PNGSheets/_Dash.png" id="4_3smsa"]
 [ext_resource type="PackedScene" uid="uid://b7fmdf7sodfal" path="res://Scenes/stat_bar.tscn" id="8_8erm5"]
+[ext_resource type="Texture2D" uid="uid://d2eb2wbqqrxf7" path="res://Assets/HUD/HEALTHUD.png" id="9_f1ek2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o6iob"]
 size = Vector2(23, 87)
@@ -321,6 +322,28 @@ disabled = true
 debug_color = Color(0.96311826, 0.88744634, 0.9735878, 0.41960785)
 
 [node name="CanvasLayer" parent="." unique_id=2116284013 instance=ExtResource("8_8erm5")]
+
+[node name="StaminaBar" parent="CanvasLayer" index="0" unique_id=1190752103]
+offset_left = 121.0
+offset_top = 57.0
+offset_right = 466.0
+offset_bottom = 77.0
+value = 100.0
+nine_patch_stretch = true
+
+[node name="HealthBar" parent="CanvasLayer" index="1" unique_id=1069104968]
+offset_left = 118.0
+offset_top = 31.0
+offset_right = 475.0
+offset_bottom = 51.0
+nine_patch_stretch = true
+
+[node name="BAR" type="Sprite2D" parent="CanvasLayer" unique_id=554331112]
+visibility_layer = 18
+z_index = 2
+position = Vector2(448.59378, 42.5625)
+scale = Vector2(3.7533853, 3.4179688)
+texture = ExtResource("9_f1ek2")
 
 [connection signal="body_entered" from="Sword" to="." method="_on_sword_body_entered"]
 
