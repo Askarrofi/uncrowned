@@ -82,6 +82,12 @@ func try_parry(a: Node, b: Node) -> bool: # \\update
 			print("PARRY gagal: selisih waktu %d ms (maks %d ms)" % [abs(ta - tb), PARRY_WINDOW_MS]) # \\update
 		return false # \\update
 
+	# parry hanya sah kalau keduanya saling berhadapan
+	if not (_menghadap(a, b) and _menghadap(b, a)):
+		if DEBUG:
+			print("PARRY gagal: tidak saling berhadapan")
+		return false
+
 	if DEBUG: # \\update
 		print("PARRY berhasil! selisih %d ms" % abs(ta - tb)) # \\update
 
@@ -91,11 +97,13 @@ func try_parry(a: Node, b: Node) -> bool: # \\update
 
 
 # Damage ditunda sebentar. Kalau parry terjadi dalam jeda ini, damage dibatalkan. # \\update
-# (perfect block sudah dihapus; parameter _attacker dibiarkan supaya pemanggil tidak perlu diubah) # \\update
-func deal_damage(target: Node, amount: int, on_hit: Callable = Callable(), _attacker: Node = null) -> void: # \\update
+# Damage juga batal kalau penyerang sudah mati selama jeda.
+func deal_damage(target: Node, amount: int, on_hit: Callable = Callable(), attacker: Node = null) -> void: # \\update
 	await get_tree().create_timer(HIT_GRACE, true, false, true).timeout # \\update
 	if not is_instance_valid(target): # \\update
 		return # \\update
+	if is_instance_valid(attacker) and _sudah_mati(attacker):
+		return
 	var imm = target.get("parry_immune_until_ms") # \\update
 	if imm != null and Time.get_ticks_msec() < imm: # \\update
 		if DEBUG: # \\update
@@ -104,6 +112,30 @@ func deal_damage(target: Node, amount: int, on_hit: Callable = Callable(), _atta
 	target.take_damage(amount) # \\update
 	if on_hit.is_valid(): # \\update
 		on_hit.call() # \\update
+
+
+# is_dead atau HP habis (HP habis dicek juga karena mati() bisa dipanggil belakangan)
+func _sudah_mati(n: Node) -> bool:
+	if n.get("is_dead") == true:
+		return true
+	var hp = n.get("current_hp")
+	return hp != null and hp <= 0
+
+
+func _menghadap(dari: Node, ke: Node) -> bool:
+	var sprite := dari.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+	if sprite == null:
+		return true
+	var selisih := _pusat(ke).x - _pusat(dari).x
+	if absf(selisih) < 10.0:   # nyaris menumpuk, anggap berhadapan
+		return true
+	return (selisih < 0.0) == sprite.flip_h
+
+
+# posisi tengah badan (CollisionShape2D), cadangan: posisi node
+func _pusat(n: Node) -> Vector2:
+	var col := n.get_node_or_null("CollisionShape2D") as Node2D
+	return col.global_position if col else (n as Node2D).global_position
 
 
 func _do_parry(a: Node, b: Node) -> void: # \\update

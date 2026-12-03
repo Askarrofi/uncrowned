@@ -335,17 +335,11 @@ disabled = true
 
 [node name="CanvasLayer" parent="." unique_id=2116284013 instance=ExtResource("9_8uf12")]
 
-[node name="HUD" type="Sprite2D" parent="CanvasLayer" unique_id=1133641396]
-z_index = 1
-position = Vector2(616, 573.00006)
-scale = Vector2(3.37, 3.37)
-texture = ExtResource("10_56vhr")
-
-[node name="StaminaBar" parent="CanvasLayer" index="1" unique_id=1190752103]
+[node name="StaminaBar" parent="CanvasLayer" index="0" unique_id=1190752103]
 visible = false
 material = SubResource("ShaderMaterial_56vhr")
 
-[node name="HealthBar" parent="CanvasLayer" index="2" unique_id=1069104968]
+[node name="HealthBar" parent="CanvasLayer" index="1" unique_id=1069104968]
 material = SubResource("ShaderMaterial_e1n45")
 offset_left = 249.0
 offset_top = 595.0
@@ -353,12 +347,20 @@ offset_right = 993.0
 offset_bottom = 630.0
 nine_patch_stretch = true
 
+[node name="HUD" type="Sprite2D" parent="CanvasLayer" unique_id=1133641396]
+z_index = 1
+position = Vector2(616, 573.00006)
+scale = Vector2(3.37, 3.37)
+texture = ExtResource("10_56vhr")
+
 [node name="Stage" type="Label" parent="CanvasLayer" unique_id=82446831]
 offset_left = 1014.0
 offset_top = 20.0
 offset_right = 1121.0
 offset_bottom = 57.0
 theme_override_colors/font_color = Color(0.6857328, 3.1525642e-06, 2.8878452e-07, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.4554031, 1.0769255e-06, 2.1658838e-07, 1)
 theme_override_constants/outline_size = 6
 theme_override_fonts/font = ExtResource("10_haro7")
 theme_override_font_sizes/font_size = 30

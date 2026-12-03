@@ -384,6 +384,7 @@ func _ai_shoot() -> void:
 	if "damage" in laser:
 		laser.damage = laser_damage_now
 	laser.global_position = self.global_position + Vector2(dir * 70, 50)
+	laser.add_to_group("laser_musuh")
 	get_parent().add_child(laser)
 
 	await $AnimatedSprite2D.animation_finished
@@ -478,12 +479,13 @@ func take_damage(amount: int) -> void:
 	current_hp = clamp(current_hp, 0, max_hp)
 	hp_changed.emit(current_hp, max_hp)
 
+	if current_hp <= 0:
+		mati()
+		return
+
 	$AnimatedSprite2D.modulate = Color.RED
 	await get_tree().create_timer(0.1).timeout
 	$AnimatedSprite2D.modulate = Color.WHITE
-
-	if current_hp <= 0:
-		mati()
 
 
 # === FUNGSI MATI ASLI MUSUH ===
@@ -498,6 +500,7 @@ func mati() -> void:
 	if is_dead:
 		return
 	is_dead = true
+	get_tree().call_group("laser_musuh", "queue_free")
 	enemy_died.emit()
 
 	is_attacking = false
