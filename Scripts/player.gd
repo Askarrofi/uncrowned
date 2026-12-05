@@ -9,6 +9,8 @@ const ATTACK_COOLDOWN := 0.3
 const RANGE_COOLDOWN := 0.5
 const STEP_INTERVAL := 0.35
 const MISS_CHECK_DELAY := 0.15
+const STUN_DURATION := 0.45
+const PARRY_HEAL := 5
 const DASH_STAMINA_COST = 40.0
 const BLOCK_DRAIN_RATE = 20.0
 const STAMINA_REGEN_RATE = 50.0
@@ -23,6 +25,7 @@ var attack_cooldown := 0.0
 var range_cooldown := 0.0
 var attack_start_ms := 0
 var knockback_timer := 0.0
+var stun_timer := 0.0
 var parry_immune_until_ms := 0
 var attack_hit := false
 var step_timer := 0.0
@@ -87,6 +90,12 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
+	if stun_timer > 0.0:
+		stun_timer -= delta
+		velocity.x = move_toward(velocity.x, 0, 1500 * delta)
+		move_and_slide()
+		return
+
 	if Input.is_action_just_pressed("dash") and not is_dashing and not is_attacking and not is_blocking:
 		if current_sta >= DASH_STAMINA_COST:
 			use_stamina(DASH_STAMINA_COST)
@@ -120,7 +129,7 @@ func _physics_process(delta: float) -> void:
 		gerak_terakhir = gerak
 		_log("diam" if gerak == 0 else ("jalan kanan" if gerak > 0 else "jalan kiri"))
 	
-	if direction != 0:
+	if direction != 0 and not is_attacking:
 		$AnimatedSprite2D.flip_h = direction < 0
 		_set_sword_side(1 if direction > 0 else -1)
 
@@ -162,7 +171,7 @@ func _physics_process(delta: float) -> void:
 		var laser = LASER_SCENE.instantiate()
 		var dir = -1 if $AnimatedSprite2D.flip_h else 1
 		laser.direction = Vector2(dir, 0)
-		laser.global_position = self.global_position + Vector2(dir * 70, 38)
+		laser.global_position = global_position + Vector2(dir * 70, 38)
 		Sound.play_sfx("laser")
 
 		get_parent().add_child(laser)
@@ -183,11 +192,12 @@ func _physics_process(delta: float) -> void:
 	if is_dashing:
 		var arah_hadap = -1 if $AnimatedSprite2D.flip_h else 1
 		velocity.x = arah_hadap * DASH_SPEED
+	elif is_attacking:
+		velocity.x = 0
+	elif direction and not is_blocking:
+		velocity.x = direction * SPEED
 	else:
-		if direction and not is_blocking:
-			velocity.x = direction * SPEED
-		else:
-			velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	if is_on_floor() and direction != 0 and not is_attacking and not is_blocking and not is_dashing:
 		step_timer -= delta
@@ -215,8 +225,11 @@ func apply_knockback(dir: float, force: float) -> void:
 func on_parried() -> void:
 	_log("serangan kena parry")
 	attack_hit = true
+	stun_timer = STUN_DURATION
 	parry_immune_until_ms = Time.get_ticks_msec() + 600
 	$Sword/CollisionShape2D.set_deferred("disabled", true)
+	current_hp = mini(current_hp + PARRY_HEAL, max_hp)
+	hp_changed.emit(current_hp, max_hp)
 
 func _on_sword_body_entered(body: Node2D) -> void:
 	if attack_hit:
@@ -262,6 +275,6 @@ func use_stamina(amount: float):
 
 func die():
 	_log("mati")
-	print("Player telah mati!")
+	Sound.stop_music()
 	queue_free()
 	FD.change_scene("res://Scenes/death.tscn")

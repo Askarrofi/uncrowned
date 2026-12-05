@@ -3,27 +3,42 @@ extends CanvasLayer
 const PATH = "user://settings.cfg"
 
 @onready var root = $Setting
-@onready var volume_slider = $Setting/Panel/VBoxContainer/HBoxContainer/HSlider
+@onready var music_slider = $Setting/Panel/VBoxContainer/HBoxContainer/HSlider
+@onready var sfx_slider = $Setting/Panel/VBoxContainer/HBoxContainer3/HSlider2
 @onready var fullscreen_check = $Setting/Panel/VBoxContainer/HBoxContainer2/Fullscreen
 @onready var back_btn = $Setting/Panel/Back
 
 func _ready():
 	var config = ConfigFile.new()
 	if config.load(PATH) == OK:
-		volume_slider.value = config.get_value("audio", "volume", 1.0)
+		music_slider.value = config.get_value("audio", "music", 0.4)
+		sfx_slider.value = config.get_value("audio", "sfx", 1.0)
 		fullscreen_check.button_pressed = config.get_value("video", "fullscreen", false)
 	else:
-		volume_slider.value = 1.0
-	
-	volume_slider.value_changed.connect(_on_volume_changed)
+		music_slider.value = 0.4
+		sfx_slider.value = 1.0
+
+	_apply_volumes()
+	music_slider.value_changed.connect(_on_music_changed)
+	sfx_slider.value_changed.connect(_on_sfx_changed)
 	fullscreen_check.toggled.connect(_on_fullscreen_toggled)
 	back_btn.pressed.connect(_close)
-	
+	back_btn.pressed.connect(Sound.play_sfx.bind("ui_click"))
+	back_btn.mouse_entered.connect(Sound.play_sfx.bind("ui_hover"))
+
 	root.modulate.a = 0.0
 	create_tween().tween_property(root, "modulate:a", 1.0, 0.2)
 
-func _on_volume_changed(value: float):
-	AudioServer.set_bus_volume_db(0, linear_to_db(value))
+func _apply_volumes():
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), linear_to_db(music_slider.value))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), linear_to_db(sfx_slider.value))
+
+func _on_music_changed(value: float):
+	_apply_volumes()
+	_save()
+
+func _on_sfx_changed(value: float):
+	_apply_volumes()
 	_save()
 
 func _on_fullscreen_toggled(on: bool):
@@ -44,14 +59,7 @@ func _close():
 
 func _save():
 	var config = ConfigFile.new()
-	config.set_value("audio", "volume", volume_slider.value)
+	config.set_value("audio", "music", music_slider.value)
+	config.set_value("audio", "sfx", sfx_slider.value)
 	config.set_value("video", "fullscreen", fullscreen_check.button_pressed)
 	config.save(PATH)
-
-
-func _on_back_pressed() -> void:
-	Sound.play_sfx("ui_click")
-
-
-func _on_back_mouse_entered() -> void:
-	Sound.play_sfx("ui_hover")

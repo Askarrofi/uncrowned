@@ -1,10 +1,6 @@
 [gd_scene format=3 uid="uid://c8m05kvemrkr"]
 
 [ext_resource type="Script" uid="uid://dnpx1qnoxcwin" path="res://Scripts/sound_manager.gd" id="1_eh0l7"]
-[ext_resource type="AudioStream" uid="uid://c410ylw20gaoq" path="res://Sounds/22. Gwyn, Lord of Cinder.mp3" id="2_5c8hs"]
 
-[node name="SoundManager" type="Node2D" unique_id=1438468393]
+[node name="SoundManager" type="Node" unique_id=1438468393]
 script = ExtResource("1_eh0l7")
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1695659993]
-stream = ExtResource("2_5c8hs")

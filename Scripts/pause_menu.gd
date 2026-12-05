@@ -8,6 +8,9 @@ func _ready():
 	visible = false
 	resume_button.pressed.connect(resume)
 	mainmenu_button.pressed.connect(mainmenu)
+	for button in [resume_button, mainmenu_button]:
+		button.mouse_entered.connect(Sound.play_sfx.bind("ui_hover"))
+		button.pressed.connect(Sound.play_sfx.bind("ui_click"))
 
 func _input(event):
 	if FT.is_busy():
@@ -31,19 +34,3 @@ func mainmenu():
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	FD.change_scene("res://Scenes/mainmenu.tscn")
-
-
-func _on_resume_button_pressed() -> void:
-	Sound.play_sfx("ui_click")
-
-
-func _on_main_menu_pressed() -> void:
-	Sound.play_sfx("ui_click")
-
-
-func _on_resume_button_mouse_entered() -> void:
-	Sound.play_sfx("ui_hover")
-
-
-func _on_main_menu_mouse_entered() -> void:
-	Sound.play_sfx("ui_hover")

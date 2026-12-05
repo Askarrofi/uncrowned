@@ -34,10 +34,10 @@ anchors_preset = -1
 offset_left = -155.0
 offset_top = -55.0
 offset_right = 148.055
-offset_bottom = 29.0
+offset_bottom = 99.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/separation = 40
+theme_override_constants/separation = 24
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Setting/Panel/VBoxContainer" unique_id=1773090968]
 layout_mode = 2
@@ -47,9 +47,25 @@ theme_override_constants/separation = 14
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.35000002, 0.35000002, 1)
 theme_override_fonts/font = ExtResource("3_d3h3r")
-text = "VOLUME"
+text = "MUSIC"
 
 [node name="HSlider" type="HSlider" parent="Setting/Panel/VBoxContainer/HBoxContainer" unique_id=11896465]
+custom_minimum_size = Vector2(207.055, 0)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Setting/Panel/VBoxContainer" unique_id=1773090969]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SfxLabel" type="Label" parent="Setting/Panel/VBoxContainer/HBoxContainer3" unique_id=1457169448]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.35000002, 0.35000002, 1)
+theme_override_fonts/font = ExtResource("3_d3h3r")
+text = "SFX"
+
+[node name="HSlider2" type="HSlider" parent="Setting/Panel/VBoxContainer/HBoxContainer3" unique_id=11896466]
 custom_minimum_size = Vector2(207.055, 0)
 layout_mode = 2
 max_value = 1.0
@@ -85,5 +101,3 @@ theme_override_fonts/font = ExtResource("3_d3h3r")
 flat = true
 text = "BACK"
 
-[connection signal="mouse_entered" from="Setting/Panel/Back" to="." method="_on_back_mouse_entered"]
-[connection signal="pressed" from="Setting/Panel/Back" to="." method="_on_back_pressed"]

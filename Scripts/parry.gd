@@ -1,6 +1,6 @@
 extends Node
 
-const PARRY_WINDOW_MS := 300
+const PARRY_WINDOW_MS := 100
 const HIT_GRACE := PARRY_WINDOW_MS / 1000.0
 const HITSTOP_SCALE := 0.05
 const HITSTOP_DURATION := 0.12
@@ -60,22 +60,28 @@ func try_parry(a: Node, b: Node) -> bool:
 	if now < lock_until_ms:
 		return true
 
-	if a.get("is_attacking") != true or b.get("is_attacking") != true:
+	if a.get("is_attacking") != true:
 		return false
 
-	var ta = a.get("attack_start_ms")
-	var tb = b.get("attack_start_ms")
-	if ta == null or tb == null:
-		return false
-	if abs(ta - tb) > PARRY_WINDOW_MS:
-		return false
+	if b.get("is_blocking") == true:
+		lock_until_ms = now + 600
+		_do_parry(a, b)
+		return true
 
-	if not (_menghadap(a, b) and _menghadap(b, a)):
-		return false
+	if b.get("is_attacking") == true:
+		if b.get("sword_has_hit") == true or b.get("attack_hit") == true:
+			return true
+		var ta = a.get("attack_start_ms")
+		var tb = b.get("attack_start_ms")
+		if ta == null or tb == null:
+			return false
+		if abs(ta - tb) <= PARRY_WINDOW_MS and _menghadap(a, b) and _menghadap(b, a):
+			lock_until_ms = now + 600
+			_do_parry(a, b)
+			return true
+		return ta > tb
 
-	lock_until_ms = now + 600
-	_do_parry(a, b)
-	return true
+	return false
 
 func deal_damage(target: Node, amount: int, attacker: Node) -> void:
 	var kena_ms := Time.get_ticks_msec()
@@ -92,7 +98,10 @@ func deal_damage(target: Node, amount: int, attacker: Node) -> void:
 	var imm = target.get("parry_immune_until_ms")
 	if imm != null and Time.get_ticks_msec() < imm:
 		return
+	if target.get("is_blocking") == true:
+		return
 	target.take_damage(amount)
+	Sound.play_sfx("hit")
 
 
 func _sudah_mati(n) -> bool:

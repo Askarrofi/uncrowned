@@ -6,14 +6,14 @@ static var rewind_count: int = 0
 const MAX_SCALING_REWINDS = 10
 
 @export var health_bar: TextureProgressBar
-@export var max_hp: int = 100
+@export var max_hp: int = 150
 @export var max_sta: int = 100
-@export var sword_damage: int = 25
+@export var sword_damage: int = 30
 
 @export_group("Pola Jarak")
-@export var shoot_distance: float = 500.0
+@export var laser_min_distance: float = 250.0
 @export var advance_distance: float = 250.0
-@export var hit_distance: float = 100.0
+@export var hit_distance: float = 70.0
 @export var dash_distance: float = 50.0
 @export var advance_in_gap: bool = true
 
@@ -22,8 +22,8 @@ const MAX_SCALING_REWINDS = 10
 @export var block_trigger_distance: float = 100.0
 
 @export_group("Scaling per Rewind")
-@export var hp_scale_per_rewind: float = 0.25
-@export var damage_scale_per_rewind: float = 0.15
+@export var hp_scale_per_rewind: float = 0.35
+@export var damage_scale_per_rewind: float = 0.20
 @export var stamina_scale_per_rewind: float = 0.20
 
 var current_hp: int
@@ -36,6 +36,12 @@ const JUMP_VELOCITY = -500.0
 const DASH_SPEED = 1200.0
 const DASH_DURASI = 0.25
 const BLOCK_DURASI = 0.6
+const BLOCK_COOLDOWN = 1.2
+const STUN_DURATION = 0.45
+
+const BLOCK_UNLOCK_LEVEL = 2
+const LASER_UNLOCK_LEVEL = 4
+const DASH_UNLOCK_LEVEL = 6
 
 const DASH_STAMINA_COST = 30.0
 const BLOCK_DRAIN_RATE = 20.0
@@ -44,9 +50,9 @@ const STAMINA_REGEN_DELAY = 1.0
 const BLOCK_MIN_STAMINA = 20.0
 
 const SHOOT_COOLDOWN = 1.5
-const HIT_COOLDOWN = 1.5
-const DASH_COOLDOWN = 1.0
-const JUMP_COOLDOWN = 0.8
+const HIT_COOLDOWN = 0.6
+const DASH_COOLDOWN = 0.8
+const JUMP_COOLDOWN = 0.6
 
 const LASER_SCENE = preload("res://Scenes/enemy_laser.tscn")
 const PLAYER_LASER_SCENE = preload("res://Scenes/player_laser.tscn")
@@ -59,6 +65,7 @@ var stamina_regen_timer: float = 0.0
 
 var attack_start_ms := 0
 var knockback_timer := 0.0
+var stun_timer := 0.0
 var parry_immune_until_ms := 0
 
 var player: CharacterBody2D
@@ -68,6 +75,7 @@ var hit_cd: float = 0.0
 var dash_cd: float = 0.0
 var jump_cd: float = 0.0
 var block_timer: float = 0.0
+var block_cd: float = 0.0
 var dash_dir: int = 1
 var sword_has_hit = false
 var gerak_terakhir := 0
@@ -131,11 +139,18 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
+	if stun_timer > 0.0:
+		stun_timer -= delta
+		velocity.x = move_toward(velocity.x, 0, 1500 * delta)
+		move_and_slide()
+		return
+
 	_regen_stamina(delta)
 	shoot_cd = maxf(shoot_cd - delta, 0.0)
 	hit_cd = maxf(hit_cd - delta, 0.0)
 	dash_cd = maxf(dash_cd - delta, 0.0)
 	jump_cd = maxf(jump_cd - delta, 0.0)
+	block_cd = maxf(block_cd - delta, 0.0)
 
 	var direction := 0
 	_validate_player()
@@ -158,7 +173,7 @@ func _physics_process(delta: float) -> void:
 			is_blocking = false
 			_log("selesai block | STA=%.0f" % current_sta)
 	elif is_attacking:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = 0
 	else:
 		if direction != 0:
 			velocity.x = direction * SPEED
@@ -191,26 +206,29 @@ func _decide(dist: float) -> int:
 		_log("bertumpuk, dash menjauh")
 		_ai_dash(menjauh)
 		return 0
+	var level := mini(rewind_count, MAX_SCALING_REWINDS)
 
 	if jump_cd <= 0.0 and _laser_incoming():
 		_ai_jump()
 
-	if player.get("is_attacking") == true and dist <= block_trigger_distance:
-		if _ai_block():
-			return 0
-
-	if dist < dash_distance and dash_cd <= 0.0 and current_sta >= DASH_STAMINA_COST:
+	if level >= DASH_UNLOCK_LEVEL and dist < dash_distance and dash_cd <= 0.0 and current_sta >= DASH_STAMINA_COST:
 		_ai_dash(_facing() * (1 if randf() < 0.5 else -1))
 		return 0
 
-	if dist < hit_distance:
-		if hit_cd <= 0.0:
-			_ai_hit()
+	if dist < hit_distance and hit_cd <= 0.0:
+		_ai_hit()
 		return 0
 
-	if dist > shoot_distance:
-		if shoot_cd <= 0.0:
-			_ai_shoot()
+	if player.get("is_attacking") == true and dist <= block_trigger_distance and level >= BLOCK_UNLOCK_LEVEL:
+		if _ai_block():
+			return 0
+
+	if dist < hit_distance:
+		_ai_backoff()
+		return 0
+
+	if level >= LASER_UNLOCK_LEVEL and dist >= laser_min_distance and shoot_cd <= 0.0:
+		_ai_shoot()
 		return 0
 
 	if dist > advance_distance or advance_in_gap:
@@ -357,7 +375,7 @@ func _ai_shoot() -> void:
 	var laser = LASER_SCENE.instantiate()
 	var dir = _facing()
 	laser.direction = Vector2(dir, 0)
-	laser.global_position = self.global_position + Vector2(dir * 40, 38)
+	laser.global_position = global_position + Vector2(dir * 40, 38)
 	laser.set_meta("shooter", self)  # supaya laser tahu siapa penembaknya
 	laser.add_to_group("laser_musuh")
 	get_parent().add_child(laser)
@@ -369,10 +387,11 @@ func _ai_shoot() -> void:
 
 
 func _ai_block() -> bool:
-	if not is_on_floor() or _is_busy() or current_sta < BLOCK_MIN_STAMINA:
+	if not is_on_floor() or _is_busy() or current_sta < BLOCK_MIN_STAMINA or block_cd > 0.0:
 		return false
 	is_blocking = true
 	block_timer = BLOCK_DURASI
+	block_cd = BLOCK_COOLDOWN
 	_log("mulai block | STA=%.0f" % current_sta)
 	velocity.x = 0
 	$AnimatedSprite2D.play("block")
@@ -399,6 +418,17 @@ func _ai_dash(dir: int) -> void:
 		remove_collision_exception_with(player)
 
 
+func _ai_backoff() -> void:
+	if not is_on_floor() or is_dashing:
+		return
+	dash_dir = -_facing()
+	is_dashing = true
+	if not is_attacking:
+		$AnimatedSprite2D.play("dash")
+	await get_tree().create_timer(DASH_DURASI).timeout
+	is_dashing = false
+
+
 func apply_knockback(dir: float, force: float) -> void:
 	velocity.x = dir * force
 	velocity.y = -150.0
@@ -407,6 +437,7 @@ func apply_knockback(dir: float, force: float) -> void:
 
 
 func on_parried() -> void:
+	stun_timer = STUN_DURATION
 	_log("serangan kena parry")
 	parry_immune_until_ms = Time.get_ticks_msec() + 600
 	sword_has_hit = true
@@ -457,6 +488,9 @@ func take_damage(amount: int) -> void:
 		mati()
 		return
 
+	$Sword/CollisionShape2D.set_deferred("disabled", true)
+	_ai_backoff()
+
 	$AnimatedSprite2D.modulate = Color.RED
 	await get_tree().create_timer(0.1).timeout
 	$AnimatedSprite2D.modulate = Color.WHITE
@@ -497,6 +531,7 @@ func mati() -> void:
 	await get_tree().create_timer(2.0).timeout
 	# hide()  # aktifkan kalau mau boss hilang setelah 3 detik
 	if rewind_count == MAX_SCALING_REWINDS:
+		Sound.stop_music()
 		FD.change_scene("res://Scenes/win.tscn")
 	else:
-		FT.change_scene("res://Scenes/cutscene2.tscn", 3)
+		FT.change_scene("res://Scenes/cutscene2.tscn", 0.5)
