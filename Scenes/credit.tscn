@@ -32,16 +32,16 @@ script = ExtResource("1_8u2iu")
 
 [node name="Art" type="Label" parent="." unique_id=372772486]
 layout_mode = 1
-offset_top = 1.0
-offset_right = 262.0
-offset_bottom = 396.0
+offset_left = 1.0
+offset_top = 6.0
+offset_right = 263.0
+offset_bottom = 401.0
 theme_override_fonts/font = ExtResource("1_gnmox")
 text = "Art
 Industrial Parallax Background by ansimuz
 ansimuz.itch.io/industrial-parallax-background
 CC BY 4.0
 
-ART
 Sci-fi Platformer Asset Pack (Free Version) by Smafu
 wrabitart.itch.io/sci-fi-platformer-asset-pack"
 horizontal_alignment = 1
@@ -104,10 +104,10 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -875.0
-offset_top = 321.0
-offset_right = -618.0
-offset_bottom = 806.0
+offset_left = -876.0
+offset_top = 320.0
+offset_right = -619.0
+offset_bottom = 805.0
 grow_horizontal = 0
 theme_override_fonts/font = ExtResource("1_gnmox")
 text = "Developer:
