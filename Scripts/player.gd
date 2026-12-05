@@ -34,7 +34,7 @@ var last_dash_ms := -1
 
 @export var health_bar: TextureProgressBar
 @export var stamina_bar: TextureProgressBar
-@export var max_hp: int = 100
+@export var max_hp: int = 200
 @export var max_sta: int = 100
 var current_hp: int
 var current_sta: float

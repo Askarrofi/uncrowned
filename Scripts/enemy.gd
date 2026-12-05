@@ -19,7 +19,7 @@ const MAX_SCALING_REWINDS = 10
 
 @export_group("Reaksi")
 @export var laser_dodge_distance: float = 350.0
-@export var block_trigger_distance: float = 200.0
+@export var block_trigger_distance: float = 100.0
 
 @export_group("Scaling per Rewind")
 @export var hp_scale_per_rewind: float = 0.25
@@ -151,7 +151,7 @@ func _physics_process(delta: float) -> void:
 	if is_dashing:
 		velocity.x = dash_dir * DASH_SPEED
 	elif is_blocking:
-		velocity.x = 0
+		velocity.x = 0 
 		use_stamina(BLOCK_DRAIN_RATE * delta)
 		block_timer -= delta
 		if block_timer <= 0.0 or current_sta <= 0.0:
@@ -183,6 +183,15 @@ func _physics_process(delta: float) -> void:
 
 
 func _decide(dist: float) -> int:
+	
+	if _bertumpuk() and current_sta >= DASH_STAMINA_COST:
+		var menjauh := int(sign(global_position.x - player.global_position.x))
+		if menjauh == 0:
+			menjauh = -_facing()
+		_log("bertumpuk, dash menjauh")
+		_ai_dash(menjauh)
+		return 0
+
 	if jump_cd <= 0.0 and _laser_incoming():
 		_ai_jump()
 
@@ -452,6 +461,14 @@ func take_damage(amount: int) -> void:
 	await get_tree().create_timer(0.1).timeout
 	$AnimatedSprite2D.modulate = Color.WHITE
 
+func _bertumpuk() -> bool:
+	if not _player_valid():
+		return false
+	var hasil := KinematicCollision2D.new()
+	for arah in [Vector2.UP, Vector2.DOWN]:
+		if test_move(global_transform, arah * 6.0, hasil) and hasil.get_collider() == player:
+			return true
+	return false
 
 func mati() -> void:
 	if is_dead:
