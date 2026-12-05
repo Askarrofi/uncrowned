@@ -77,7 +77,7 @@ const HIT_COOLDOWN = 0.8
 const DASH_COOLDOWN = 1.0
 const JUMP_COOLDOWN = 0.8
 
-const LASER_SCENE = preload("res://Scenes/laser.tscn")
+const LASER_SCENE = preload("res://Scenes/enemy_laser.tscn")
 
 # === STATE ===
 var is_attacking = false

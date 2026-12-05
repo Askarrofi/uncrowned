@@ -12,6 +12,8 @@ var is_attacking = false
 var is_dashing = false
 const ATTACK_COOLDOWN := 0.2     # jeda setelah serangan selesai (detik)
 var attack_cooldown := 0.0
+const RANGE_COOLDOWN := 0.5     # jeda setelah serangan selesai (detik)
+var range_cooldown := 0.0
 
 # === PARRY ===
 var attack_start_ms := 0 # \\update
@@ -37,8 +39,9 @@ const STAMINA_REGEN_DELAY = 1.0   # Jeda 1 detik sebelum mulai regen
 
 const DASH_SPEED = 1000.0
 const DASH_DURASI = 0.15
-const LASER_SCENE = preload("res://Scenes/laser.tscn")
+const LASER_SCENE = preload("res://Scenes/player_laser.tscn")
 @onready var camera = $"../Camera2D"
+
 
 # === TAMBAHAN SISTEM HP & STAMINA (Variabel) ===
 @export var health_bar: TextureProgressBar
@@ -69,6 +72,10 @@ func _physics_process(delta: float) -> void:
 	# === COOLDOWN ATTACK ===
 	if attack_cooldown > 0.0:
 		attack_cooldown -= delta
+	# ==================================
+	# === COOLDOWN Range ===
+	if range_cooldown > 0.0:
+		range_cooldown -= delta
 	# ==================================
 	
 	# === SISTEM REGENERASI STAMINA ===
@@ -155,9 +162,9 @@ func _physics_process(delta: float) -> void:
 		is_blocking = false
 	# =================================================================
 		
-	if Input.is_action_just_pressed("Fire") and is_on_floor() and not is_attacking and not is_blocking:
+	if Input.is_action_just_pressed("Fire") and is_on_floor() and not is_attacking and not is_blocking and range_cooldown <= 0.0:
 		is_attacking = true
-		$AnimatedSprite2D.play("block")
+		$AnimatedSprite2D.play("attack")
 		
 		var laser = LASER_SCENE.instantiate()
 		var dir = -1 if $AnimatedSprite2D.flip_h else 1
@@ -168,6 +175,7 @@ func _physics_process(delta: float) -> void:
 		get_parent().add_child(laser)
 		await $AnimatedSprite2D.animation_finished
 		is_attacking = false
+		range_cooldown = RANGE_COOLDOWN
 		
 	# Mencegah animasi lain menimpa animasi block
 	if not is_attacking and not is_blocking:
