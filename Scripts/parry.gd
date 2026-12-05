@@ -77,12 +77,17 @@ func try_parry(a: Node, b: Node) -> bool:
 	_do_parry(a, b)
 	return true
 
-
 func deal_damage(target: Node, amount: int, attacker: Node) -> void:
+	var kena_ms := Time.get_ticks_msec()
+	var lagi_dash: bool = target.get("is_dashing") == true
 	await get_tree().create_timer(HIT_GRACE, true, false, true).timeout
 	if not is_instance_valid(target):
 		return
 	if _sudah_mati(attacker):
+		return
+	var dash_ms = target.get("last_dash_ms")
+	if lagi_dash or (dash_ms != null and dash_ms >= kena_ms):
+		print("[PARRY] damage %d dihindari dengan dash (%s)" % [amount, target.name])
 		return
 	var imm = target.get("parry_immune_until_ms")
 	if imm != null and Time.get_ticks_msec() < imm:
@@ -90,7 +95,7 @@ func deal_damage(target: Node, amount: int, attacker: Node) -> void:
 	target.take_damage(amount)
 
 
-func _sudah_mati(n: Node) -> bool:
+func _sudah_mati(n) -> bool:
 	if not is_instance_valid(n):
 		return true
 	if n.get("is_dead") == true:

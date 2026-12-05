@@ -3,7 +3,7 @@ extends CharacterBody2D
 signal hp_changed(current_hp, max_hp)
 signal sta_changed(current_sta, max_sta)
 
-const SPEED = 500.0
+const SPEED = 400.0
 const JUMP_VELOCITY = -500.0
 const ATTACK_COOLDOWN := 0.3
 const RANGE_COOLDOWN := 0.5
@@ -30,6 +30,7 @@ var is_blocking = false
 var stamina_regen_timer: float = 0.0
 var gerak_terakhir := 0
 var block_terakhir := false
+var last_dash_ms := -1
 
 @export var health_bar: TextureProgressBar
 @export var stamina_bar: TextureProgressBar
@@ -90,6 +91,7 @@ func _physics_process(delta: float) -> void:
 		if current_sta >= DASH_STAMINA_COST:
 			use_stamina(DASH_STAMINA_COST)
 			is_dashing = true
+			last_dash_ms = Time.get_ticks_msec()
 			_log("dash | STA=%.0f" % current_sta)
 			Sound.play_sfx("dash")
 			$AnimatedSprite2D.play("dash")

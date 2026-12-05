@@ -7,7 +7,7 @@ const MAX_SCALING_REWINDS = 10
 
 @export var health_bar: TextureProgressBar
 @export var max_hp: int = 100
-@export var max_sta: int = 50
+@export var max_sta: int = 100
 @export var sword_damage: int = 25
 
 @export_group("Pola Jarak")
@@ -71,6 +71,7 @@ var block_timer: float = 0.0
 var dash_dir: int = 1
 var sword_has_hit = false
 var gerak_terakhir := 0
+var last_dash_ms := -1
 
 var step_timer := 0.0
 const STEP_INTERVAL := 0.35
@@ -376,6 +377,7 @@ func _ai_dash(dir: int) -> void:
 	dash_cd = DASH_COOLDOWN
 	dash_dir = dir
 	is_dashing = true
+	last_dash_ms = Time.get_ticks_msec()
 	Sound.play_sfx("dash")
 	_log("dash arah %d | STA=%.0f" % [dir, current_sta])
 	$AnimatedSprite2D.play("dash")
@@ -384,6 +386,8 @@ func _ai_dash(dir: int) -> void:
 	if is_instance_valid(player):
 		remove_collision_exception_with(player)
 	is_dashing = false
+	if is_instance_valid(player) and not is_dead:
+		remove_collision_exception_with(player)
 
 
 func apply_knockback(dir: float, force: float) -> void:
@@ -460,12 +464,14 @@ func mati() -> void:
 	is_dashing = false
 	is_blocking = false
 	velocity = Vector2.ZERO
-	set_physics_process(false)  # supaya tidak jatuh menembus lantai
-	$Sword/CollisionShape2D.set_deferred("disabled", true)
-	$CollisionShape2D.set_deferred("disabled", true)
+	set_deferred("collision_layer", 0)  # mayat tidak bisa ditabrak atau kena serang
+	if _player_valid():
+		add_collision_exception_with(player)  # tidak nyangkut di atas player
 
 	$AnimatedSprite2D.modulate = Color.WHITE
 	$AnimatedSprite2D.play("death")
+	while not is_on_floor():
+		await get_tree().physics_frame
 	Sound.play_sfx("enemy_death")
 
 	rewind_count += 1

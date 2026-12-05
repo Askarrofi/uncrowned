@@ -207,7 +207,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lgt66"]
-size = Vector2(26.429977, 30.177792)
+size = Vector2(26.429977, 16.166676)
 
 [node name="Player" type="CharacterBody2D" unique_id=1024463481 node_paths=PackedStringArray("health_bar", "stamina_bar")]
 z_index = 1
@@ -232,7 +232,7 @@ frame = 3
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sword" unique_id=651517490]
-position = Vector2(12.499998, 35)
+position = Vector2(15, 27)
 scale = Vector2(2.2323139, -1.8556691)
 shape = SubResource("RectangleShape2D_lgt66")
 disabled = true
