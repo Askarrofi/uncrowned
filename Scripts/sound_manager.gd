@@ -47,7 +47,16 @@ var sfx_library = {
 		"res://Sounds/12_human_jump_3.wav"
 	],
 	"enemy_death": ["res://Sounds/01. Death Groan (Male).wav"
-		
+	],
+	"player_damage":[
+		"res://Sounds/11_human_damage_1.wav",
+		"res://Sounds/11_human_damage_2.wav",
+		"res://Sounds/11_human_damage_3.wav"
+	],
+	"enemy_damage":[
+		"res://Sounds/21_orc_damage_1.wav",
+		"res://Sounds/21_orc_damage_2.wav",
+		"res://Sounds/21_orc_damage_3.wav"
 	]
 }
 

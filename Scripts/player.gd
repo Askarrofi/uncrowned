@@ -9,8 +9,8 @@ const ATTACK_COOLDOWN := 0.3
 const RANGE_COOLDOWN := 0.5
 const STEP_INTERVAL := 0.35
 const MISS_CHECK_DELAY := 0.15
-const DASH_STAMINA_COST = 40.0
-const BLOCK_DRAIN_RATE = 20.0
+const DASH_STAMINA_COST = 0
+const BLOCK_DRAIN_RATE = 50.0
 const STAMINA_REGEN_RATE = 50.0
 const STAMINA_REGEN_DELAY = 1.0
 const DASH_SPEED = 1000.0
@@ -245,7 +245,7 @@ func take_damage(amount: int):
 	current_hp -= amount
 	current_hp = clamp(current_hp, 0, max_hp)
 	hp_changed.emit(current_hp, max_hp)
-
+	Sound.play_sfx("player_damage")
 	_log("kena damage %d | HP=%d/%d" % [amount, current_hp, max_hp])
 	$AnimatedSprite2D.modulate = Color.RED
 	await get_tree().create_timer(0.1).timeout

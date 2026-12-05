@@ -456,7 +456,7 @@ func take_damage(amount: int) -> void:
 	if current_hp <= 0:
 		mati()
 		return
-
+	Sound.play_sfx("enemy_damage")
 	$AnimatedSprite2D.modulate = Color.RED
 	await get_tree().create_timer(0.1).timeout
 	$AnimatedSprite2D.modulate = Color.WHITE
@@ -484,7 +484,8 @@ func mati() -> void:
 	set_deferred("collision_layer", 0)  # mayat tidak bisa ditabrak atau kena serang
 	if _player_valid():
 		add_collision_exception_with(player)  # tidak nyangkut di atas player
-
+	$AnimatedSprite2D.modulate = Color.RED
+	await get_tree().create_timer(0.1).timeout
 	$AnimatedSprite2D.modulate = Color.WHITE
 	$AnimatedSprite2D.play("death")
 	while not is_on_floor():

@@ -29,14 +29,6 @@ region = Rect2(389, 0, 123, 128)
 atlas = ExtResource("3_ulg0o")
 region = Rect2(0, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4jyny"]
-atlas = ExtResource("3_ulg0o")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vh8xy"]
-atlas = ExtResource("3_ulg0o")
-region = Rect2(256, 0, 128, 128)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_qjcj6"]
 atlas = ExtResource("3_ulg0o")
 region = Rect2(384, 0, 128, 128)
@@ -157,12 +149,6 @@ animations = [{
 "texture": SubResource("AtlasTexture_5xdhn")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4jyny")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vh8xy")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_qjcj6")
 }],
 "loop": 0,
@@ -276,4 +262,4 @@ script = ExtResource("1_inien")
 position = Vector2(-7.0000005, 45)
 scale = Vector2(0.75, 0.899)
 sprite_frames = SubResource("SpriteFrames_ke2rm")
-animation = &"death"
+animation = &"block"

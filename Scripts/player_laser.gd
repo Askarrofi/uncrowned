@@ -7,7 +7,7 @@ var direction = Vector2.ZERO
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(2.0, false).timeout
 	queue_free()
 
 func _process(delta: float) -> void:
