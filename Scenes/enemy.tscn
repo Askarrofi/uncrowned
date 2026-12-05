@@ -10,8 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://dniah1ptjrosg" path="res://Assets/karakter/FreeKnight_v1/Colour1/NoOutline/120x80_PNGSheets/_Run.png" id="8_ta2yt"]
 [ext_resource type="PackedScene" uid="uid://b7fmdf7sodfal" path="res://Scenes/stat_bar.tscn" id="9_8uf12"]
 [ext_resource type="Texture2D" uid="uid://bnbtkhgswnrv6" path="res://Assets/HUD/HEALTHBOSS.png" id="10_56vhr"]
-[ext_resource type="FontFile" uid="uid://bl36a71any2tr" path="res://Assets/Font/pristina/PRISTINA.TTF" id="10_haro7"]
 [ext_resource type="Script" uid="uid://bpaig6oy1vnld" path="res://Scripts/stage.gd" id="11_56vhr"]
+[ext_resource type="FontFile" uid="uid://c2xdew30mm75s" path="res://Assets/Font/BROKEN PIXELS.ttf" id="11_ta2yt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m4x7e"]
 size = Vector2(26, 83)
@@ -362,7 +362,7 @@ theme_override_colors/font_color = Color(0.6857328, 3.1525642e-06, 2.8878452e-07
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0.4554031, 1.0769255e-06, 2.1658838e-07, 1)
 theme_override_constants/outline_size = 6
-theme_override_fonts/font = ExtResource("10_haro7")
+theme_override_fonts/font = ExtResource("11_ta2yt")
 theme_override_font_sizes/font_size = 30
 text = "STAGE 1"
 script = ExtResource("11_56vhr")

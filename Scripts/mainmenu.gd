@@ -5,10 +5,6 @@ var main_music = load("res://Sounds/23. Nameless Song.mp3")
 func _ready() -> void:
 	Sound.play_music(main_music)
 
-func _process(delta: float) -> void:
-	pass
-
-
 func _on_start_game_mouse_entered() -> void:
 	Sound.play_sfx("ui_hover")
 

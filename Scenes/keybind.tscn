@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dulj4smdjwi1r" path="res://Scripts/keybind.gd" id="1_tdrel"]
 [ext_resource type="Script" uid="uid://crmoikfm6sa50" path="res://Scripts/presseverything.gd" id="2_p522m"]
-[ext_resource type="FontFile" uid="uid://bl36a71any2tr" path="res://Assets/Font/pristina/PRISTINA.TTF" id="2_yf2vm"]
+[ext_resource type="FontFile" uid="uid://c2xdew30mm75s" path="res://Assets/Font/BROKEN PIXELS.ttf" id="2_yf2vm"]
 
 [node name="Keybind" type="Control" unique_id=1998042261]
 layout_mode = 3
@@ -29,10 +29,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -111.0
-offset_top = 15.0
-offset_right = 109.0
-offset_bottom = 76.0
+offset_left = -85.0
+offset_top = 9.0
+offset_right = 85.0
+offset_bottom = 70.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("2_yf2vm")
 theme_override_font_sizes/font_size = 50
@@ -141,12 +141,13 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -140.0
+offset_left = -140.5
 offset_top = -36.0
-offset_right = 140.0
+offset_right = 140.5
 offset_bottom = -13.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("2_yf2vm")
+theme_override_font_sizes/font_size = 20
 text = "KETUK DIMANA SAJA UNTUK LANJUT"
 script = ExtResource("2_p522m")

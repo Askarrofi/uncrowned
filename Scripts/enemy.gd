@@ -513,9 +513,11 @@ func mati() -> void:
 	# Boss mati = 1 iterasi rewind. Stat naik saat boss spawn lagi (dibaca di _ready)
 	rewind_count += 1
 	print("Boss mati -> rewind_count = ", rewind_count)
-
 	hide()
 	$CollisionShape2D.set_deferred("disabled", true)
-
+	
 	await get_tree().create_timer(1.0).timeout
-	FT.change_scene("res://Scenes/cutscene2.tscn", 3)
+	if rewind_count == 10:
+		FD.change_scene("res://Scenes/win.tscn")
+	else:
+		FT.change_scene("res://Scenes/cutscene2.tscn", 3)

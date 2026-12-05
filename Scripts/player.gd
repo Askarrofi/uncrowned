@@ -43,7 +43,7 @@ const LASER_SCENE = preload("res://Scenes/laser.tscn")
 # === TAMBAHAN SISTEM HP & STAMINA (Variabel) ===
 @export var health_bar: TextureProgressBar
 @export var stamina_bar: TextureProgressBar
-@export var max_hp: int = 100
+@export var max_hp: int = 100000
 var current_hp: int
 
 @export var max_sta: int = 100
@@ -147,7 +147,7 @@ func _physics_process(delta: float) -> void:
 		if current_sta > 0:
 			is_blocking = true
 			velocity.x = 0 # Menghentikan player saat nahan a
-			$AnimatedSprite2D.play("attack2") # Pastikan kamu punya animasi bernama "block"
+			$AnimatedSprite2D.play("block") # Pastikan kamu punya animasi bernama "block"
 			use_stamina(BLOCK_DRAIN_RATE * delta) # Kurangi stamina pelan-pelan
 		else:
 			is_blocking = false # Jika stamina habis, paksa berhenti block
@@ -157,7 +157,7 @@ func _physics_process(delta: float) -> void:
 		
 	if Input.is_action_just_pressed("Fire") and is_on_floor() and not is_attacking and not is_blocking:
 		is_attacking = true
-		$AnimatedSprite2D.play("attack2")
+		$AnimatedSprite2D.play("block")
 		
 		var laser = LASER_SCENE.instantiate()
 		var dir = -1 if $AnimatedSprite2D.flip_h else 1

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://xr0akrgormpr"]
 
 [ext_resource type="Script" uid="uid://das4i5duou3i1" path="res://Scripts/pause_menu.gd" id="1_emv3i"]
-[ext_resource type="FontFile" uid="uid://bl36a71any2tr" path="res://Assets/Font/pristina/PRISTINA.TTF" id="2_k0w1u"]
+[ext_resource type="FontFile" uid="uid://c2xdew30mm75s" path="res://Assets/Font/BROKEN PIXELS.ttf" id="2_k0w1u"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1985324392]
 layer = 101

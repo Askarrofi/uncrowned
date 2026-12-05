@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bl36a71any2tr"
-path="res://.godot/imported/PRISTINA.TTF-ff78cf167344cdea1139e1d398620dca.fontdata"
+uid="uid://c2xdew30mm75s"
+path="res://.godot/imported/BROKEN PIXELS.ttf-5c14309c10f7f6d8fa4506a2de91554c.fontdata"
 
 [deps]
 
-source_file="res://Assets/Font/pristina/PRISTINA.TTF"
-dest_files=["res://.godot/imported/PRISTINA.TTF-ff78cf167344cdea1139e1d398620dca.fontdata"]
+source_file="res://Assets/Font/BROKEN PIXELS.ttf"
+dest_files=["res://.godot/imported/BROKEN PIXELS.ttf-5c14309c10f7f6d8fa4506a2de91554c.fontdata"]
 
 [params]
 
