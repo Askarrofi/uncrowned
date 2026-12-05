@@ -30,26 +30,107 @@ theme_override_colors/font_color = Color(1, 0.34901962, 0.34901962, 1)
 theme_override_fonts/font = ExtResource("1_gnmox")
 script = ExtResource("1_8u2iu")
 
-[node name="Label" type="Label" parent="." unique_id=372772486]
+[node name="Art" type="Label" parent="." unique_id=372772486]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -0.5
-offset_top = -11.5
-offset_right = 0.5
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
+offset_top = 1.0
+offset_right = 262.0
+offset_bottom = 396.0
+theme_override_fonts/font = ExtResource("1_gnmox")
 text = "Art
+Industrial Parallax Background by ansimuz
+ansimuz.itch.io/industrial-parallax-background
+CC BY 4.0
 
-Sounds
+ART
+Sci-fi Platformer Asset Pack (Free Version) by Smafu
+wrabitart.itch.io/sci-fi-platformer-asset-pack"
+horizontal_alignment = 1
+autowrap_mode = 3
 
-Dev
+[node name="VFX" type="Label" parent="." unique_id=531274749]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 3.0
+offset_right = -38.0
+offset_bottom = 398.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_gnmox")
+text = "Visual Effect:
+ PVFX Foundry (CC0 1.0)"
+horizontal_alignment = 1
+autowrap_mode = 3
 
-inspired by"
+[node name="Sound Effect" type="Label" parent="." unique_id=1754214485]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -11.0
+offset_right = 251.0
+offset_bottom = 395.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_gnmox")
+text = "Sound Effect:
+Minifantasy - Dungeon SFX Pack by Leohpaz
+leohpaz.itch.io/minifantasy-dungeon-sfx-pack
+
+400 Sounds Pack by Chequered Ink
+ci.itch.io/400-sounds-pack"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Music" type="Label" parent="." unique_id=1871290840]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 888.0
+offset_top = -647.0
+offset_right = 1150.0
+offset_bottom = -382.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_gnmox")
+text = "Music:
+
+"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Developer" type="Label" parent="." unique_id=488766001]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -875.0
+offset_top = 321.0
+offset_right = -618.0
+offset_bottom = 806.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("1_gnmox")
+text = "Developer:
+"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Font" type="Label" parent="." unique_id=1735765231]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1149.0
+offset_top = 323.0
+offset_right = -892.0
+offset_bottom = 808.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("1_gnmox")
+text = "FONT
+Broken Pixels (Demo) by Flawless and Co
+flawlessand.co"
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [connection signal="mouse_entered" from="Back" to="Back" method="_on_mouse_entered"]
 [connection signal="pressed" from="Back" to="Back" method="_on_pressed"]

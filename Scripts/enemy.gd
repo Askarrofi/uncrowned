@@ -7,7 +7,7 @@ const MAX_SCALING_REWINDS = 10
 
 @export var health_bar: TextureProgressBar
 @export var max_hp: int = 100
-@export var max_sta: int = 100
+@export var max_sta: int = 50
 @export var sword_damage: int = 25
 
 @export_group("Pola Jarak")
@@ -44,7 +44,7 @@ const STAMINA_REGEN_DELAY = 1.0
 const BLOCK_MIN_STAMINA = 20.0
 
 const SHOOT_COOLDOWN = 1.5
-const HIT_COOLDOWN = 0.8
+const HIT_COOLDOWN = 1.5
 const DASH_COOLDOWN = 1.0
 const JUMP_COOLDOWN = 0.8
 
@@ -70,16 +70,23 @@ var jump_cd: float = 0.0
 var block_timer: float = 0.0
 var dash_dir: int = 1
 var sword_has_hit = false
+var gerak_terakhir := 0
 
 var step_timer := 0.0
 const STEP_INTERVAL := 0.35
 const MISS_CHECK_DELAY := 0.15
+
+# Posisi pedang dihitung dari editor, patokannya Sword.x = 25 saat hadap kanan
+@onready var body_x: float = $CollisionShape2D.position.x
+@onready var shape_x: float = $Sword.transform.basis_xform($Sword/CollisionShape2D.position).x
+@onready var sword_reach: float = 25.0 + shape_x - body_x
 
 
 func _ready() -> void:
 	$CanvasLayer/Stage.add_stage(rewind_count + 1)
 	Engine.time_scale = 1.0
 	_apply_rewind_scaling()
+	_print_stat()
 
 	hp_changed.connect(health_bar.update_health)
 
@@ -87,6 +94,7 @@ func _ready() -> void:
 	current_sta = float(max_sta)
 
 	$AnimatedSprite2D.flip_h = true
+	_set_sword_side(-1)
 	$AnimatedSprite2D.play("idle")
 
 	player = get_parent().get_node_or_null("Player")
@@ -147,6 +155,7 @@ func _physics_process(delta: float) -> void:
 		block_timer -= delta
 		if block_timer <= 0.0 or current_sta <= 0.0:
 			is_blocking = false
+			_log("selesai block | STA=%.0f" % current_sta)
 	elif is_attacking:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	else:
@@ -155,6 +164,10 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
 
+	if direction != gerak_terakhir:
+		gerak_terakhir = direction
+		_log("berhenti" if direction == 0 else ("jalan kanan" if direction > 0 else "jalan kiri"))
+	
 	_update_animation(direction)
 
 	if is_on_floor() and direction != 0 and not _is_busy():
@@ -227,13 +240,30 @@ func _regen_stamina(delta: float) -> void:
 			current_sta = clamp(current_sta, 0.0, float(max_sta))
 
 
+func _log(pesan: String) -> void:
+	print("[%.2f] [MUSUH] %s" % [Time.get_ticks_msec() / 1000.0, pesan])
+
+
+func _print_stat() -> void:
+	print("===== STAT MUSUH | stage %d (rewind %d) =====" % [rewind_count + 1, rewind_count])
+	print("HP           : %d" % max_hp)
+	print("Stamina      : %d" % max_sta)
+	print("Regen stamina: %.1f /detik" % regen_rate)
+	print("Damage pedang: %d" % sword_damage_now)
+	if rewind_count > MAX_SCALING_REWINDS:
+		print("(scaling mentok di rewind %d)" % MAX_SCALING_REWINDS)
+	print("=============================================")
+
+
+func _set_sword_side(dir: int) -> void:
+	$Sword.position.x = body_x + dir * sword_reach - shape_x
+
+
 func _face(dir: int) -> void:
-	if dir > 0:
-		$AnimatedSprite2D.flip_h = false
-		$Sword.position.x = 25
-	elif dir < 0:
-		$AnimatedSprite2D.flip_h = true
-		$Sword.position.x = -175
+	if dir == 0:
+		return
+	$AnimatedSprite2D.flip_h = dir < 0
+	_set_sword_side(signi(dir))
 
 
 func _face_player() -> void:
@@ -281,6 +311,7 @@ func _ai_jump() -> void:
 	Sound.play_sfx("jump")
 	velocity.y = JUMP_VELOCITY
 	jump_cd = JUMP_COOLDOWN
+	_log("lompat")
 
 
 func _ai_hit() -> void:
@@ -291,9 +322,11 @@ func _ai_hit() -> void:
 	hit_cd = HIT_COOLDOWN
 	sword_has_hit = false
 	$Sword/CollisionShape2D.set_deferred("disabled", false)
+	_log("serang pedang")
 	$AnimatedSprite2D.play("attack")
 	await get_tree().create_timer(MISS_CHECK_DELAY).timeout
 	if not sword_has_hit:
+		_log("serangan meleset")
 		Sound.play_sfx("enemy_miss")
 	await $AnimatedSprite2D.animation_finished
 	$Sword/CollisionShape2D.set_deferred("disabled", true)
@@ -306,15 +339,20 @@ func _ai_shoot() -> void:
 	is_attacking = true
 	shoot_cd = SHOOT_COOLDOWN
 	_face_player()
-	$AnimatedSprite2D.play("attack2")
-
+	$AnimatedSprite2D.play("range")
+	
+	await get_tree().create_timer(0.2).timeout
+	if is_dead:
+		return
 	var laser = LASER_SCENE.instantiate()
 	var dir = _facing()
 	laser.direction = Vector2(dir, 0)
-	laser.global_position = self.global_position + Vector2(dir * 70, 50)
+	laser.global_position = self.global_position + Vector2(dir * 40, 38)
+	laser.set_meta("shooter", self)  # supaya laser tahu siapa penembaknya
 	laser.add_to_group("laser_musuh")
 	get_parent().add_child(laser)
 	Sound.play_sfx("laser")
+	_log("tembak laser arah %d" % dir)
 
 	await $AnimatedSprite2D.animation_finished
 	is_attacking = false
@@ -325,8 +363,9 @@ func _ai_block() -> bool:
 		return false
 	is_blocking = true
 	block_timer = BLOCK_DURASI
+	_log("mulai block | STA=%.0f" % current_sta)
 	velocity.x = 0
-	$AnimatedSprite2D.play("attack2")
+	$AnimatedSprite2D.play("block")
 	return true
 
 
@@ -338,6 +377,7 @@ func _ai_dash(dir: int) -> void:
 	dash_dir = dir
 	is_dashing = true
 	Sound.play_sfx("dash")
+	_log("dash arah %d | STA=%.0f" % [dir, current_sta])
 	$AnimatedSprite2D.play("dash")
 	add_collision_exception_with(player)
 	await get_tree().create_timer(DASH_DURASI).timeout
@@ -350,9 +390,11 @@ func apply_knockback(dir: float, force: float) -> void:
 	velocity.x = dir * force
 	velocity.y = -150.0
 	knockback_timer = 0.25
+	_log("kena knockback")
 
 
 func on_parried() -> void:
+	_log("serangan kena parry")
 	parry_immune_until_ms = Time.get_ticks_msec() + 600
 	sword_has_hit = true
 	$Sword/CollisionShape2D.set_deferred("disabled", true)
@@ -362,10 +404,12 @@ func _on_sword_body_entered(body: Node2D) -> void:
 	if is_dead or body == self or sword_has_hit:
 		return
 	if Parry.try_parry(self, body):
+		_log("parry vs %s" % body.name)
 		sword_has_hit = true
 		return
 	if body.has_method("take_damage"):
 		sword_has_hit = true
+		_log("pedang kena %s%s" % [body.name, " (diblok)" if body.get("is_blocking") == true else ""])
 		if body.get("is_blocking") == true:
 			Sound.play_sfx("blocked")
 		else:
@@ -384,15 +428,18 @@ func take_damage(amount: int) -> void:
 		return
 
 	if Time.get_ticks_msec() < parry_immune_until_ms:
+		_log("damage %d diabaikan (kebal parry)" % amount)
 		return
 
 	if is_blocking:
+		_log("damage %d diblok" % amount)
 		return
 
 	current_hp -= amount
 	current_hp = clamp(current_hp, 0, max_hp)
 	hp_changed.emit(current_hp, max_hp)
 
+	_log("kena damage %d | HP=%d/%d" % [amount, current_hp, max_hp])
 	if current_hp <= 0:
 		mati()
 		return
@@ -403,22 +450,29 @@ func take_damage(amount: int) -> void:
 
 
 func mati() -> void:
-	FT.kunci_pause()
 	if is_dead:
 		return
 	is_dead = true
+	FT.kunci_pause()
 	get_tree().call_group("laser_musuh", "queue_free")
 
 	is_attacking = false
 	is_dashing = false
 	is_blocking = false
+	velocity = Vector2.ZERO
+	set_physics_process(false)  # supaya tidak jatuh menembus lantai
 	$Sword/CollisionShape2D.set_deferred("disabled", true)
-
-	rewind_count += 1
-	hide()
 	$CollisionShape2D.set_deferred("disabled", true)
 
-	await get_tree().create_timer(1.0).timeout
+	$AnimatedSprite2D.modulate = Color.WHITE
+	$AnimatedSprite2D.play("death")
+	Sound.play_sfx("enemy_death")
+
+	rewind_count += 1
+	_log("mati | rewind sekarang %d" % rewind_count)
+
+	await get_tree().create_timer(2.0).timeout
+	# hide()  # aktifkan kalau mau boss hilang setelah 3 detik
 	if rewind_count == MAX_SCALING_REWINDS:
 		FD.change_scene("res://Scenes/win.tscn")
 	else:

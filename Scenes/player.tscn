@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://d2eb2wbqqrxf7" path="res://Assets/HUD/HEALTHUD.png" id="9_f1ek2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o6iob"]
-size = Vector2(23, 97)
+size = Vector2(28, 91)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tx1dd"]
 atlas = ExtResource("2_f1ek2")
@@ -124,7 +124,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack",
-"speed": 15.0
+"speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -135,7 +135,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"block",
-"speed": 10.0
+"speed": 2.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -206,8 +206,8 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_o6iob"]
-radius = 25.98201
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lgt66"]
+size = Vector2(26.429977, 30.177792)
 
 [node name="Player" type="CharacterBody2D" unique_id=1024463481 node_paths=PackedStringArray("health_bar", "stamina_bar")]
 z_index = 1
@@ -217,13 +217,13 @@ health_bar = NodePath("CanvasLayer/HealthBar")
 stamina_bar = NodePath("CanvasLayer/StaminaBar")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=634935388]
-position = Vector2(-8.5, 50.5)
+position = Vector2(0, 53.5)
 shape = SubResource("RectangleShape2D_o6iob")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=377535259]
 texture_filter = 1
-position = Vector2(-6.4999943, 45.675247)
-scale = Vector2(0.758, 1.023)
+position = Vector2(2.3841858e-07, 45)
+scale = Vector2(0.6695312, 0.88609374)
 sprite_frames = SubResource("SpriteFrames_qknng")
 animation = &"attack"
 frame = 3
@@ -232,9 +232,9 @@ frame = 3
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sword" unique_id=651517490]
-position = Vector2(39, 51)
+position = Vector2(12.499998, 35)
 scale = Vector2(2.2323139, -1.8556691)
-shape = SubResource("CircleShape2D_o6iob")
+shape = SubResource("RectangleShape2D_lgt66")
 disabled = true
 debug_color = Color(0.96311826, 0.88744634, 0.9735878, 0.41960785)
 

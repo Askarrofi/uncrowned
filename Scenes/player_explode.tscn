@@ -69,7 +69,7 @@ animations = [{
 }]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=1355339140]
-z_index = 3
+z_index = 4
 position = Vector2(-17, -6)
 scale = Vector2(0.5832171, 0.85025454)
 sprite_frames = SubResource("SpriteFrames_gusgu")

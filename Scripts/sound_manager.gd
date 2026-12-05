@@ -45,6 +45,9 @@ var sfx_library = {
 		"res://Sounds/12_human_jump_1.wav",
 		"res://Sounds/12_human_jump_2.wav",
 		"res://Sounds/12_human_jump_3.wav"
+	],
+	"enemy_death": ["res://Sounds/01. Death Groan (Male).wav"
+		
 	]
 }
 
