@@ -77,7 +77,8 @@ const HIT_COOLDOWN = 0.8
 const DASH_COOLDOWN = 1.0
 const JUMP_COOLDOWN = 0.8
 
-const LASER_SCENE = preload("res://Scenes/enemy_laser.tscn")
+const LASER_SCENE = preload("res://Scenes/enemy_laser.tscn")     
+const PLAYER_LASER_SCENE = preload("res://Scenes/player_laser.tscn") 
 
 # === STATE ===
 var is_attacking = false
@@ -324,18 +325,19 @@ func _update_animation(direction: int) -> void:
 
 
 # Ada laser (dari player) yang mengarah ke musuh dan sudah dekat?
+# Ada laser player yang mengarah ke musuh dan sudah dekat?
 func _laser_incoming() -> bool:
 	for n in get_parent().get_children():
-		if n == self or n == player or not (n is Node2D):
+		if not (n is Node2D):
 			continue
-		if n.scene_file_path != LASER_SCENE.resource_path:
+		if n.scene_file_path != PLAYER_LASER_SCENE.resource_path:
 			continue
 		var d = n.get("direction")
 		if typeof(d) != TYPE_VECTOR2:
 			continue
 		var rel: float = global_position.x - n.global_position.x
 		if d.x * rel <= 0.0:
-			continue # laser menjauh (milik musuh sendiri)
+			continue # laser menjauh
 		if abs(rel) > laser_dodge_distance or abs(n.global_position.y - global_position.y) > 140.0:
 			continue
 		return true
