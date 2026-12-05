@@ -223,7 +223,7 @@ shape = SubResource("RectangleShape2D_o6iob")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=377535259]
 texture_filter = 1
 position = Vector2(-6.4999943, 45.675247)
-scale = Vector2(0.6328125, 0.8543008)
+scale = Vector2(0.758, 1.023)
 sprite_frames = SubResource("SpriteFrames_qknng")
 animation = &"attack"
 frame = 3
