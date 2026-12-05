@@ -3,19 +3,19 @@ extends Button
 var tween: Tween
 
 func _ready():
-	add_theme_color_override("font_hover_color", Color.YELLOW)
-
+	self.add_theme_color_override("font_hover_color", Color.YELLOW)
+	
 	var hover_style = StyleBoxFlat.new()
 	hover_style.bg_color = Color("e74c3c")
-	add_theme_stylebox_override("hover", hover_style)
-
-	pressed.connect(_button_pressed)
-	mouse_entered.connect(_on_hover.bind(true))
-	mouse_exited.connect(_on_hover.bind(false))
+	self.add_theme_stylebox_override("hover", hover_style)
+	
+	self.pressed.connect(_button_pressed)
+	self.mouse_entered.connect(_on_hover.bind(true))
+	self.mouse_exited.connect(_on_hover.bind(false))
 
 func _on_hover(hovering: bool):
 	pivot_offset = size / 2
-
+	
 	if tween:
 		tween.kill()
 	tween = create_tween()

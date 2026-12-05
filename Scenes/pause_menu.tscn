@@ -46,3 +46,7 @@ theme_override_fonts/font = ExtResource("2_k0w1u")
 text = "MAIN MENU"
 flat = true
 
+[connection signal="mouse_entered" from="CenterContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_mouse_entered"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="mouse_entered" from="CenterContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_mouse_entered"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]

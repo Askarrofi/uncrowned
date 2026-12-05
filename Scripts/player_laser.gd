@@ -17,7 +17,7 @@ func _process(delta: float) -> void:
 
 func explode() -> void:
 	var explosion = explode_scene.instantiate()
-	explosion.global_position = global_position
+	explosion.global_position = self.global_position
 	get_tree().current_scene.add_child(explosion)
 	queue_free()
 

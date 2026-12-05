@@ -13,14 +13,12 @@ var sfx_library = {
 	],
 	"player_attack": [
 		"res://Sounds/17_orc_atk_sword_1.wav",
-		"res://Sounds/17_orc_atk_sword_2.wav",
 		"res://Sounds/17_orc_atk_sword_3.wav"
 	],
 	"ui_hover": ["res://Sounds/sci_fi_hover.wav"],
 	"ui_click": ["res://Sounds/sci_fi_select.wav"],
 	"player_miss": [
 		"res://Sounds/17_orc_atk_sword_1.wav",
-		"res://Sounds/17_orc_atk_sword_2.wav",
 		"res://Sounds/17_orc_atk_sword_3.wav"
 	],
 	"enemy_miss": [
@@ -43,11 +41,6 @@ var sfx_library = {
 	"blocked": [
 		"res://Sounds/10_human_special_atk_2.wav"
 	],
-	"hit": [
-		"res://Sounds/26_sword_hit_1.wav",
-		"res://Sounds/26_sword_hit_2.wav",
-		"res://Sounds/26_sword_hit_3.wav"
-	],
 	"jump": [
 		"res://Sounds/12_human_jump_1.wav",
 		"res://Sounds/12_human_jump_2.wav",
@@ -60,7 +53,6 @@ var sfx_library = {
 
 func _ready():
 	bgm_player = AudioStreamPlayer.new()
-	bgm_player.bus = "Music"
 	add_child(bgm_player)
 
 	for sound_name in sfx_library:
@@ -79,7 +71,6 @@ func play_music(music_stream: AudioStream):
 
 func play_sfx(sound_name: String):
 	var sfx_player = AudioStreamPlayer.new()
-	sfx_player.bus = "SFX"
 	sfx_player.stream = sfx_library[sound_name].pick_random()
 	sfx_player.pitch_scale = randf_range(0.92, 1.08)
 	sfx_player.finished.connect(sfx_player.queue_free)

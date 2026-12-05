@@ -123,3 +123,11 @@ position = Vector2(588, 270)
 scale = Vector2(0.51, 0.51)
 texture = ExtResource("8_juwjy")
 
+[connection signal="mouse_entered" from="Container/VBoxContainer/StartGame" to="." method="_on_start_game_mouse_entered"]
+[connection signal="pressed" from="Container/VBoxContainer/StartGame" to="." method="_on_start_game_pressed"]
+[connection signal="mouse_entered" from="Container/VBoxContainer/Setting" to="." method="_on_setting_mouse_entered"]
+[connection signal="pressed" from="Container/VBoxContainer/Setting" to="." method="_on_setting_pressed"]
+[connection signal="mouse_entered" from="Container/VBoxContainer/Credit" to="." method="_on_credit_mouse_entered"]
+[connection signal="pressed" from="Container/VBoxContainer/Credit" to="." method="_on_credit_pressed"]
+[connection signal="mouse_entered" from="Container/VBoxContainer/Exit" to="." method="_on_exit_mouse_entered"]
+[connection signal="pressed" from="Container/VBoxContainer/Exit" to="." method="_on_exit_pressed"]

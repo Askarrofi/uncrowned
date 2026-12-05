@@ -27,16 +27,7 @@ func change_scene(path: String, duration: float = 0.5) -> void:
 	changing = true
 	rect.mouse_filter = Control.MOUSE_FILTER_STOP
 	get_tree().root.set_disable_input(true)
-	Sound.stop_music()
 	Sound.play_sfx("time")
-	rewind.play("time_rewind")
-	var spin := create_tween().set_ignore_time_scale(true)
-	spin.tween_property(rewind, "speed_scale", 3.5, 1.8).from(1.0)
-	spin.tween_property(rewind, "speed_scale", 3.5, 1.2)
-	spin.tween_property(rewind, "speed_scale", 0.5, 1.2)
-	spin.tween_property(rewind, "speed_scale", 0.5, 1.4)
-	spin.tween_property(rewind, "speed_scale", 3.0, 2.0)
-	spin.tween_property(rewind, "speed_scale", 0.0, 1.25)
 
 	get_tree().paused = false
 	var pause_menu = get_tree().current_scene.get_node_or_null("PauseMenu")
@@ -47,7 +38,6 @@ func change_scene(path: String, duration: float = 0.5) -> void:
 	var t_out := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_ignore_time_scale(true)
 	t_out.tween_property(rect, "modulate:a", 1.0, duration)
 	await t_out.finished
-	await get_tree().create_timer(Sound.sfx_library["time"][0].get_length() - 2.0 * duration).timeout
 
 	get_tree().paused = false
 	Engine.time_scale = 1.0

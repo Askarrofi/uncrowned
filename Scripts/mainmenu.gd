@@ -4,11 +4,33 @@ var main_music = load("res://Sounds/23. Nameless Song.mp3")
 
 func _ready() -> void:
 	Sound.play_music(main_music)
-	for button in [
-		$"Container/VBoxContainer/StartGame",
-		$"Container/VBoxContainer/Setting",
-		$"Container/VBoxContainer/Credit",
-		$"Container/VBoxContainer/Exit",
-	]:
-		button.mouse_entered.connect(Sound.play_sfx.bind("ui_hover"))
-		button.pressed.connect(Sound.play_sfx.bind("ui_click"))
+
+func _on_start_game_mouse_entered() -> void:
+	Sound.play_sfx("ui_hover")
+
+
+func _on_setting_mouse_entered() -> void:
+	Sound.play_sfx("ui_hover")
+
+
+func _on_credit_mouse_entered() -> void:
+	Sound.play_sfx("ui_hover")
+
+
+func _on_exit_mouse_entered() -> void:
+	Sound.play_sfx("ui_hover")
+
+func _on_start_game_pressed() -> void:
+	Sound.play_sfx("ui_click")
+
+
+func _on_setting_pressed() -> void:
+	Sound.play_sfx("ui_click")
+
+
+func _on_credit_pressed() -> void:
+	Sound.play_sfx("ui_click")
+
+
+func _on_exit_pressed() -> void:
+	Sound.play_sfx("ui_click")
