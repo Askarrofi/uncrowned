@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c53b8nuk5cvvp"]
 
 [ext_resource type="Script" uid="uid://c218np3seh5p1" path="res://Scripts/enemy.gd" id="1_1f0kj"]
-[ext_resource type="PackedScene" uid="uid://cyx7ith1kfppw" path="res://Scenes/time_rewind.tscn" id="2_8uf12"]
 [ext_resource type="Texture2D" uid="uid://ulndokllnbe8" path="res://Assets/karakter/FreeKnight_v1/Colour1/NoOutline/120x80_PNGSheets/_Attack.png" id="3_auwsv"]
 [ext_resource type="Texture2D" uid="uid://cilrufjn2g648" path="res://Assets/karakter/FreeKnight_v1/Colour1/NoOutline/120x80_PNGSheets/_Attack2.png" id="4_8uf12"]
 [ext_resource type="Texture2D" uid="uid://dsyerp567p2js" path="res://Assets/karakter/FreeKnight_v1/Colour1/NoOutline/120x80_PNGSheets/_Dash.png" id="5_po0sg"]
@@ -310,7 +309,6 @@ glow_blend_mode = 0
 position = Vector2(0, 1)
 collision_layer = 2
 script = ExtResource("1_1f0kj")
-time_rewind_scene = ExtResource("2_8uf12")
 health_bar = NodePath("CanvasLayer/HealthBar")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1521468092]

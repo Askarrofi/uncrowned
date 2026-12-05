@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://blb4mqdwcerb3"]
 
 [ext_resource type="Texture2D" uid="uid://b2ec7urfrcoxp" path="res://Assets/player_range_attack.png" id="1_44nbb"]
-[ext_resource type="Script" uid="uid://b7e05enfrkofg" path="res://Scripts/player_explode.gd" id="2_44nbb"]
+[ext_resource type="Script" uid="uid://b7e05enfrkofg" path="res://Scripts/explode.gd" id="2_44nbb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_653oq"]
 atlas = ExtResource("1_44nbb")

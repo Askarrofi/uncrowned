@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dnbtochnf6kxe"]
 
-[ext_resource type="Script" uid="uid://de8x42r7rcdaw" path="res://Scripts/playeractor.gd" id="1_esu3y"]
+[ext_resource type="Script" uid="uid://de8x42r7rcdaw" path="res://Scripts/actor.gd" id="1_esu3y"]
 [ext_resource type="Texture2D" uid="uid://dch5cx5s5mnpr" path="res://Assets/Le Evil Robot/punch.png" id="2_g5epb"]
 [ext_resource type="Texture2D" uid="uid://bwydd134f0sp8" path="res://Assets/Le Evil Robot/block.png" id="3_esu3y"]
 [ext_resource type="Texture2D" uid="uid://c0fsswdgjsool" path="res://Assets/Le Evil Robot/run.png" id="4_ahhaf"]
