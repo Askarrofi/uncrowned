@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dfgg72hk30v5x" path="res://Assets/Le Evil Robot/idle.png" id="5_8erm5"]
 [ext_resource type="Texture2D" uid="uid://su01auqvandd" path="res://Assets/Le Evil Robot/jump.png" id="6_f1ek2"]
 [ext_resource type="PackedScene" uid="uid://b7fmdf7sodfal" path="res://Scenes/stat_bar.tscn" id="8_8erm5"]
+[ext_resource type="Texture2D" uid="uid://cbdaj1hkw6sj5" path="res://Assets/Le Evil Robot/manuk.png" id="8_f1ek2"]
 [ext_resource type="Texture2D" uid="uid://d2eb2wbqqrxf7" path="res://Assets/HUD/HEALTHUD.png" id="9_f1ek2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o6iob"]
@@ -241,26 +242,36 @@ debug_color = Color(0.96311826, 0.88744634, 0.9735878, 0.41960785)
 [node name="CanvasLayer" parent="." unique_id=2116284013 instance=ExtResource("8_8erm5")]
 
 [node name="StaminaBar" parent="CanvasLayer" index="0" unique_id=1190752103]
-offset_left = 121.0
-offset_top = 57.0
-offset_right = 466.0
-offset_bottom = 77.0
+offset_left = 691.40625
+offset_top = 58.4375
+offset_right = 1036.4063
+offset_bottom = 78.4375
 value = 100.0
+fill_mode = 1
 nine_patch_stretch = true
 
 [node name="HealthBar" parent="CanvasLayer" index="1" unique_id=1069104968]
-offset_left = 118.0
-offset_top = 31.0
-offset_right = 475.0
-offset_bottom = 51.0
+offset_left = 682.40625
+offset_top = 33.4375
+offset_right = 1039.4063
+offset_bottom = 53.4375
+fill_mode = 1
 nine_patch_stretch = true
+
+[node name="Manuk" type="Sprite2D" parent="CanvasLayer" unique_id=996941411]
+z_index = 5
+position = Vector2(1090.9064, 59.437508)
+scale = Vector2(0.8203129, 0.75000006)
+texture = ExtResource("8_f1ek2")
+flip_h = true
 
 [node name="BAR" type="Sprite2D" parent="CanvasLayer" unique_id=554331112]
 visibility_layer = 18
 z_index = 2
-position = Vector2(448.59378, 42.5625)
+position = Vector2(709.40625, 44.4375)
 scale = Vector2(3.7533853, 3.4179688)
 texture = ExtResource("9_f1ek2")
+flip_h = true
 
 [connection signal="body_entered" from="Sword" to="." method="_on_sword_body_entered"]
 

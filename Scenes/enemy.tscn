@@ -335,10 +335,10 @@ scale = Vector2(3.37, 3.37)
 texture = ExtResource("10_56vhr")
 
 [node name="Stage" type="Label" parent="CanvasLayer" unique_id=82446831]
-offset_left = 1014.0
-offset_top = 20.0
-offset_right = 1121.0
-offset_bottom = 57.0
+offset_left = 28.0
+offset_top = 11.0
+offset_right = 135.0
+offset_bottom = 52.0
 theme_override_colors/font_color = Color(0.6857328, 3.1525642e-06, 2.8878452e-07, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0.4554031, 1.0769255e-06, 2.1658838e-07, 1)
