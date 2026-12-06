@@ -14,7 +14,7 @@
 [ext_resource type="FontFile" uid="uid://c2xdew30mm75s" path="res://Assets/Font/BROKEN PIXELS.ttf" id="11_ta2yt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m4x7e"]
-size = Vector2(45, 83)
+size = Vector2(23, 83)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_56vhr"]
 atlas = ExtResource("2_56vhr")

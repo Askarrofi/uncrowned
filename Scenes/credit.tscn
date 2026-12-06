@@ -32,10 +32,10 @@ script = ExtResource("1_8u2iu")
 
 [node name="Art" type="Label" parent="." unique_id=372772486]
 layout_mode = 1
-offset_left = 1.0
-offset_top = 6.0
-offset_right = 263.0
-offset_bottom = 401.0
+offset_left = 64.0
+offset_top = 4.0
+offset_right = 326.0
+offset_bottom = 399.0
 theme_override_fonts/font = ExtResource("1_gnmox")
 text = "ART:
 Industrial Parallax Background by ansimuz
@@ -56,10 +56,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -299.0
-offset_top = 2.0
-offset_right = -37.0
-offset_bottom = 397.0
+offset_left = -517.0
+offset_top = 421.0
+offset_right = -255.0
+offset_bottom = 816.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("1_gnmox")
 text = "VISUAL EFFECT:
@@ -72,10 +72,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -11.0
-offset_top = 1.0
-offset_right = 251.0
-offset_bottom = 396.0
+offset_left = -132.0
+offset_top = 7.0
+offset_right = 130.0
+offset_bottom = 402.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("1_gnmox")
 text = "SOUND EFFECT:
@@ -83,7 +83,11 @@ Minifantasy - Dungeon SFX Pack by Leohpaz
 leohpaz.itch.io/minifantasy-dungeon-sfx-pack
 
 400 Sounds Pack by Chequered Ink
-ci.itch.io/400-sounds-pack"
+ci.itch.io/400-sounds-pack
+
+Evangelion Laser + Explosion from Evangelion
+
+Time Accelerate!! from JoJo's Bizarre Adventure : Stone Ocean"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -92,13 +96,17 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 888.0
-offset_top = -646.0
-offset_right = 1150.0
-offset_bottom = -381.0
+offset_left = 445.0
+offset_top = -290.0
+offset_right = 707.0
+offset_bottom = -25.0
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("1_gnmox")
 text = "MUSIC:
+
+Nameless Song from Dark Souls
+
+Gwyn, Lord of Cinder from Dark Souls
 
 "
 horizontal_alignment = 1
@@ -109,10 +117,10 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -578.0
-offset_top = 253.0
-offset_right = -321.0
-offset_bottom = 738.0
+offset_left = -339.0
+offset_top = 9.0
+offset_right = -82.0
+offset_bottom = 494.0
 grow_horizontal = 0
 theme_override_fonts/font = ExtResource("1_gnmox")
 text = "DEVELOPER:
@@ -139,10 +147,10 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -258.0
-offset_top = 257.0
-offset_right = -1.0
-offset_bottom = 742.0
+offset_left = -1083.0
+offset_top = 528.0
+offset_right = -826.0
+offset_bottom = 1013.0
 grow_horizontal = 0
 theme_override_fonts/font = ExtResource("1_gnmox")
 text = "FONT
