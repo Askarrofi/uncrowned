@@ -2,53 +2,53 @@
 if rewind == 0
 	do balik(hero, false)
 	do animasi(hero, "idle")
-	Hero: Wow, ternyata Ayah benar soal dungeon ini...
+	Pangeran: Wow, ternyata Ayah benar soal dungeon ini...
 
 	do goyang_kamera(0.8)
 	do fokus_kamera(robot, 1)
 	do animasi(robot, "idle")
-	Robot: Sebutkan urusanmu di tempat ini.
+	Robot Penjaga: Sebutkan urusanmu di tempat ini.
 
 	do fokus_kamera(hero, 1)
-	Hero : Oh, kau adalah robot yang Ayahku sebutkan dalam ceritanya!
+	Pangeran: Oh, kau adalah robot yang Ayahku sebutkan dalam ceritanya!
 
 	do fokus_kamera(robot, 1)
 	do balik(robot)
-	Robot: ...
+	Robot Penjaga: ...
 
 	do fokus_kamera(hero, 1)
 	do animasi(hero, "attack")
-	Hero: Heh, sebaiknya kita tidak perlu menunggu lagi dan langsung bertarung saja!
+	Pangeran: Heh, sebaiknya kita tidak perlu menunggu lagi dan langsung bertarung saja!
 
 elif rewind == 3
 	do balik(robot, true)
 	do animasi(robot, "idle")
 	do fokus_kamera(hero, 1)
-	Hero : Hei, Apakah kamu tidak bisa membiarkanku lewat saja?
+	Pangeran: Hei, Apakah kamu tidak bisa membiarkanku lewat saja?
 
 	do fokus_kamera(robot, 1)
-	Robot : Aku diprogram untuk melindungi tempat ini dari siapapun yang mencoba untuk memasukinya.
+	Robot Penjaga: Aku diprogram untuk melindungi tempat ini dari siapapun yang mencoba untuk memasukinya.
 	
 	do fokus_kamera(hero, 1)
-	Hero : Hah... sepertinya aku akan ada di tempat ini untuk waktu yang cukup lama.
+	Pangeran: Hah... sepertinya aku akan ada di tempat ini untuk waktu yang cukup lama.
 	do animasi(hero, "attack")
-	Hero : Aku tidak akan pergi tanpa 'hadiah' itu.
+	Pangeran: Aku tidak akan pergi tanpa 'hadiah' itu.
 	
 elif rewind == 6
 	do balik(robot, true)
 	do animasi(robot, "idle")
 	do fokus_kamera(robot, 1)
-	Robot : Caramu bertarung... mengingatkanku pada sesuatu.
+	Robot Penjaga: Caramu bertarung... mengingatkanku pada sesuatu.
 	
 	do fokus_kamera(hero, 1)
-	Hero : Hm? Cara bertarungku? Aku dilatih oleh Ayah untuk menjadi Raja selanjutnya.
+	Pangeran: Hm? Cara bertarungku? Aku dilatih oleh Ayah untuk menjadi Raja selanjutnya.
 
-	Hero : Dia juga mengatakan bahwa tanpa 'hadiah' itu, Aku tidak boleh naik untuk menjadi seorang raja.
+	Pangeran: Dia juga mengatakan bahwa tanpa 'hadiah' itu, Aku tidak boleh naik untuk menjadi seorang raja.
 
-	Hero : Oleh karena itu, Aku akan mengalahkanmu dan membawa 'hadiah' itu bersamaku!
+	Pangeran: Oleh karena itu, Aku akan mengalahkanmu dan membawa 'hadiah' itu bersamaku!
 	
 	do fokus_kamera(robot, 1)
-	Robot : Ayahmu... Baiklah kalau begitu.
+	Robot Penjaga: Ayahmu... Baiklah kalau begitu.
 	do fokus_kamera(hero, 1)
 	do animasi(hero, "attack")
 => END

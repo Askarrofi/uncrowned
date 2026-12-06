@@ -37,9 +37,13 @@ offset_top = 6.0
 offset_right = 263.0
 offset_bottom = 401.0
 theme_override_fonts/font = ExtResource("1_gnmox")
-text = "Art:
+text = "ART:
 Industrial Parallax Background by ansimuz
 ansimuz.itch.io/industrial-parallax-background
+CC BY 4.0
+
+Gothicvania Patreon Collection by ansimuz
+ansimuz.itch.io/gothicvania-patreon-collection
 CC BY 4.0
 
 Sci-fi Platformer Asset Pack (Free Version) by Smafu
@@ -52,13 +56,13 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -300.0
-offset_top = 3.0
-offset_right = -38.0
-offset_bottom = 398.0
+offset_left = -299.0
+offset_top = 2.0
+offset_right = -37.0
+offset_bottom = 397.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("1_gnmox")
-text = "Visual Effect:
+text = "VISUAL EFFECT:
  PVFX Foundry (CC0 1.0)"
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -69,11 +73,12 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -11.0
+offset_top = 1.0
 offset_right = 251.0
-offset_bottom = 395.0
+offset_bottom = 396.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("1_gnmox")
-text = "Sound Effect:
+text = "SOUND EFFECT:
 Minifantasy - Dungeon SFX Pack by Leohpaz
 leohpaz.itch.io/minifantasy-dungeon-sfx-pack
 
@@ -88,12 +93,12 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 888.0
-offset_top = -647.0
+offset_top = -646.0
 offset_right = 1150.0
-offset_bottom = -382.0
+offset_bottom = -381.0
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("1_gnmox")
-text = "Music:
+text = "MUSIC:
 
 "
 horizontal_alignment = 1
@@ -104,14 +109,28 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -876.0
-offset_top = 320.0
-offset_right = -619.0
-offset_bottom = 805.0
+offset_left = -578.0
+offset_top = 253.0
+offset_right = -321.0
+offset_bottom = 738.0
 grow_horizontal = 0
 theme_override_fonts/font = ExtResource("1_gnmox")
-text = "Developer:
-"
+text = "DEVELOPER:
+
+GAME DESIGNER
+Ringo
+
+PROGRAMMER
+Mupae
+ZeroFire
+Bletj
+
+WRITER
+Michi
+
+ARTIST
+Michi
+Mupae"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -120,10 +139,10 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -1149.0
-offset_top = 323.0
-offset_right = -892.0
-offset_bottom = 808.0
+offset_left = -258.0
+offset_top = 257.0
+offset_right = -1.0
+offset_bottom = 742.0
 grow_horizontal = 0
 theme_override_fonts/font = ExtResource("1_gnmox")
 text = "FONT
