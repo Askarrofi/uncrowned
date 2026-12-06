@@ -3,6 +3,8 @@ extends CanvasLayer
 @onready var resume_button = $CenterContainer/VBoxContainer/ResumeButton
 @onready var mainmenu_button = $CenterContainer/VBoxContainer/MainMenu
 
+const enemy = preload("res://Scripts/enemy.gd") 
+
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
@@ -29,6 +31,7 @@ func resume():
 
 func mainmenu():
 	get_tree().paused = false
+	enemy.rewind_count = 0
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	FD.change_scene("res://Scenes/mainmenu.tscn")
 
