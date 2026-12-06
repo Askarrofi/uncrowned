@@ -1,0 +1,38 @@
+~ start
+do balik(robot, true)
+do frame(hero, "death", 0)
+do animasi(robot, "idle")
+do fokus_kamera(robot, 1)
+Robot : Kau... aku akhirnya ingat siapa kau.
+
+do fokus_kamera(hero, 1)
+Hero : ?
+
+do fokus_kamera(robot, 1)
+Robot : Ayahmu adalah Raja dari Neosantara saat ini.
+
+Robot : Kalau begitu, kau adalah anaknya yang akan menjadi Raja selanjutnya.
+
+do fokus_kamera(hero, 1)
+Hero : Ya? Dan apa hubungannya hal itu dengan pertarungan kita saat ini?
+
+do fokus_kamera(robot, 1)
+Robot : Kau sudah mendapatkan 'hadiah'-mu.
+
+do fokus_kamera(hero, 1)
+Hero : Maksudmu? Sudah jelas kalau aku belum masuk kedalam sama sekali.
+
+do fokus_kamera(robot, 1)
+Robot : Ya, namun 'hadiah' sebenarnya bukanlah apa yang di dalam.
+
+Robot : Aku adalah robot yang didesain untuk menjaga ruangan ke depan dengan dalih untuk melatih keturunan Raja menjadi lebih kuat.
+
+do fokus_kamera(hero, 1)
+Hero : Jadi...
+
+do fokus_kamera(robot, 1)
+Robot : Testmu sudah selesai pangeran, atau apakah aku sekarang perlu memanggilmu, Yang Mulia Raja?
+
+do fokus_kamera(hero, 2)
+do frame(hero, "idle", 0)
+=> END

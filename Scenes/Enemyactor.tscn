@@ -209,7 +209,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 3.0
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -276,4 +276,4 @@ script = ExtResource("1_inien")
 position = Vector2(-7.0000005, 45)
 scale = Vector2(0.75, 0.899)
 sprite_frames = SubResource("SpriteFrames_ke2rm")
-animation = &"block"
+animation = &"idle"

@@ -216,7 +216,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 3.0
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -302,7 +302,7 @@ shape = SubResource("RectangleShape2D_m4x7e")
 position = Vector2(0.9999997, 45)
 scale = Vector2(0.75, 0.899)
 sprite_frames = SubResource("SpriteFrames_vt4ob")
-animation = &"attack"
+animation = &"idle"
 
 [node name="Sword" type="Area2D" parent="." unique_id=112137823]
 collision_mask = 3

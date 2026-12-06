@@ -564,7 +564,9 @@ func mati() -> void:
 
 	await get_tree().create_timer(2.0).timeout
 	# hide()  # aktifkan kalau mau boss hilang setelah 3 detik
-	if rewind_count == MAX_SCALING_REWINDS:
-		FD.change_scene("res://Scenes/win.tscn")
+	if rewind_count in [3, 6]:
+		FT.change_scene("res://Scenes/cutscene.tscn", 3)
+	elif rewind_count >= MAX_SCALING_REWINDS:
+		FD.change_scene("res://Scenes/wincutscene.tscn")
 	else:
 		FT.change_scene("res://Scenes/cutscene2.tscn", 3)

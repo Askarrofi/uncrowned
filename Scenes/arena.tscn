@@ -35,7 +35,7 @@ glow_enabled = true
 glow_intensity = 1.0
 glow_blend_mode = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kcpg1"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lkdvd"]
 texture = ExtResource("2_27ga2")
 0:0/0 = 0
 1:0/0 = 0
@@ -493,10 +493,10 @@ texture = ExtResource("10_lkdvd")
 
 [sub_resource type="TileSet" id="TileSet_4go2y"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_kcpg1")
+sources/0 = SubResource("TileSetAtlasSource_lkdvd")
 sources/1 = SubResource("TileSetAtlasSource_bgjus")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_csrox"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fet6c"]
 texture = ExtResource("2_27ga2")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
@@ -884,7 +884,7 @@ texture = ExtResource("2_27ga2")
 21:18/0 = 0
 22:18/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fet6c"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5v2vg"]
 texture = ExtResource("10_lkdvd")
 0:0/0 = 0
 1:0/0 = 0
@@ -966,10 +966,10 @@ texture = ExtResource("10_lkdvd")
 
 [sub_resource type="TileSet" id="TileSet_qknng"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_csrox")
-sources/1 = SubResource("TileSetAtlasSource_fet6c")
+sources/0 = SubResource("TileSetAtlasSource_fet6c")
+sources/1 = SubResource("TileSetAtlasSource_5v2vg")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g2joa"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6t3uh"]
 texture = ExtResource("2_27ga2")
 0:0/0 = 0
 1:0/0 = 0
@@ -1346,7 +1346,7 @@ texture = ExtResource("2_27ga2")
 21:18/0 = 0
 22:18/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5v2vg"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jlqi0"]
 texture = ExtResource("10_lkdvd")
 0:0/0 = 0
 1:0/0 = 0
@@ -1426,8 +1426,8 @@ texture = ExtResource("10_lkdvd")
 
 [sub_resource type="TileSet" id="TileSet_okn8k"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_g2joa")
-sources/1 = SubResource("TileSetAtlasSource_5v2vg")
+sources/0 = SubResource("TileSetAtlasSource_6t3uh")
+sources/1 = SubResource("TileSetAtlasSource_jlqi0")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g2joa"]
 shader = ExtResource("6_csrox")
@@ -1494,18 +1494,19 @@ layer_0/tile_data = PackedInt32Array(2359297, 524289, 2, 2359298, 589825, 2, 235
 z_index = 2
 tile_set = SubResource("TileSet_okn8k")
 format = 2
-layer_0/tile_data = PackedInt32Array(720967, 655360, 4, 720896, 655360, 4, 2293760, 655360, 6, 2293831, 655360, 6, 786503, 655360, 5, 852039, 655360, 6, 917575, 655360, 5, 983111, 655360, 6, 1048647, 655360, 5, 1114183, 655360, 6, 1179719, 655360, 5, 1245255, 655360, 6, 1310791, 655360, 5, 1376327, 655360, 6, 1441863, 655360, 5, 1507399, 655360, 6, 1572935, 655360, 5, 1638471, 655360, 6, 1704007, 655360, 5, 1769543, 655360, 6, 1835079, 655360, 5, 1900615, 655360, 6, 1966151, 655360, 5, 2031687, 655360, 6, 2097223, 655360, 5, 2162759, 655360, 6, 2228295, 655360, 5, 786432, 655360, 5, 851968, 655360, 6, 917504, 655360, 5, 983040, 655360, 6, 1048576, 655360, 5, 1114112, 655360, 6, 1179648, 655360, 5, 1245184, 655360, 6, 1310720, 655360, 5, 1376256, 655360, 6, 1441792, 655360, 5, 1507328, 655360, 6, 1572864, 655360, 5, 1638400, 655360, 6, 1703936, 655360, 5, 1769472, 655360, 6, 1835008, 655360, 5, 1900544, 655360, 6, 1966080, 655360, 5, 2031616, 655360, 6, 2097152, 655360, 5, 2162688, 655360, 6, 2228224, 655360, 5, 1572929, 786433, 1, 1638465, 786433, 2, 1572930, 851969, 1, 1638466, 851969, 2, 1572917, 786433, 1, 1638453, 786433, 2, 1572918, 851969, 1, 1638454, 851969, 2, 1572900, 786433, 1, 1638436, 786433, 2, 1572901, 851969, 1, 1638437, 851969, 2, 1572884, 786433, 1, 1638420, 786433, 2, 1572885, 851969, 1, 1638421, 851969, 2, 1572870, 786433, 1, 1638406, 786433, 2, 1572871, 851969, 1, 1638407, 851969, 2, 655360, 655360, 3, 655431, 655360, 3)
+layer_0/tile_data = PackedInt32Array(720967, 655360, 4, 720896, 655360, 4, 2293831, 655360, 6, 786503, 655360, 5, 852039, 655360, 6, 917575, 655360, 5, 983111, 655360, 6, 1048647, 655360, 5, 1114183, 655360, 6, 1179719, 655360, 5, 1245255, 655360, 6, 1310791, 655360, 5, 1376327, 655360, 6, 1441863, 655360, 5, 1507399, 655360, 6, 1572935, 655360, 5, 1638471, 655360, 6, 1704007, 655360, 5, 1769543, 655360, 6, 1835079, 655360, 5, 1900615, 655360, 6, 1966151, 655360, 5, 2031687, 655360, 6, 2097223, 655360, 5, 2162759, 655360, 6, 2228295, 655360, 5, 786432, 655360, 5, 851968, 655360, 6, 917504, 655360, 5, 983040, 655360, 6, 1048576, 655360, 5, 1114112, 655360, 6, 1179648, 655360, 5, 1245184, 655360, 6, 1310720, 655360, 5, 1376256, 655360, 6, 1441792, 655360, 5, 1507328, 655360, 6, 1572864, 655360, 5, 1638400, 655360, 6, 1703936, 655360, 5, 1769472, 655360, 6, 1835008, 655360, 5, 1572929, 786433, 1, 1638465, 786433, 2, 1572930, 851969, 1, 1638466, 851969, 2, 1572917, 786433, 1, 1638453, 786433, 2, 1572918, 851969, 1, 1638454, 851969, 2, 1572900, 786433, 1, 1638436, 786433, 2, 1572901, 851969, 1, 1638437, 851969, 2, 1572884, 786433, 1, 1638420, 786433, 2, 1572885, 851969, 1, 1638421, 851969, 2, 1572870, 786433, 1, 1638406, 786433, 2, 1572871, 851969, 1, 1638407, 851969, 2, 655360, 655360, 3, 655431, 655360, 3)
 
 [node name="Player" parent="." unique_id=1024463481 instance=ExtResource("3_nnts3")]
 z_index = 3
-position = Vector2(1073, 476)
+position = Vector2(865, 476)
 
 [node name="Enemy" parent="." unique_id=1612622321 instance=ExtResource("4_1v1nj")]
 z_index = 4
-position = Vector2(200, 476)
+position = Vector2(250, 476)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=904814360]
 position = Vector2(575, 325)
+zoom = Vector2(1.02, 1.02)
 script = ExtResource("5_kcpg1")
 
 [node name="ColorRect" type="ColorRect" parent="Camera2D" unique_id=2037420363]
