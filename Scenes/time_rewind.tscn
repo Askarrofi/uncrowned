@@ -90,9 +90,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4h8os")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"time_rewind",
-"speed": 13.0
+"speed": 12.0
 }]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=620787526]
@@ -101,7 +101,6 @@ position = Vector2(590, 323)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_gwcng")
 animation = &"time_rewind"
-autoplay = "time_rewind"
 frame_progress = 0.48004392
 script = ExtResource("2_w73um")
 

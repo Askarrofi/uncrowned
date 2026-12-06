@@ -13,13 +13,13 @@ const MAX_SCALING_REWINDS = 10
 @export_group("Pola Jarak")
 @export var shoot_distance: float = 500.0
 @export var advance_distance: float = 250.0
-@export var hit_distance: float = 100.0
+@export var hit_distance: float = 70.0
 @export var dash_distance: float = 50.0
 @export var advance_in_gap: bool = true
 
 @export_group("Reaksi")
 @export var laser_dodge_distance: float = 350.0
-@export var block_trigger_distance: float = 100.0
+@export var block_trigger_distance: float = 200.0
 
 @export_group("Scaling per Rewind")
 @export var hp_scale_per_rewind: float = 0.25
@@ -37,8 +37,8 @@ const DASH_SPEED = 1200.0
 const DASH_DURASI = 0.25
 const BLOCK_DURASI = 0.6
 
-const DASH_STAMINA_COST = 30.0
-const BLOCK_DRAIN_RATE = 20.0
+const DASH_STAMINA_COST = 30
+const BLOCK_DRAIN_RATE = 50.0
 const STAMINA_REGEN_RATE = 50.0
 const STAMINA_REGEN_DELAY = 1.0
 const BLOCK_MIN_STAMINA = 20.0
@@ -88,6 +88,7 @@ func _ready() -> void:
 	Engine.time_scale = 1.0
 	_apply_rewind_scaling()
 	_print_stat()
+	_efek_rewind()
 
 	hp_changed.connect(health_bar.update_health)
 
@@ -369,7 +370,7 @@ func _ai_shoot() -> void:
 
 
 func _ai_block() -> bool:
-	if not is_on_floor() or _is_busy() or current_sta < BLOCK_MIN_STAMINA:
+	if not is_on_floor() or _is_busy() or current_sta < BLOCK_DRAIN_RATE:
 		return false
 	is_blocking = true
 	block_timer = BLOCK_DURASI
@@ -435,6 +436,24 @@ func use_stamina(amount: float) -> void:
 	current_sta = clamp(current_sta, 0.0, float(max_sta))
 	stamina_regen_timer = STAMINA_REGEN_DELAY
 
+func _popup_teks(teks: String, warna: Color) -> void:
+	var label := Label.new()
+	label.text = teks
+	label.add_theme_font_override("font", preload("res://Assets/Font/BROKEN PIXELS.ttf"))
+	label.add_theme_font_size_override("font_size", 15)
+	label.add_theme_color_override("font_color", warna)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_constant_override("outline_size", 3)
+	label.z_index = 30
+	label.position = position + Vector2(-60, -30)  # di atas kepala
+	label.size = Vector2(120, 30)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	get_parent().add_child(label)
+
+	var tween := label.create_tween()
+	tween.tween_property(label, "position:y", label.position.y - 50, 0.6)
+	tween.parallel().tween_property(label, "modulate:a", 0.0, 0.6)
+	tween.tween_callback(label.queue_free)
 
 func take_damage(amount: int) -> void:
 	if is_dead:
@@ -446,8 +465,10 @@ func take_damage(amount: int) -> void:
 
 	if is_blocking:
 		_log("damage %d diblok" % amount)
+		_popup_teks("BLOCKED", Color.WHITE)
 		return
 
+	_popup_teks(str(amount), Color.RED)
 	current_hp -= amount
 	current_hp = clamp(current_hp, 0, max_hp)
 	hp_changed.emit(current_hp, max_hp)
@@ -469,6 +490,48 @@ func _bertumpuk() -> bool:
 		if test_move(global_transform, arah * 6.0, hasil) and hasil.get_collider() == player:
 			return true
 	return false
+	
+func _efek_rewind() -> void:
+	var warna: Color
+	var jumlah: int
+	if rewind_count >= 9:
+		warna = Color(1.0, 0.85, 0.2)
+		jumlah = 80
+	elif rewind_count >= 6:
+		warna = Color(0.7, 0.25, 1.0)
+		jumlah = 50
+	elif rewind_count >= 3:
+		warna = Color(0.25, 0.6, 1.0)
+		jumlah = 25
+	else:
+		return  # belum ada efek
+
+	# warna badan berdenyut
+	var sprite := $AnimatedSprite2D
+	var terang := Color.WHITE.lerp(warna, 0.6) * 1.3
+	terang.a = 1.0
+	var tween := create_tween().set_loops()
+	tween.tween_property(sprite, "self_modulate", terang, 0.6)
+	tween.tween_property(sprite, "self_modulate", Color.WHITE, 0.6)
+
+	# partikel aura di belakang badan
+	var aura := CPUParticles2D.new()
+	aura.name = "Aura"
+	aura.position = $CollisionShape2D.position
+	aura.amount = jumlah
+	aura.lifetime = 0.8
+	aura.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
+	aura.emission_sphere_radius = 40.0
+	aura.direction = Vector2.UP
+	aura.spread = 25.0
+	aura.gravity = Vector2(0, -150)
+	aura.initial_velocity_min = 20.0
+	aura.initial_velocity_max = 60.0
+	aura.scale_amount_min = 3.0
+	aura.scale_amount_max = 7.0
+	aura.color = warna
+	add_child(aura)
+	move_child(aura, 0)  # digambar di belakang sprite
 
 func mati() -> void:
 	if is_dead:
@@ -481,6 +544,11 @@ func mati() -> void:
 	is_dashing = false
 	is_blocking = false
 	velocity = Vector2.ZERO
+	
+	var aura := get_node_or_null("Aura") as CPUParticles2D
+	if aura:
+		aura.emitting = false
+		
 	set_deferred("collision_layer", 0)  # mayat tidak bisa ditabrak atau kena serang
 	if _player_valid():
 		add_collision_exception_with(player)  # tidak nyangkut di atas player

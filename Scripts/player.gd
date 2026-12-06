@@ -9,13 +9,14 @@ const ATTACK_COOLDOWN := 0.3
 const RANGE_COOLDOWN := 0.5
 const STEP_INTERVAL := 0.35
 const MISS_CHECK_DELAY := 0.15
-const DASH_STAMINA_COST = 0
-const BLOCK_DRAIN_RATE = 50.0
+const DASH_STAMINA_COST = 30
+const BLOCK_DRAIN_RATE = 30
 const STAMINA_REGEN_RATE = 50.0
 const STAMINA_REGEN_DELAY = 1.0
 const DASH_SPEED = 1000.0
 const DASH_DURASI = 0.15
 const LASER_SCENE = preload("res://Scenes/player_laser.tscn")
+const ENEMY_SCRIPT = preload("res://Scripts/enemy.gd") 
 
 var is_attacking = false
 var is_dashing = false
@@ -234,14 +235,35 @@ func _on_sword_body_entered(body: Node2D) -> void:
 			Sound.play_sfx("player_attack")
 		Parry.deal_damage(body, 50, self)
 
+func _popup_teks(teks: String, warna: Color) -> void:
+	var label := Label.new()
+	label.text = teks
+	label.add_theme_font_override("font", preload("res://Assets/Font/BROKEN PIXELS.ttf"))
+	label.add_theme_font_size_override("font_size", 15)
+	label.add_theme_color_override("font_color", warna)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_constant_override("outline_size", 3)
+	label.z_index = 30
+	label.position = position + Vector2(-60, -30)  # di atas kepala
+	label.size = Vector2(120, 30)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	get_parent().add_child(label)
+
+	var tween := label.create_tween()
+	tween.tween_property(label, "position:y", label.position.y - 50, 0.6)
+	tween.parallel().tween_property(label, "modulate:a", 0.0, 0.6)
+	tween.tween_callback(label.queue_free)
+
 func take_damage(amount: int):
 	if Time.get_ticks_msec() < parry_immune_until_ms:
 		_log("damage %d diabaikan (kebal parry)" % amount)
 		return
 	if is_blocking:
+		_popup_teks("BLOCKED", Color.WHITE)
 		_log("damage %d diblok" % amount)
 		return
-
+	
+	_popup_teks(str(amount), Color.RED)
 	current_hp -= amount
 	current_hp = clamp(current_hp, 0, max_hp)
 	hp_changed.emit(current_hp, max_hp)
@@ -261,6 +283,7 @@ func use_stamina(amount: float):
 	stamina_regen_timer = STAMINA_REGEN_DELAY
 
 func die():
+	ENEMY_SCRIPT.rewind_count = 0
 	_log("mati")
 	print("Player telah mati!")
 	queue_free()

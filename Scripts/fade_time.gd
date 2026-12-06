@@ -14,12 +14,15 @@ func _ready() -> void:
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rect.modulate.a = 0.0
 
-	rewind = time_rewind.instantiate()
-	rect.add_child(rewind)
 	add_child(rect)
 
 func is_busy() -> bool:
 	return changing
+	
+func _hapus_rewind() -> void:
+	if is_instance_valid(rewind):
+		rewind.queue_free()
+	rewind = null
 
 func change_scene(path: String, duration: float = 0.5) -> void:
 	if changing:
@@ -28,6 +31,9 @@ func change_scene(path: String, duration: float = 0.5) -> void:
 	rect.mouse_filter = Control.MOUSE_FILTER_STOP
 	get_tree().root.set_disable_input(true)
 	Sound.play_sfx("time")
+	_hapus_rewind()
+	rewind = time_rewind.instantiate()
+	rect.add_child(rewind)
 
 	get_tree().paused = false
 	var pause_menu = get_tree().current_scene.get_node_or_null("PauseMenu")
@@ -48,6 +54,7 @@ func change_scene(path: String, duration: float = 0.5) -> void:
 	var t_in := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_ignore_time_scale(true)
 	t_in.tween_property(rect, "modulate:a", 0.0, duration)
 	await t_in.finished
+	_hapus_rewind()
 
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	get_tree().root.set_disable_input(false)

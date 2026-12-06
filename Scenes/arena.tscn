@@ -1187,6 +1187,11 @@ shader_parameter/softness = 0.5
 shader_parameter/inner_radius = 0.3
 shader_parameter/tint = Color(0.02, 0, 0.08, 1)
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gwcng"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gwcng"]
+size = Vector2(103, 685)
+
 [node name="Arena" type="Node2D" unique_id=1362556593]
 script = ExtResource("1_iyva0")
 
@@ -1264,3 +1269,14 @@ script = ExtResource("8_cs8mb")
 metadata/_edit_use_anchors_ = true
 
 [node name="PauseMenu" parent="." unique_id=1985324392 instance=ExtResource("9_xrytr")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1528842508]
+physics_material_override = SubResource("PhysicsMaterial_gwcng")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=230054489]
+position = Vector2(-54.5, 332.5)
+shape = SubResource("RectangleShape2D_gwcng")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1082699787]
+position = Vector2(1206, 335)
+shape = SubResource("RectangleShape2D_gwcng")
