@@ -31,7 +31,6 @@ Parry="*uid://caxs7kgsv107j"
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [input]
 

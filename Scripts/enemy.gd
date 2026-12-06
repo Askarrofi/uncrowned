@@ -468,7 +468,6 @@ func take_damage(amount: int) -> void:
 		_popup_teks("BLOCKED", Color.WHITE)
 		return
 
-	_popup_teks(str(amount), Color.RED)
 	current_hp -= amount
 	current_hp = clamp(current_hp, 0, max_hp)
 	hp_changed.emit(current_hp, max_hp)
