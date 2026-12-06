@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://dbbsbjvsa4wvm" path="res://Scripts/color_rect.gd" id="8_cs8mb"]
 [ext_resource type="PackedScene" uid="uid://xr0akrgormpr" path="res://Scenes/pause_menu.tscn" id="9_xrytr"]
 [ext_resource type="Texture2D" uid="uid://cji56olid0s1k" path="res://Assets/sci-fi platformer - free/tileset.png" id="10_lkdvd"]
+[ext_resource type="Shader" uid="uid://delhxmn7ebm3" path="res://Shader/door.gdshader" id="17_bgjus"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cs8mb"]
 shader = ExtResource("1_g2joa")
@@ -1441,6 +1442,17 @@ shader_parameter/tint = Color(0.02, 0, 0.08, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gwcng"]
 size = Vector2(103, 685)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bgjus"]
+shader = ExtResource("17_bgjus")
+shader_parameter/left_height = 0.7
+shader_parameter/right_height = 1.0
+shader_parameter/edge_softness = 0.01
+shader_parameter/bright_color = Color(0.573, 0.71, 0.557, 0.8)
+shader_parameter/dim_color = Color(0.247, 0.4, 0.263, 0.2)
+shader_parameter/gradient_angle = 0.0
+shader_parameter/gradient_power = 1.2
+shader_parameter/color_steps = 0
+
 [node name="Arena" type="Node2D" unique_id=1362556593]
 script = ExtResource("1_iyva0")
 
@@ -1530,3 +1542,11 @@ shape = SubResource("RectangleShape2D_gwcng")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1082699787]
 position = Vector2(1206, 335)
 shape = SubResource("RectangleShape2D_gwcng")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=256178722]
+z_index = 9
+material = SubResource("ShaderMaterial_bgjus")
+offset_left = 1.0
+offset_top = 420.0
+offset_right = 47.0
+offset_bottom = 579.0

@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://cji56olid0s1k" path="res://Assets/sci-fi platformer - free/tileset.png" id="10_i5vf2"]
 [ext_resource type="Shader" uid="uid://df2ac5tk801xg" path="res://Shader/siger.gdshader" id="10_re87x"]
 [ext_resource type="Texture2D" uid="uid://dr34qbrm1a514" path="res://Assets/SIGER.png" id="11_0py5b"]
+[ext_resource type="Shader" uid="uid://delhxmn7ebm3" path="res://Shader/door.gdshader" id="16_i5vf2"]
 
 [sub_resource type="Animation" id="Animation_j1a0j"]
 tracks/0/type = "value"
@@ -1652,6 +1653,17 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_mxxcb")
 sources/1 = SubResource("TileSetAtlasSource_cmtfa")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bq2bh"]
+shader = ExtResource("16_i5vf2")
+shader_parameter/left_height = 0.7
+shader_parameter/right_height = 1.0
+shader_parameter/edge_softness = 0.01
+shader_parameter/bright_color = Color(0.573, 0.71, 0.557, 0.8)
+shader_parameter/dim_color = Color(0.247, 0.4, 0.263, 0.2)
+shader_parameter/gradient_angle = 0.0
+shader_parameter/gradient_power = 1.2
+shader_parameter/color_steps = 0
+
 [node name="Cutscene2" type="Node2D" unique_id=623228921]
 script = ExtResource("1_oei0g")
 
@@ -1732,3 +1744,11 @@ z_index = 2
 tile_set = SubResource("TileSet_2jolu")
 format = 2
 layer_0/tile_data = PackedInt32Array(720967, 655360, 4, 720896, 655360, 4, 2293831, 655360, 6, 786503, 655360, 5, 852039, 655360, 6, 917575, 655360, 5, 983111, 655360, 6, 1048647, 655360, 5, 1114183, 655360, 6, 1179719, 655360, 5, 1245255, 655360, 6, 1310791, 655360, 5, 1376327, 655360, 6, 1441863, 655360, 5, 1507399, 655360, 6, 1572935, 655360, 5, 1638471, 655360, 6, 1704007, 655360, 5, 1769543, 655360, 6, 1835079, 655360, 5, 1900615, 655360, 6, 1966151, 655360, 5, 2031687, 655360, 6, 2097223, 655360, 5, 2162759, 655360, 6, 2228295, 655360, 5, 786432, 655360, 5, 851968, 655360, 6, 917504, 655360, 5, 983040, 655360, 6, 1048576, 655360, 5, 1114112, 655360, 6, 1179648, 655360, 5, 1245184, 655360, 6, 1310720, 655360, 5, 1376256, 655360, 6, 1441792, 655360, 5, 1507328, 655360, 6, 1572864, 655360, 5, 1638400, 655360, 6, 1703936, 655360, 5, 1769472, 655360, 6, 1835008, 655360, 5, 1572929, 786433, 1, 1638465, 786433, 2, 1572930, 851969, 1, 1638466, 851969, 2, 1572917, 786433, 1, 1638453, 786433, 2, 1572918, 851969, 1, 1638454, 851969, 2, 1572900, 786433, 1, 1638436, 786433, 2, 1572901, 851969, 1, 1638437, 851969, 2, 1572884, 786433, 1, 1638420, 786433, 2, 1572885, 851969, 1, 1638421, 851969, 2, 1572870, 786433, 1, 1638406, 786433, 2, 1572871, 851969, 1, 1638407, 851969, 2, 655360, 655360, 3, 655431, 655360, 3)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=631840415]
+z_index = 9
+material = SubResource("ShaderMaterial_bq2bh")
+offset_left = 1.0
+offset_top = 420.0
+offset_right = 47.0
+offset_bottom = 579.0

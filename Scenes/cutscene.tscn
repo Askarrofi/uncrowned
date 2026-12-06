@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://cji56olid0s1k" path="res://Assets/sci-fi platformer - free/tileset.png" id="10_f5nhl"]
 [ext_resource type="Shader" uid="uid://df2ac5tk801xg" path="res://Shader/siger.gdshader" id="10_hffke"]
 [ext_resource type="Texture2D" uid="uid://dr34qbrm1a514" path="res://Assets/SIGER.png" id="11_ufppo"]
+[ext_resource type="Shader" uid="uid://delhxmn7ebm3" path="res://Shader/door.gdshader" id="16_bq2bh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bq2bh"]
 shader = ExtResource("2_k6rhx")
@@ -1585,6 +1586,17 @@ glow_enabled = true
 glow_intensity = 1.0
 glow_blend_mode = 0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bgjus"]
+shader = ExtResource("16_bq2bh")
+shader_parameter/left_height = 0.7
+shader_parameter/right_height = 1.0
+shader_parameter/edge_softness = 0.01
+shader_parameter/bright_color = Color(0.573, 0.71, 0.557, 0.8)
+shader_parameter/dim_color = Color(0.247, 0.4, 0.263, 0.2)
+shader_parameter/gradient_angle = 0.0
+shader_parameter/gradient_power = 1.2
+shader_parameter/color_steps = 0
+
 [node name="Cutscene" type="Node2D" unique_id=1144852692]
 script = ExtResource("1_j1a0j")
 
@@ -1675,3 +1687,11 @@ texture = ExtResource("11_ufppo")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="SigerNeon" unique_id=204358120]
 environment = SubResource("Environment_eholo")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1118343422]
+z_index = 9
+material = SubResource("ShaderMaterial_bgjus")
+offset_left = 1.0
+offset_top = 420.0
+offset_right = 47.0
+offset_bottom = 579.0
