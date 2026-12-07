@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bagbwsiru3k3l"]
 
 [ext_resource type="Script" uid="uid://bs8tmescjjtxm" path="res://Scripts/death.gd" id="1_g62mh"]
+[ext_resource type="FontFile" uid="uid://c2xdew30mm75s" path="res://Assets/Font/BROKEN PIXELS.ttf" id="2_mna5k"]
 
 [node name="Death" type="Control" unique_id=561720291]
 layout_mode = 3
@@ -27,22 +28,31 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
+offset_left = -115.0
+offset_top = -38.0
+offset_right = 115.0
+offset_bottom = 38.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.86726713, 0, 0.13149539, 1)
-theme_override_font_sizes/font_size = 50
-text = "YOU DIED"
+theme_override_fonts/font = ExtResource("2_mna5k")
+theme_override_font_sizes/font_size = 75
+text = "DEFEAT"
 
 [node name="SkillIssue" type="Label" parent="." unique_id=1321606446]
-layout_mode = 0
-offset_left = 529.0
-offset_top = 587.0
-offset_right = 627.0
-offset_bottom = 610.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -187.0
+offset_top = 37.5
+offset_right = 187.0
+offset_bottom = 72.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_mna5k")
 theme_override_font_sizes/font_size = 25
-text = "GitGud"
+text = "kamu gagal menjalankan tugasmu"
 horizontal_alignment = 1

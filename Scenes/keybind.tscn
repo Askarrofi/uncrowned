@@ -49,16 +49,19 @@ theme_override_constants/separation = 50
 
 [node name="Move" type="Label" parent="VBoxContainer" unique_id=1865451726]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yf2vm")
 theme_override_font_sizes/font_size = 25
 text = ": MOVE"
 
 [node name="Jump" type="Label" parent="VBoxContainer" unique_id=1491495214]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yf2vm")
 theme_override_font_sizes/font_size = 25
 text = ": JUMP"
 
 [node name="Dash" type="Label" parent="VBoxContainer" unique_id=494122725]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yf2vm")
 theme_override_font_sizes/font_size = 25
 text = ": DASH"
 
@@ -68,21 +71,24 @@ layout_mode = 0
 offset_left = 878.0
 offset_top = 210.0
 offset_right = 1083.0
-offset_bottom = 415.0
+offset_bottom = 412.0
 theme_override_constants/separation = 50
 
 [node name="MeeleAttack" type="Label" parent="VBoxContainer2" unique_id=116907838]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yf2vm")
 theme_override_font_sizes/font_size = 25
 text = ": MEELE ATTACK"
 
 [node name="RangeAttack" type="Label" parent="VBoxContainer2" unique_id=321669242]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yf2vm")
 theme_override_font_sizes/font_size = 25
 text = ": RANGE ATTACK"
 
 [node name="Block" type="Label" parent="VBoxContainer2" unique_id=1043072855]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yf2vm")
 theme_override_font_sizes/font_size = 25
 text = ": BLOCK"
 
@@ -97,16 +103,19 @@ theme_override_constants/separation = 50
 
 [node name="A_D" type="Label" parent="VBoxContainer3" unique_id=1429654677]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yf2vm")
 theme_override_font_sizes/font_size = 25
 text = "A/D"
 
 [node name="W" type="Label" parent="VBoxContainer3" unique_id=1767379287]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yf2vm")
 theme_override_font_sizes/font_size = 25
 text = "W/SPACE"
 
 [node name="Dash" type="Label" parent="VBoxContainer3" unique_id=381896409]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yf2vm")
 theme_override_font_sizes/font_size = 25
 text = "SHIFT"
 
@@ -114,23 +123,26 @@ text = "SHIFT"
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 0
 offset_left = 723.0
-offset_top = 212.0
+offset_top = 225.0
 offset_right = 923.0
-offset_bottom = 417.0
-theme_override_constants/separation = 50
+offset_bottom = 403.0
+theme_override_constants/separation = 55
 
 [node name="LeftClick" type="Label" parent="VBoxContainer4" unique_id=2034423445]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yf2vm")
 theme_override_font_sizes/font_size = 25
 text = "LEFT CLICK"
 
 [node name="W" type="Label" parent="VBoxContainer4" unique_id=2048145093]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yf2vm")
 theme_override_font_sizes/font_size = 25
 text = "Q"
 
 [node name="Dash" type="Label" parent="VBoxContainer4" unique_id=134089769]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yf2vm")
 theme_override_font_sizes/font_size = 25
 text = "RIGHT CLICK"
 

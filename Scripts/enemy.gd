@@ -196,7 +196,7 @@ func _decide(dist: float) -> int:
 	if jump_cd <= 0.0 and _laser_incoming():
 		_ai_jump()
 
-	if player.get("is_attacking") == true and dist <= block_trigger_distance:
+	if player.get("is_attacking") == true and dist <= block_trigger_distance and rewind_count > 2:
 		if _ai_block():
 			return 0
 
@@ -502,8 +502,11 @@ func _efek_rewind() -> void:
 	elif rewind_count >= 3:
 		warna = Color(0.25, 0.6, 1.0)
 		jumlah = 25
+	elif rewind_count >= 1:
+		warna = Color.WHEAT
+		jumlah = 10
 	else:
-		return  # belum ada efek
+		return
 
 	# warna badan berdenyut
 	var sprite := $AnimatedSprite2D
@@ -564,7 +567,7 @@ func mati() -> void:
 
 	await get_tree().create_timer(2.0).timeout
 	# hide()  # aktifkan kalau mau boss hilang setelah 3 detik
-	if rewind_count in [3, 6]:
+	if rewind_count < 10:
 		FT.change_scene("res://Scenes/cutscene.tscn", 3)
 	elif rewind_count >= MAX_SCALING_REWINDS:
 		FD.change_scene("res://Scenes/wincutscene.tscn")

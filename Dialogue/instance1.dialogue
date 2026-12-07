@@ -20,6 +20,24 @@ if rewind == 0
 	do animasi(hero, "attack")
 	Pangeran: Heh, sebaiknya kita tidak perlu menunggu lagi dan langsung bertarung saja!
 
+elif rewind == 1
+	do balik(robot, true)
+	do animasi(robot, "idle")
+	do fokus_kamera(hero, 1)
+	Pangeran: Hai
+	
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Hai juga
+	
+elif rewind == 2
+	do balik(robot, true)
+	do animasi(robot, "idle")
+	do fokus_kamera(hero, 1)
+	Pangeran: Hai
+	
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Hai juga
+	
 elif rewind == 3
 	do balik(robot, true)
 	do animasi(robot, "idle")
@@ -33,7 +51,25 @@ elif rewind == 3
 	Pangeran: Hah... sepertinya aku akan ada di tempat ini untuk waktu yang cukup lama.
 	do animasi(hero, "attack")
 	Pangeran: Aku tidak akan pergi tanpa 'hadiah' itu.
+
+elif rewind == 4
+	do balik(robot, true)
+	do animasi(robot, "idle")
+	do fokus_kamera(hero, 1)
+	Pangeran: Hai
 	
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Hai juga
+
+elif rewind == 5
+	do balik(robot, true)
+	do animasi(robot, "idle")
+	do fokus_kamera(hero, 1)
+	Pangeran: Hai
+	
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Hai juga
+
 elif rewind == 6
 	do balik(robot, true)
 	do animasi(robot, "idle")
@@ -51,4 +87,31 @@ elif rewind == 6
 	Robot Penjaga: Ayahmu... Baiklah kalau begitu.
 	do fokus_kamera(hero, 1)
 	do animasi(hero, "attack")
+
+elif rewind == 7
+	do balik(robot, true)
+	do animasi(robot, "idle")
+	do fokus_kamera(hero, 1)
+	Pangeran: Hai
+	
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Hai juga
+
+elif rewind == 8
+	do balik(robot, true)
+	do animasi(robot, "idle")
+	do fokus_kamera(hero, 1)
+	Pangeran: Hai
+	
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Hai juga
+
+elif rewind == 9
+	do balik(robot, true)
+	do animasi(robot, "idle")
+	do fokus_kamera(hero, 1)
+	Pangeran: Hai
+	
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Hai juga
 => END
