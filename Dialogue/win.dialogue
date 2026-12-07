@@ -27,6 +27,8 @@ Robot Penjaga: Ya, namun 'hadiah' sebenarnya bukanlah apa yang di dalam.
 
 Robot Penjaga: Aku adalah robot yang didesain untuk menjaga ruangan ke depan dengan dalih untuk melatih keturunan Raja menjadi lebih kuat.
 
+Robot Penjaga: Kau sudah cukup kuat sekarang, sudah saatnya kau menerima 'hadiah'-mu
+
 do fokus_kamera(hero, 1)
 Pangeran: Jadi...
 

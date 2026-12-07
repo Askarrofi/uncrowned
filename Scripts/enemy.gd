@@ -493,18 +493,15 @@ func _bertumpuk() -> bool:
 func _efek_rewind() -> void:
 	var warna: Color
 	var jumlah: int
+	jumlah = rewind_count * 5
 	if rewind_count >= 9:
 		warna = Color(1.0, 0.85, 0.2)
-		jumlah = 80
 	elif rewind_count >= 6:
 		warna = Color(0.7, 0.25, 1.0)
-		jumlah = 50
 	elif rewind_count >= 3:
 		warna = Color(0.25, 0.6, 1.0)
-		jumlah = 25
 	elif rewind_count >= 1:
 		warna = Color.WHEAT
-		jumlah = 10
 	else:
 		return
 

@@ -2,7 +2,7 @@
 if rewind == 0
 	do balik(hero, false)
 	do animasi(hero, "idle")
-	Pangeran: Wow, ternyata Ayah benar soal dungeon ini...
+	Pangeran: Wow, ternyata Ayah benar soal bangunan terbengkalai ini...
 
 	do goyang_kamera(0.8)
 	do fokus_kamera(robot, 1)
@@ -18,27 +18,30 @@ if rewind == 0
 
 	do fokus_kamera(hero, 1)
 	do animasi(hero, "attack")
-	Pangeran: Heh, sebaiknya kita tidak perlu menunggu lagi dan langsung bertarung saja!
+	Pangeran: Hah, sebaiknya kita tidak perlu menunggu lagi dan langsung bertarung saja!
 
 elif rewind == 1
 	do balik(robot, true)
 	do animasi(robot, "idle")
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Kau Kembali.
+	
 	do fokus_kamera(hero, 1)
-	Pangeran: Hai
+	Pangeran: Kau tahu tentang kemampuanku?
 	
 	do fokus_kamera(robot, 1)
-	Robot Penjaga: Hai juga
+	Robot Penjaga: Ingatanku perlahan kembali dan kau mengingatkanku pada sesuatu yang kutemui dulu.
+
+	Robot Penjaga: Kemampuan untuk kembali ke titik waktu yang kau tentukan sambil mengingat semua hal yang telah terjadi.
+	
+	do fokus_kamera(hero, 1)
+	Pangeran: Kau tahu soal itu...
+	
+	do animasi(hero, "attack")
+	Pangeran: Berarti kau lebih berbahaya dari yang kukira!
+
 	
 elif rewind == 2
-	do balik(robot, true)
-	do animasi(robot, "idle")
-	do fokus_kamera(hero, 1)
-	Pangeran: Hai
-	
-	do fokus_kamera(robot, 1)
-	Robot Penjaga: Hai juga
-	
-elif rewind == 3
 	do balik(robot, true)
 	do animasi(robot, "idle")
 	do fokus_kamera(hero, 1)
@@ -48,29 +51,118 @@ elif rewind == 3
 	Robot Penjaga: Aku diprogram untuk melindungi tempat ini dari siapapun yang mencoba untuk memasukinya.
 	
 	do fokus_kamera(hero, 1)
+	Pangeran: Dengan kau mengetahui kemampuanku, semuanya menjadi lebih sulit...
+
 	Pangeran: Hah... sepertinya aku akan ada di tempat ini untuk waktu yang cukup lama.
-	do animasi(hero, "attack")
-	Pangeran: Aku tidak akan pergi tanpa 'hadiah' itu.
+	
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Datanglah.
+	
+elif rewind == 3
+	do balik(robot, true)
+	do animasi(robot, "idle")
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Kau lebih tangguh dari yang kukira.
+
+	do fokus_kamera(hero, 1)
+	Pangeran: Tentu saja! Aku adalah calon raja selanjutnya, oleh karena itu aku tidak akan kalah darimu!
+	
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Apakah kau yakin ingin melanjutkan pertarungan ini?
+
+	do fokus_kamera(hero, 1)
+	Pangeran: Selama Aku belum mendapatkan 'hadiah' itu, Aku tidak akan menyerah.
+
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Selama 'energi'-mu masih ada, aku tahu kau tidak akan menyerah, sama seperti pendahulumu.
 
 elif rewind == 4
 	do balik(robot, true)
 	do animasi(robot, "idle")
 	do fokus_kamera(hero, 1)
-	Pangeran: Hai
+	Pangeran: Siapa sebenarnya kau?
 	
 	do fokus_kamera(robot, 1)
-	Robot Penjaga: Hai juga
+	Robot Penjaga: Aku hanyalah robot yang deprogram untuk menjaga tempat ini dari penyusup.
+	
+	do fokus_kamera(hero, 1)
+	Pangeran: Penjaga biasa sepertimu mengalahkanku dengan kemampuan seperti ini? Jangan bercanda.
+	
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Tetapi itulah kenyataannya, aku hanyalah robot yang memiliki satu tujuan.
+
 
 elif rewind == 5
 	do balik(robot, true)
 	do animasi(robot, "idle")
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Bukankah kekuatanmu itu memiliki batas?
+	
 	do fokus_kamera(hero, 1)
-	Pangeran: Hai
+	Pangeran: Tentu saja, namun sekarang belum saatnya aku menyerah!
 	
 	do fokus_kamera(robot, 1)
-	Robot Penjaga: Hai juga
+	Robot Penjaga: Apakah kau yakin ingin untuk tetap mencoba?
+	
+	do fokus_kamera(hero, 1)
+	do animasi(hero, "attack")
+	Pangeran: Sudah kubilang, aku tidak akan pulang tanpa 'hadiah' itu!
 
 elif rewind == 6
+	do balik(robot, true)
+	do animasi(robot, "idle")
+	do fokus_kamera(hero, 1)
+	Pangeran: Berapa lama kau sudah menjaga tempat ini?
+	
+	do fokus_kamera(robot, 1)
+	Robot Penjaga:? Untuk apa kau bertanya mengenai itu?
+	
+	do fokus_kamera(hero, 1)
+	Pangeran: Tak apa, rasanya dengan kemampuanmu untuk mengalahkanku berkali-kali, kau tentunya pasti sudah melawan banyak orang yang lebih kuat
+	
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: ...
+	
+	Robot Penjaga: Aku tak ingat banyak hal, namun yang kutahu adalah tujuanku disini sangatlah penting.
+
+	do fokus_kamera(hero, 1)
+	Pangeran: Sangat penting hingga kau tak bisa membiarkanku untuk mengambil 'hadiah' di dalam?
+	
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Ya.
+	
+elif rewind == 7
+	do balik(robot, true)
+	do animasi(robot, "idle")
+	
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Aku bisa merasakan perubahan yang sangat besar darimu.
+	
+	do fokus_kamera(hero, 1)
+	Pangeran: Semakin banyak pengalaman yang kudapatkan, aku akan semakin kuat.
+
+	Pangeran: Dan tentunya aku akan mengalahkanmu pada akhirnya!
+	
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Kau sungguh adalah seorang yang pantang menyerah.
+	
+elif rewind == 8
+	do balik(robot, true)
+	do animasi(robot, "idle")
+	do fokus_kamera(hero, 1)
+	Pangeran: Seberapa cepat menurutmu kau bisa bergerak?
+	
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Lebih cepat darimu.
+
+	do fokus_kamera(hero, 1)
+	Pangeran: Hah, bahkan dengan kekuatan yang sudah lebih dari batas kau masih sangat yakin bahwa kau bisa menghentikanku.
+
+	do fokus_kamera(robot, 1)
+	Robot Penjaga: Selama aku masih berdiri, kau tak akan bisa lewat.
+
+
+elif rewind == 9
 	do balik(robot, true)
 	do animasi(robot, "idle")
 	do fokus_kamera(robot, 1)
@@ -87,31 +179,4 @@ elif rewind == 6
 	Robot Penjaga: Ayahmu... Baiklah kalau begitu.
 	do fokus_kamera(hero, 1)
 	do animasi(hero, "attack")
-
-elif rewind == 7
-	do balik(robot, true)
-	do animasi(robot, "idle")
-	do fokus_kamera(hero, 1)
-	Pangeran: Hai
-	
-	do fokus_kamera(robot, 1)
-	Robot Penjaga: Hai juga
-
-elif rewind == 8
-	do balik(robot, true)
-	do animasi(robot, "idle")
-	do fokus_kamera(hero, 1)
-	Pangeran: Hai
-	
-	do fokus_kamera(robot, 1)
-	Robot Penjaga: Hai juga
-
-elif rewind == 9
-	do balik(robot, true)
-	do animasi(robot, "idle")
-	do fokus_kamera(hero, 1)
-	Pangeran: Hai
-	
-	do fokus_kamera(robot, 1)
-	Robot Penjaga: Hai juga
 => END

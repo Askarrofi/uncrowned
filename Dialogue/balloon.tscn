@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://b1gt12b3b4obk"]
 
-[ext_resource type="Script" uid="uid://d1qba4fdcvvjm" path="res://Dialogue/balloon.gd" id="1_36de5"]
+[ext_resource type="Script" uid="uid://ls87fn7yoq0d" path="res://Dialogue/balloon.gd" id="1_36de5"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_a8ve6"]
+[ext_resource type="FontFile" uid="uid://c2xdew30mm75s" path="res://Assets/Font/BROKEN PIXELS.ttf" id="2_oyjxg"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_72ixx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
@@ -155,6 +156,13 @@ unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.501961)
 layout_mode = 2
 mouse_filter = 1
+theme_override_colors/default_color = Color(1.8247963, 1.7619094, 0, 1)
+theme_override_fonts/normal_font = ExtResource("2_oyjxg")
+theme_override_fonts/bold_font = ExtResource("2_oyjxg")
+theme_override_fonts/bold_italics_font = ExtResource("2_oyjxg")
+theme_override_fonts/italics_font = ExtResource("2_oyjxg")
+theme_override_fonts/mono_font = ExtResource("2_oyjxg")
+theme_override_font_sizes/normal_font_size = 25
 bbcode_enabled = true
 text = "Character"
 fit_content = true
@@ -164,6 +172,11 @@ scroll_active = false
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("2_oyjxg")
+theme_override_fonts/bold_font = ExtResource("2_oyjxg")
+theme_override_fonts/bold_italics_font = ExtResource("2_oyjxg")
+theme_override_fonts/italics_font = ExtResource("2_oyjxg")
+theme_override_fonts/mono_font = ExtResource("2_oyjxg")
 text = "Dialogue..."
 
 [node name="Control" type="Control" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=418507161]
@@ -199,6 +212,7 @@ auto_focus_first_item = false
 
 [node name="ResponseExample" type="Button" parent="Balloon/CenterContainer/ResponsesMenu" unique_id=1446810977]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_oyjxg")
 text = "Response example"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1162558754]
