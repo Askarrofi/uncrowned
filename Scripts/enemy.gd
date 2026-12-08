@@ -3,6 +3,7 @@ extends CharacterBody2D
 signal hp_changed(current_hp, max_hp)
 
 static var rewind_count: int = 0
+static var tutorial_charge_sudah := false
 const MAX_SCALING_REWINDS = 10
 
 @export var health_bar: TextureProgressBar
@@ -21,6 +22,26 @@ const MAX_SCALING_REWINDS = 10
 @export var laser_dodge_distance: float = 350.0
 @export var block_trigger_distance: float = 200.0
 
+@export_group("Charge Dash")
+@export var charge_min_rewind: int = 6
+@export var charge_min_distance: float = 180.0
+@export var charge_max_distance: float = 400.0
+@export var charge_cooldown: float = 6.0
+@export var charge_time: float = 0.9
+@export var charge_dash_speed: float = 1100.0
+@export var charge_overshoot: float = 150.0  # lewat sejauh ini di belakang player
+@export var charge_damage: int = 35  # sebelum scaling rewind
+@export var charge_hit_width: float = 45.0
+@export var charge_hit_height: float = 80.0
+@export var perfect_block_window: float = 0.25  # detik
+@export var ring_start_radius: float = 90.0
+@export var ring_end_radius: float = 35.0
+@export var parry_knockback_force: float = 450.0
+@export var parry_shake_strength: float = 10.0  # pixel
+
+@export var stun_duration: float = 1.5  # setelah perfect block
+@export var stun_color: Color = Color(1.0, 0.9, 0.15)
+
 @export_group("Scaling per Rewind")
 @export var hp_scale_per_rewind: float = 0.25
 @export var damage_scale_per_rewind: float = 0.15
@@ -29,6 +50,7 @@ const MAX_SCALING_REWINDS = 10
 var current_hp: int
 var current_sta: float
 var sword_damage_now: int
+var charge_damage_now: int
 var regen_rate: float
 
 const SPEED = 300.0
@@ -48,8 +70,14 @@ const HIT_COOLDOWN = 1.5
 const DASH_COOLDOWN = 1.0
 const JUMP_COOLDOWN = 0.8
 
+# Frame animasi "dash" (hitungan dari 0, seperti di editor SpriteFrames)
+const CHARGE_FRAME = 0
+const DASH_FRAME = 1
+
 const LASER_SCENE = preload("res://Scenes/enemy_laser.tscn")
 const PLAYER_LASER_SCENE = preload("res://Scenes/player_laser.tscn")
+
+enum Charge { NONE, CHARGING, DASHING, FINISH }
 
 var is_attacking = false
 var is_dashing = false
@@ -72,6 +100,18 @@ var dash_dir: int = 1
 var sword_has_hit = false
 var gerak_terakhir := 0
 var last_dash_ms := -1
+
+var charge_state: Charge = Charge.NONE
+var charge_cd: float = 0.0
+var charge_timer: float = 0.0
+var charge_travelled: float = 0.0
+var charge_target: float = 0.0
+var charge_resolved := false  # sudah kena / di-parry di dash ini
+var charge_ring: Line2D
+var stun_timer: float = 0.0
+var aura_tween: Tween
+var player_was_blocking := false
+var player_block_start_ms := -100000
 
 var step_timer := 0.0
 const STEP_INTERVAL := 0.35
@@ -114,6 +154,7 @@ func _apply_rewind_scaling() -> void:
 	max_hp = int(round(max_hp * (1.0 + hp_scale_per_rewind * n)))
 	max_sta = int(round(max_sta * (1.0 + stamina_scale_per_rewind * n)))
 	sword_damage_now = int(round(sword_damage * (1.0 + damage_scale_per_rewind * n)))
+	charge_damage_now = int(round(charge_damage * (1.0 + damage_scale_per_rewind * n)))
 	regen_rate = STAMINA_REGEN_RATE * (1.0 + stamina_scale_per_rewind * n)
 
 
@@ -124,6 +165,13 @@ func _physics_process(delta: float) -> void:
 	if is_dead:
 		velocity.x = 0
 		move_and_slide()
+		return
+
+	_validate_player()
+	_track_player_block()
+
+	if stun_timer > 0.0:
+		_process_stun(delta)
 		return
 
 	if knockback_timer > 0.0:
@@ -138,8 +186,12 @@ func _physics_process(delta: float) -> void:
 	dash_cd = maxf(dash_cd - delta, 0.0)
 	jump_cd = maxf(jump_cd - delta, 0.0)
 
+	if charge_state != Charge.NONE:
+		_process_charge(delta)
+		return
+	charge_cd = maxf(charge_cd - delta, 0.0)
+
 	var direction := 0
-	_validate_player()
 
 	if _player_valid():
 		var dist := global_position.distance_to(player.global_position)
@@ -148,6 +200,13 @@ func _physics_process(delta: float) -> void:
 				_face_player()
 			if not _is_busy():
 				direction = _decide(dist)
+
+	# _decide bisa saja baru memulai charge
+	if charge_state != Charge.NONE:
+		velocity.x = 0
+		gerak_terakhir = 0
+		move_and_slide()
+		return
 
 	if is_dashing:
 		velocity.x = dash_dir * DASH_SPEED
@@ -193,6 +252,10 @@ func _decide(dist: float) -> int:
 		_ai_dash(menjauh)
 		return 0
 
+	if _can_charge(dist):
+		_start_charge()
+		return 0
+
 	if jump_cd <= 0.0 and _laser_incoming():
 		_ai_jump()
 
@@ -221,8 +284,315 @@ func _decide(dist: float) -> int:
 
 
 func _is_busy() -> bool:
-	return is_attacking or is_dashing or is_blocking
+	return is_attacking or is_dashing or is_blocking or charge_state != Charge.NONE
 
+
+# ===== CHARGE DASH =====
+
+func _can_charge(dist: float) -> bool:
+	return (rewind_count >= charge_min_rewind
+		and charge_cd <= 0.0
+		and is_on_floor()
+		and dist >= charge_min_distance
+		and dist <= charge_max_distance
+		and abs(player.global_position.y - global_position.y) <= charge_hit_height)
+
+
+func _start_charge() -> void:
+	charge_state = Charge.CHARGING
+	charge_timer = 0.0
+	charge_resolved = false
+	velocity.x = 0
+	_face_player()
+	_set_dash_frame(CHARGE_FRAME)
+
+	charge_ring = Line2D.new()
+	charge_ring.closed = true
+	charge_ring.position = $CollisionShape2D.position
+	charge_ring.z_index = 5
+	add_child(charge_ring)
+	_update_ring(0.0)
+	_log("mulai charge dash")
+	if not tutorial_charge_sudah:
+		_tampilkan_tutorial()
+
+
+# Muncul sekali saja, game berhenti sampai player klik di mana saja
+func _tampilkan_tutorial() -> void:
+	tutorial_charge_sudah = true
+	var mouse_lama := Input.mouse_mode
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().paused = true
+
+	var layer := CanvasLayer.new()
+	layer.layer = 50
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(layer)
+
+	var gelap := ColorRect.new()
+	gelap.color = Color(0, 0, 0, 0.7)
+	layer.add_child(gelap)
+	gelap.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var tengah := CenterContainer.new()
+	tengah.mouse_filter = Control.MOUSE_FILTER_IGNORE  # klik tembus ke latar gelap
+	layer.add_child(tengah)
+	tengah.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var kotak := VBoxContainer.new()
+	kotak.add_theme_constant_override("separation", 30)
+	kotak.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tengah.add_child(kotak)
+
+	var font := preload("res://Assets/Font/BROKEN PIXELS.ttf")
+	var teks := Label.new()
+	teks.text = "Saat enemy melakukan charge dash,\nlakukan block pada waktu yang tepat"
+	teks.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	teks.add_theme_font_override("font", font)
+	teks.add_theme_font_size_override("font_size", 28)
+	kotak.add_child(teks)
+
+	var petunjuk := Label.new()
+	petunjuk.text = "Klik di mana saja untuk lanjut"
+	petunjuk.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	petunjuk.add_theme_font_override("font", font)
+	petunjuk.add_theme_font_size_override("font_size", 18)
+	petunjuk.modulate.a = 0.0
+	kotak.add_child(petunjuk)
+
+	# jeda sebentar supaya tidak tertutup karena player masih klik menyerang
+	await get_tree().create_timer(0.8).timeout
+	petunjuk.modulate.a = 0.7
+	gelap.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed:
+			get_tree().paused = false
+			Input.mouse_mode = mouse_lama
+			layer.queue_free()
+	)
+
+
+func _process_charge(delta: float) -> void:
+	match charge_state:
+		Charge.CHARGING:
+			velocity.x = 0
+			_face_player()
+			charge_timer += delta
+			var progress := clampf(charge_timer / charge_time, 0.0, 1.0)
+			_update_ring(progress)
+			move_and_slide()
+			if progress >= 1.0:
+				_release_charge()
+
+		Charge.DASHING:
+			var before: Vector2 = $CollisionShape2D.global_position
+			velocity.x = dash_dir * charge_dash_speed
+			move_and_slide()
+			var after: Vector2 = $CollisionShape2D.global_position
+			charge_travelled += abs(after.x - before.x)
+			charge_timer += delta
+
+			_check_charge_hit(before, after)
+			if charge_state != Charge.DASHING:
+				return  # baru saja di-parry
+
+			var batas_waktu := charge_target / charge_dash_speed + 0.1
+			if charge_travelled >= charge_target or is_on_wall() or charge_timer >= batas_waktu:
+				_finish_charge()
+
+		Charge.FINISH:
+			velocity.x = move_toward(velocity.x, 0, 4000 * delta)
+			move_and_slide()
+			charge_timer += delta
+			if not $AnimatedSprite2D.is_playing() or charge_timer >= 1.0:
+				_end_charge()
+
+
+func _release_charge() -> void:
+	_remove_ring()
+	charge_state = Charge.DASHING
+	charge_timer = 0.0
+	charge_travelled = 0.0
+	dash_dir = _facing()  # arah dikunci di sini
+
+	var jarak := charge_min_distance
+	if _player_valid():
+		jarak = abs(player.global_position.x - global_position.x)
+		add_collision_exception_with(player)  # tembus player
+	charge_target = jarak + charge_overshoot
+
+	_set_dash_frame(DASH_FRAME)
+	Sound.play_sfx("dash")
+	_log("charge dash! arah %d" % dash_dir)
+
+
+# Cek seluruh area yang dilewati pada frame ini, jadi tidak "tembus" saat cepat
+func _check_charge_hit(before: Vector2, after: Vector2) -> void:
+	if charge_resolved or not _player_valid():
+		return
+
+	var target: Vector2 = player.global_position
+	var shape := player.get_node_or_null("CollisionShape2D") as Node2D
+	if shape:
+		target = shape.global_position
+
+	if target.x < minf(before.x, after.x) - charge_hit_width:
+		return
+	if target.x > maxf(before.x, after.x) + charge_hit_width:
+		return
+	if abs(target.y - after.y) > charge_hit_height:
+		return
+
+	charge_resolved = true
+	if _is_perfect_block():
+		_charge_parried()
+		return
+
+	if player.get("is_dashing") == true:
+		_log("charge dash dihindari dengan dash")
+		return
+
+	_log("charge dash kena player")
+	Sound.play_sfx("enemy_attack")
+	# Block biasa (ditahan terlalu lama) tidak mempan terhadap skill ini
+	var sedang_block: bool = player.get("is_blocking") == true
+	if sedang_block:
+		player.set("is_blocking", false)
+	player.call("take_damage", charge_damage_now)
+	if sedang_block and is_instance_valid(player):
+		player.set("is_blocking", true)
+
+
+func _track_player_block() -> void:
+	if not _player_valid():
+		return
+	var blocking: bool = player.get("is_blocking") == true
+	if blocking and not player_was_blocking:
+		player_block_start_ms = Time.get_ticks_msec()
+	player_was_blocking = blocking
+
+
+func _is_perfect_block() -> bool:
+	_track_player_block()  # ambil input block terbaru di frame ini
+	if player.get("is_blocking") != true:
+		return false
+	var umur := Time.get_ticks_msec() - player_block_start_ms
+	return umur <= int(perfect_block_window * 1000.0)
+
+
+func _charge_parried() -> void:
+	_log("charge dash di-perfect block!")
+	var arah_mundur := float(-dash_dir)
+	_end_charge()
+	apply_knockback(arah_mundur, parry_knockback_force)
+	_start_stun()
+	Sound.play_sfx("blocked")
+	_popup_teks("PERFECT!", Color.GOLD)
+	_camera_shake(parry_shake_strength, 0.3)
+
+
+func _finish_charge() -> void:
+	charge_state = Charge.FINISH
+	charge_timer = 0.0
+	velocity.x = 0
+	if _player_valid():
+		remove_collision_exception_with(player)
+
+	is_attacking = true
+	attack_start_ms = Time.get_ticks_msec()
+	$AnimatedSprite2D.play("attack")
+	# Tebasan penutup hanya bisa melukai kalau dash-nya tadi tidak kena
+	sword_has_hit = charge_resolved
+	if not sword_has_hit:
+		$Sword/CollisionShape2D.set_deferred("disabled", false)
+
+
+func _end_charge() -> void:
+	_remove_ring()
+	charge_state = Charge.NONE
+	charge_cd = charge_cooldown
+	hit_cd = HIT_COOLDOWN
+	is_attacking = false
+	$Sword/CollisionShape2D.set_deferred("disabled", true)
+	if _player_valid() and not is_dead:
+		remove_collision_exception_with(player)
+
+
+func _start_stun() -> void:
+	stun_timer = stun_duration
+	var sprite: AnimatedSprite2D = $AnimatedSprite2D
+	sprite.play("idle")
+	sprite.pause()
+	sprite.frame = 0
+	# denyut warna rewind dihentikan dulu supaya kuningnya tidak tercampur
+	if aura_tween:
+		aura_tween.pause()
+	sprite.self_modulate = Color.WHITE
+	sprite.modulate = stun_color
+	_log("stun %.1f detik" % stun_duration)
+
+
+func _process_stun(delta: float) -> void:
+	stun_timer -= delta
+	knockback_timer = maxf(knockback_timer - delta, 0.0)
+	velocity.x = move_toward(velocity.x, 0, 1500 * delta)
+	move_and_slide()
+	if stun_timer <= 0.0:
+		_end_stun()
+
+
+func _end_stun() -> void:
+	stun_timer = 0.0
+	$AnimatedSprite2D.modulate = Color.WHITE
+	if aura_tween:
+		aura_tween.play()
+	_log("stun selesai")
+
+
+func _set_dash_frame(index: int) -> void:
+	var sprite: AnimatedSprite2D = $AnimatedSprite2D
+	var terakhir := sprite.sprite_frames.get_frame_count("dash") - 1
+	sprite.play("dash")
+	sprite.pause()
+	sprite.frame = mini(index, terakhir)
+
+
+func _update_ring(progress: float) -> void:
+	if not is_instance_valid(charge_ring):
+		return
+	var radius := lerpf(ring_start_radius, ring_end_radius, progress)
+	var titik := PackedVector2Array()
+	for i in 48:
+		titik.append(Vector2.RIGHT.rotated(TAU * i / 48.0) * radius)
+	charge_ring.points = titik
+	charge_ring.width = lerpf(1.5, 3.0, progress)
+	# putih -> merah = makin dekat dash
+	charge_ring.default_color = Color.WHITE.lerp(Color(1.0, 0.15, 0.15), progress)
+
+
+func _remove_ring() -> void:
+	if is_instance_valid(charge_ring):
+		charge_ring.queue_free()
+	charge_ring = null
+
+
+func _camera_shake(kekuatan: float, durasi: float) -> void:
+	var cam := get_viewport().get_camera_2d()
+	if cam == null:
+		return
+	# Kalau kameramu sudah punya sistem trauma sendiri, itu yang dipakai
+	if cam.has_method("add_trauma"):
+		cam.call("add_trauma", 0.4)
+		return
+	var asal := cam.offset
+	var tween := cam.create_tween()
+	tween.tween_method(func(trauma: float):
+		var geser := Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0))
+		cam.offset = asal + geser * kekuatan * trauma * trauma
+	, 1.0, 0.0, durasi)
+	tween.tween_callback(func(): cam.offset = asal)
+
+
+# ===== AKHIR CHARGE DASH =====
 
 func _validate_player() -> void:
 	if player != null and not is_instance_valid(player):
@@ -261,6 +631,8 @@ func _print_stat() -> void:
 	print("Stamina      : %d" % max_sta)
 	print("Regen stamina: %.1f /detik" % regen_rate)
 	print("Damage pedang: %d" % sword_damage_now)
+	if rewind_count >= charge_min_rewind:
+		print("Charge dash  : %d damage" % charge_damage_now)
 	if rewind_count > MAX_SCALING_REWINDS:
 		print("(scaling mentok di rewind %d)" % MAX_SCALING_REWINDS)
 	print("=============================================")
@@ -401,6 +773,9 @@ func _ai_dash(dir: int) -> void:
 
 
 func apply_knockback(dir: float, force: float) -> void:
+	# Selama charge dash boss tidak bisa diganggu (kecuali perfect block)
+	if charge_state != Charge.NONE:
+		return
 	velocity.x = dir * force
 	velocity.y = -150.0
 	knockback_timer = 0.25
@@ -479,7 +854,7 @@ func take_damage(amount: int) -> void:
 	Sound.play_sfx("enemy_damage")
 	$AnimatedSprite2D.modulate = Color.RED
 	await get_tree().create_timer(0.1).timeout
-	$AnimatedSprite2D.modulate = Color.WHITE
+	$AnimatedSprite2D.modulate = stun_color if stun_timer > 0.0 and not is_dead else Color.WHITE
 
 func _bertumpuk() -> bool:
 	if not _player_valid():
@@ -509,9 +884,9 @@ func _efek_rewind() -> void:
 	var sprite := $AnimatedSprite2D
 	var terang := Color.WHITE.lerp(warna, 0.6) * 1.3
 	terang.a = 1.0
-	var tween := create_tween().set_loops()
-	tween.tween_property(sprite, "self_modulate", terang, 0.6)
-	tween.tween_property(sprite, "self_modulate", Color.WHITE, 0.6)
+	aura_tween = create_tween().set_loops()
+	aura_tween.tween_property(sprite, "self_modulate", terang, 0.6)
+	aura_tween.tween_property(sprite, "self_modulate", Color.WHITE, 0.6)
 
 	# partikel aura di belakang badan
 	var aura := CPUParticles2D.new()
@@ -539,6 +914,9 @@ func mati() -> void:
 	FT.kunci_pause()
 	get_tree().call_group("laser_musuh", "queue_free")
 
+	if charge_state != Charge.NONE:
+		_end_charge()
+	stun_timer = 0.0
 	is_attacking = false
 	is_dashing = false
 	is_blocking = false
@@ -558,8 +936,9 @@ func mati() -> void:
 	while not is_on_floor():
 		await get_tree().physics_frame
 	Sound.play_sfx("enemy_death")
-
-	rewind_count += 1
+	
+	if rewind_count <= MAX_SCALING_REWINDS:
+		rewind_count += 1
 	_log("mati | rewind sekarang %d" % rewind_count)
 
 	await get_tree().create_timer(2.0).timeout

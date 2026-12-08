@@ -1,7 +1,7 @@
 extends Node
 
 const PARRY_WINDOW_MS := 300
-const HIT_GRACE := PARRY_WINDOW_MS / 1000.0
+const HIT_GRACE := 0.0  # jeda sebelum damage masuk (detik), dulu 0.3
 const HITSTOP_SCALE := 0.05
 const HITSTOP_DURATION := 0.12
 const ZOOM_AMOUNT := 1.15
@@ -29,6 +29,7 @@ void fragment() {
 
 var lock_until_ms := 0
 var impact_rect: ColorRect
+var riwayat_damage: Array[Dictionary] = []  # damage yang masih bisa dibatalkan parry
 
 
 func _ready() -> void:
@@ -74,13 +75,15 @@ func try_parry(a: Node, b: Node) -> bool:
 		return false
 
 	lock_until_ms = now + 600
+	_batalkan_damage(a, b)
 	_do_parry(a, b)
 	return true
 
 func deal_damage(target: Node, amount: int, attacker: Node) -> void:
 	var kena_ms := Time.get_ticks_msec()
 	var lagi_dash: bool = target.get("is_dashing") == true
-	await get_tree().create_timer(HIT_GRACE, true, false, true).timeout
+	if HIT_GRACE > 0.0:
+		await get_tree().create_timer(HIT_GRACE, true, false, true).timeout
 	if not is_instance_valid(target):
 		return
 	if _sudah_mati(attacker):
@@ -92,7 +95,34 @@ func deal_damage(target: Node, amount: int, attacker: Node) -> void:
 	var imm = target.get("parry_immune_until_ms")
 	if imm != null and Time.get_ticks_msec() < imm:
 		return
+	var hp_awal = target.get("current_hp")
 	target.take_damage(amount)
+	if hp_awal != null and target.get("current_hp") < hp_awal:
+		riwayat_damage.append({
+			"target": target,
+			"attacker": attacker,
+			"jumlah": hp_awal - target.get("current_hp"),
+			"ms": Time.get_ticks_msec(),
+		})
+
+
+# Kembalikan HP yang baru saja hilang di antara dua petarung yang saling parry
+func _batalkan_damage(a: Node, b: Node) -> void:
+	var now := Time.get_ticks_msec()
+	for data in riwayat_damage:
+		if now - data.ms > PARRY_WINDOW_MS:
+			continue
+		if not is_instance_valid(data.target) or not is_instance_valid(data.attacker):
+			continue
+		var target: Node = data.target
+		var pasangan: bool = (target == a and data.attacker == b) or (target == b and data.attacker == a)
+		if not pasangan or target.get("is_dead") == true:
+			continue
+		var hp: int = mini(target.get("current_hp") + data.jumlah, target.get("max_hp"))
+		target.set("current_hp", hp)
+		target.emit_signal("hp_changed", hp, target.get("max_hp"))
+		print("[PARRY] damage %d dibatalkan (%s)" % [data.jumlah, target.name])
+	riwayat_damage.clear()
 
 
 func _sudah_mati(n) -> bool:

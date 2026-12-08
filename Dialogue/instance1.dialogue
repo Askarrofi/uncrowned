@@ -115,7 +115,7 @@ elif rewind == 6
 	Pangeran: Berapa lama kau sudah menjaga tempat ini?
 	
 	do fokus_kamera(robot, 1)
-	Robot Penjaga:? Untuk apa kau bertanya mengenai itu?
+	Robot Penjaga: Untuk apa kau bertanya mengenai itu?
 	
 	do fokus_kamera(hero, 1)
 	Pangeran: Tak apa, rasanya dengan kemampuanmu untuk mengalahkanku berkali-kali, kau tentunya pasti sudah melawan banyak orang yang lebih kuat
