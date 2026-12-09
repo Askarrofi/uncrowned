@@ -16,7 +16,7 @@ const STAMINA_REGEN_DELAY = 1.0
 const DASH_SPEED = 1000.0
 const DASH_DURASI = 0.15
 const LASER_SCENE = preload("res://Scenes/player_laser.tscn")
-const ENEMY_SCRIPT = preload("res://Scripts/enemy.gd") 
+const ENEMY_SCRIPT = preload("res://Scripts/enemy.gd")
 
 var is_attacking = false
 var is_dashing = false
@@ -282,6 +282,7 @@ func use_stamina(amount: float):
 	stamina_regen_timer = STAMINA_REGEN_DELAY
 
 func die():
+	ENEMY_SCRIPT.tutorial_charge_sudah = false
 	ENEMY_SCRIPT.rewind_count = 0
 	_log("mati")
 	print("Player telah mati!")

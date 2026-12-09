@@ -1,6 +1,7 @@
 extends Control
 @export var delay := 0.5
 
+
 var can_press := false
 
 func _ready():

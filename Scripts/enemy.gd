@@ -346,7 +346,7 @@ func _tampilkan_tutorial() -> void:
 
 	var font := preload("res://Assets/Font/BROKEN PIXELS.ttf")
 	var teks := Label.new()
-	teks.text = "Saat enemy melakukan charge dash,\nlakukan block pada waktu yang tepat"
+	teks.text = "Saat enemy melakukan charge attack,\nlakukan block pada waktu yang tepat"
 	teks.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	teks.add_theme_font_override("font", font)
 	teks.add_theme_font_size_override("font_size", 28)
@@ -913,7 +913,7 @@ func mati() -> void:
 	is_dead = true
 	FT.kunci_pause()
 	get_tree().call_group("laser_musuh", "queue_free")
-
+	
 	if charge_state != Charge.NONE:
 		_end_charge()
 	stun_timer = 0.0

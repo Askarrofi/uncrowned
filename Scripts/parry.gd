@@ -1,7 +1,7 @@
 extends Node
 
 const PARRY_WINDOW_MS := 300
-const HIT_GRACE := 0.0  # jeda sebelum damage masuk (detik), dulu 0.3
+const HIT_GRACE := 0.2  # jeda sebelum damage masuk (detik)
 const HITSTOP_SCALE := 0.05
 const HITSTOP_DURATION := 0.12
 const ZOOM_AMOUNT := 1.15
@@ -28,6 +28,8 @@ void fragment() {
 """
 
 var lock_until_ms := 0
+var parry_ms := -1  # waktu parry terakhir
+var parry_pasangan: Array = []  # dua petarung di parry terakhir
 var impact_rect: ColorRect
 var riwayat_damage: Array[Dictionary] = []  # damage yang masih bisa dibatalkan parry
 
@@ -75,6 +77,8 @@ func try_parry(a: Node, b: Node) -> bool:
 		return false
 
 	lock_until_ms = now + 600
+	parry_ms = now
+	parry_pasangan = [a, b]
 	_batalkan_damage(a, b)
 	_do_parry(a, b)
 	return true
@@ -87,6 +91,9 @@ func deal_damage(target: Node, amount: int, attacker: Node) -> void:
 	if not is_instance_valid(target):
 		return
 	if _sudah_mati(attacker):
+		return
+	# parry terjadi selama jeda, damage tidak jadi masuk
+	if parry_ms >= kena_ms and target in parry_pasangan and attacker in parry_pasangan:
 		return
 	var dash_ms = target.get("last_dash_ms")
 	if lagi_dash or (dash_ms != null and dash_ms >= kena_ms):

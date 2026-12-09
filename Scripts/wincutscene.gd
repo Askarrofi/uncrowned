@@ -9,15 +9,13 @@ const Dialog1 = preload("res://Dialogue/win.dialogue")
 @onready var kamera: Camera2D = $Camera2D
 @export var kamera_y := 523.0
 
-var rewind: int:
-	get:
-		return enemy.rewind_count
 
 func _ready() -> void:
 	while FT.is_busy():
 		await get_tree().process_frame
 	await _dialog(Dialog1)
-
+	
+	enemy.rewind_count = 0
 	FD.change_scene("res://Scenes/win.tscn")
 	
  
